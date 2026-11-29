@@ -6,17 +6,18 @@
 
 ## Latest checkpoint — November 29, 2026
 
-- [Correlated and entangled trial states for normalized flips](correlated-entangled-trial-exploration-2026-11-29.md) — **DERIVED** Independent product remains strongest explicit upper bound; soft-correction series through O(ε⁴); expander/regular superpositions suppress single-edge coherence; backbone and projection routes trade isolation for higher energy or vanishing flip density. Coupled-cluster, DMRG and algebraic quantum-expander routes identified but not yet quantitatively realised. Correlated ground-state connectivity remains **UNVERIFIED**.
+- [Large-F isolation scaling and the variational decision point](large-F-isolation-scaling-2026-11-29.md) — **DERIVED** Independent product and mean-field soft penalty both face a logarithmic energy-density barrier to drive isolation to zero at fixed O(1) mean degree. Soft-correction series known through O(ε⁸). F=4 exact soft-penalty trade-off quantified. No construction yet meets α=O(1), e ≤ e_product + o(1), and p_isol → 0 simultaneously. Decision point: decisive large-F construction or no-go obstruction.
+- [Correlated and entangled trial states for normalized flips](correlated-entangled-trial-exploration-2026-11-29.md) — **DERIVED** Independent product remains strongest explicit upper bound among product and simple entangled constructions; expander/regular superpositions suppress single-edge coherence; soft-correction and stabilizer routes explored.
 - [Normalized flips: first verdict](normalized-flips-first-verdict-2026-11-28.md) — **DERIVED** Bounded ground-state mean degree, extensive lowering below bare fragments, and vanishing bare-fragment weight. Independent sparse links still leave isolated pieces.
 - [Fixed-flip thermodynamic obstruction](fixed-flip-thermodynamic-obstruction-2026-11-28.md) — **DERIVED** Matching bounds give energy proportional to $-N^{5/3}$ and mean degree proportional to $N^{1/3}$ at fixed flip strength. **ASSUMED** The subsequently authorized family uses $t_N=\tau/\sqrt{N-1}$.
-- [Global degree-sensitive bound](global-degree-bound-2026-11-28.md) — **DERIVED** Fragment vacua are global zero-flip minimizers under explicit sufficient penalty conditions, including the unit-parameter example.
 
-**Next calculation:** small-F DMRG or exact inter-edge qubit diagonalisation for the energy–isolation Pareto front; local-doubles variational CC; or a shallow algebraic-quantum-expander circuit trial on F=4–6. No connected three-dimensional phase, spin-two sector, gravitational constraint algebra, or Einstein limit is established.
+**Next calculation:** Force the binary — either a controlled large-F trial state with α=O(1), vanishing isolation and energy density competitive with the independent product, or a no-go showing that any such state lies a fixed positive distance above the product bound. No connected three-dimensional phase, spin-two sector, gravitational constraint algebra, or Einstein limit is established.
 
 The November 27–29 reports below are archived checkpoints in their original form. Statements about pending tasks, repository writes, and checks describe their original runs; later checkpoints supersede earlier open dependencies.
 
 ### Added checkpoint archive
 
+- [Large-F isolation scaling and the variational decision point](large-F-isolation-scaling-2026-11-29.md)
 - [Correlated and entangled trial states for normalized flips](correlated-entangled-trial-exploration-2026-11-29.md)
 - [Candidate 0: a release channel derived from the field action](candidate0-derived-release-channel-2026-11-27.md)
 - [Candidate 0: phase waves around a retained texture](candidate0-phase-radiation-checkpoint-2026-11-27.md)
@@ -57,24 +58,11 @@ Run from `docs/chatgpt/` with Python, NumPy and SciPy. Earlier check scripts ret
 
 ## Previous checkpoints — November 27, 2026
 
-- [Clock-domain audit](clock-domain-audit-2026-11-27.md) — **DERIVED** Resolvent recovery criterion, counterexamples to a general domain argument, and conditional dependency map; 235 numerical assertions previously passed.
-- [Positive-shear domain follow-up](positive-shear-domain-followup-2026-11-27.md) — **DERIVED** A free null-mode benchmark has a vacuum-term obstruction; subtraction supplies a dense domain in that benchmark, with 38 numerical assertions previously passed. **UNVERIFIED** A dense domain or counterexample for the full nonlinear gravitational clock remains open.
-
-These additions audit Chandrasekaran, arXiv:2611.34924v1; they do not establish a solution to quantum gravity or microscopic emergence. Both reports include their reproducible Python checks. Counts record the original local runs, not new runs during this repository update.
-
-## Topics
-
-(See previous version for the full topics list; unchanged.)
-
-## Source limits
-
-- **UNVERIFIED** The export draws on the Physics checkpoint files, the local experiment reports, the master document and recovered conversation excerpts.
-- **UNVERIFIED** Full historical coverage could not be established. A source block can contain older values later corrected by a linked checkpoint. Code blocks retain original executable notation. Standalone source equations are converted where the syntax is recoverable, with executable source notation retained inside code blocks.
-- **UNVERIFIED** Original external reviews, citations without exact paper locations and numerical checks carried forward from the archive retain their source caveats.
+See archive list above and prior INDEX versions for the full November 27 set.
 
 ## Claim labels
 
-- `CITED` identifies claims on lines naming their paper, book, article or reference source. Known equation locations are retained; missing locations read “eq./page UNVERIFIED”.
-- **DERIVED** identifies calculations conditional on their stated inputs. Archived numerical checks are historical reports, not newly rerun physics tests.
+- `CITED` identifies claims naming their paper or reference source.
+- **DERIVED** identifies calculations conditional on their stated inputs.
 - **ASSUMED** identifies model premises carried forward from prior checkpoints.
-- **UNVERIFIED** identifies open claims, missing locations, or results not yet confirmed by independent calculation.
+- **UNVERIFIED** identifies open claims or results not yet confirmed by independent calculation.
