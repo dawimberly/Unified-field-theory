@@ -6,6 +6,8 @@
 
 ## Latest checkpoint — November 29, 2026
 
+- [Interior relaxation: missing-bond density bound](interior-defect-density-bound-2026-11-29.md) — **DERIVED** At unit parameters, arbitrary scalar states, internal additions and internal coherences cannot evade the isolation gap if expected reference-bond removal is subextensive. A full-state conditional bound gives necessary positive damaged-block and missing-bond densities for any potential escape. **UNVERIFIED** Competitive finite-density rearrangements remain open.
+
 - [Isolation no-go with arbitrary scalars and fixed interiors](scalar-relaxed-isolation-nogo-2026-11-29.md) — **DERIVED** At unit parameters and W>=0, arbitrary graph-dependent scalar states and graph–scalar entanglement obey a positive isolation-energy gap with fixed interiors: p_isol tending to zero implies liminf(e-e_product)>=2/14175. One 454-by-454 algebraic matrix and 454 exact rational row inequalities certify the star bound. **UNVERIFIED** Interior relaxation and other parameters remain open.
 
 - [Isolation no-go in the fixed-interior, fixed-scalar sector](isolation-nogo-fixed-sector-2026-11-29.md) — **DERIVED** At unit parameters, every state with fixed $K_{6,6}$ interiors and fixed fragment scalar vacuum satisfies $e-e_{\rm product}\ge271/45360+(23/120)p_{\rm isol}-\sqrt{p_{\rm isol}(1-p_{\rm isol})}/\sqrt{12}$. Hence $p_{\rm isol}\to0$ implies $\liminf(e-e_{\rm product})\ge0.005974\ldots$. Construction (A) is ruled out inside this sector. The new checkpoint above removes the fixed-scalar restriction; interior relaxation remains open.
@@ -13,9 +15,11 @@
 - [Correlated and entangled trial states for normalized flips](correlated-entangled-trial-exploration-2026-11-29.md) — Independent product strongest explicit upper bound among simple entangled constructions; expander and stabilizer routes examined.
 - [Normalized flips: first verdict](normalized-flips-first-verdict-2026-11-28.md) — Bounded mean degree, extensive lowering, vanishing bare-fragment weight; residual isolation under independent links.
 
-**Next calculation:** Quantify the effect of relaxing fragment interiors. **DERIVED** The fixed-interior no-go now permits arbitrary scalar relaxation and graph–scalar entanglement at unit parameters. Exact verification uses one 454-by-454 matrix with 454 row checks; independent second-system verification remains **UNVERIFIED**. No spin-two sector, constraint algebra, emergent dimension or Einstein limit is established.
+**Next calculation:** Test a genuinely finite-density internal-to-external bond-rearrangement family, including scalar energy and flip coherence. **DERIVED** Subextensive removal and arbitrary additions alone are insufficient. The inherited 454-row witness now passes independently assembled Python Fraction checks and the Node CLI. **UNVERIFIED** A competitive finite-density construction or full unrestricted no-go remains open; no gravitational emergence is established.
 
 ### Added checkpoint archive
+
+- [Interior relaxation: missing-bond density bound](interior-defect-density-bound-2026-11-29.md)
 
 - [Isolation no-go with arbitrary scalars and fixed interiors](scalar-relaxed-isolation-nogo-2026-11-29.md)
 
@@ -30,7 +34,9 @@
 
 ### Reproducible checks
 
-- [Exact scalar-relaxed star verifier](physics/verify_scalar_relaxed.mjs) and [integer witness](physics/scalar-relaxed-isolation-witness.json) — **DERIVED** 454 BigInt integer rows and 454 reduced-rational rows passed in the JavaScript tool runtime; Node CLI execution and independent second-CAS verification remain **UNVERIFIED**.
+- [Interior-defect constants and independent Python star verification](physics/check_interior_defects.py) — **DERIVED** All 454 inherited rows and exact defect coefficients passed with the Python standard library.
+
+- [Exact scalar-relaxed star verifier](physics/verify_scalar_relaxed.mjs) and [integer witness](physics/scalar-relaxed-isolation-witness.json) — **DERIVED** 454 BigInt integer rows and 454 reduced-rational rows passed; Node CLI execution and a separate Python Fraction row implementation also passed. Independent second-CAS proof auditing remains **UNVERIFIED**.
 
 - [Global graph bound](physics/check_global_bound.py)
 - [Fixed-flip scaling](physics/check_flip_scaling.py)
