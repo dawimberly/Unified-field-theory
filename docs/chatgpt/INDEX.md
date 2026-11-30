@@ -6,6 +6,8 @@
 
 ## Latest checkpoint — November 29, 2026
 
+- [Connected backbones: coherent dressing energy obstruction](connected-backbone-energy-obstruction-2026-11-29.md) — **DERIVED** Actual connectivity is one for a degree-preserving cycle backbone with coherent nonedge additions. More generally, every connected triangle-free six-regular backbone in this specified frozen-Gaussian, independent uniform-dressing family has asymptotic excess at least 25/8998912 above the product benchmark. **UNVERIFIED** Adaptive scalar states and correlated dressing remain open.
+
 - [Cyclic regrouping: reference-isolation loophole](cyclic-regrouping-isolation-loophole-2026-11-29.md) — **DERIVED** An explicit permutation of the product trial has exactly zero OLD-reference isolation, bounded mean degree, and excess energy O(1/F), while its actual twelve-site component fraction tends to exp(-12 alpha)>0 and its connectivity probability tends to zero. The literal unrestricted reference-block version of (A) is satisfied; it is not connected-space emergence. **UNVERIFIED** Competitive partition-independent suppression of small components remains open.
 
 - [Interior relaxation: missing-bond density bound](interior-defect-density-bound-2026-11-29.md) — **DERIVED** At unit parameters, arbitrary scalar states, internal additions and internal coherences cannot evade the isolation gap if expected reference-bond removal is subextensive. A full-state conditional bound gives necessary positive damaged-block and missing-bond densities for any potential escape. **UNVERIFIED** Competitive finite-density rearrangements remain open.
@@ -17,9 +19,11 @@
 - [Correlated and entangled trial states for normalized flips](correlated-entangled-trial-exploration-2026-11-29.md) — Independent product strongest explicit upper bound among simple entangled constructions; expander and stabilizer routes examined.
 - [Normalized flips: first verdict](normalized-flips-first-verdict-2026-11-28.md) — Bounded mean degree, extensive lowering, vanishing bare-fragment weight; residual isolation under independent links.
 
-**Next calculation:** Use partition-independent component observables C_M and actual graph-connectivity probability. **DERIVED** Cyclic regrouping satisfies the literal reference-isolation criterion without changing physical fragmentation, so that criterion alone is insufficient after interior relaxation. **UNVERIFIED** A competitive construction suppressing actual bounded components, or a suitable invariant no-go, remains open. Earlier fixed-sector and small-removal-density bounds are not contradicted.
+**Next calculation:** Optimize the scalar state for the dressed mean stiffness and compare actual component observables and energy. **DERIVED** A truly connected six-regular backbone with its own frozen Gaussian and independent uniform nonedge dressing cannot match the product benchmark; this is a restricted variational obstruction, not a full-model no-go. **UNVERIFIED** Adaptive Gaussian/scalar states, correlated additions and unrestricted connected ground states remain open.
 
 ### Added checkpoint archive
+
+- [Connected backbones: coherent dressing energy obstruction](connected-backbone-energy-obstruction-2026-11-29.md)
 
 - [Cyclic regrouping: reference-isolation loophole](cyclic-regrouping-isolation-loophole-2026-11-29.md)
 
@@ -37,6 +41,8 @@
 (Full archive list retained in repository history.)
 
 ### Reproducible checks
+
+- [Connected-backbone spectra and exact energy checks](physics/check_connected_backbone.py) — **DERIVED** Actual connectivity, degree/triangle identities, full versus Bloch spectra, Gaussian spring traces and rational triangle/gap constants passed.
 
 - [Exact cyclic regrouping and occupation checks](physics/check_partition_shift.py) — **DERIVED** Edge permutation, reference boundaries, actual component counts, rational triangle expectations, and external-degree formulas passed; thermodynamic claims follow from the analytic derivation.
 
