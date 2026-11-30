@@ -1,8 +1,12 @@
 # ChatGPT Physics research index
 
-**Conversation date range** 2025-03-30 to 2026-11-29 (recovered records)
+**Conversation date range** 2025-03-30 to 2026-11-30 (recovered records)
 
 **UNVERIFIED** This index catalogs the recovered Hopfion capture rule, field-stability and induced-gravity research. **ASSUMED** The original hypotheses remain working premises where the archive treated them as such. **UNVERIFIED** Missing conversation dates, provisional claims and incomplete citation locations remain open.
+
+## Latest checkpoint — November 30, 2026
+
+- [Daily status 2026-11-30](daily-status-2026-11-30.md) — **UNVERIFIED** No new analytic insight or numerical result. Isolation-suppression / correlated-trial problem remains open; independent-product trial remains the strongest explicit upper bound among examined constructions. Open: small-$F$ DMRG / exact inter-edge diagonalisation, local-doubles variational CC, shallow algebraic quantum-expander circuit trial on $F=4$–$6$.
 
 ## Latest checkpoint — November 29, 2026
 
@@ -22,6 +26,8 @@
 **Next calculation:** Optimize the scalar state for the dressed mean stiffness and compare actual component observables and energy. **DERIVED** A truly connected six-regular backbone with its own frozen Gaussian and independent uniform nonedge dressing cannot match the product benchmark; this is a restricted variational obstruction, not a full-model no-go. **UNVERIFIED** Adaptive Gaussian/scalar states, correlated additions and unrestricted connected ground states remain open.
 
 ### Added checkpoint archive
+
+- [Daily status 2026-11-30](daily-status-2026-11-30.md)
 
 - [Connected backbones: coherent dressing energy obstruction](connected-backbone-energy-obstruction-2026-11-29.md)
 
