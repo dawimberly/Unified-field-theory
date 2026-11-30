@@ -6,6 +6,8 @@
 
 ## Latest checkpoint — November 30, 2026
 
+- [Entangled (graph-dependent) scalar on the connected cycle backbone](entangled-scalar-cycle-backbone-2026-11-30.md) — **DERIVED** (exact sampling, F=2,4,8) Conditional Gaussian scalars χ_G, including the exact flip-overlap penalty det(Ω_AΩ_B)^{1/4}/det((Ω_A+Ω_B)/2)^{1/2}, lower every trial by about 5e-4 per site. The fragments gain slightly more, so the backbone gap widens: B−F′ is 8.38e-4 ± 8e-6 at F=8, against 8.28e-4 for the common scalar. Even the penalty-free lower bound over ALL graph-dependent scalars with these product amplitudes leaves B 5.4e-4 above F′. The overlap penalty eats about 60% of the λ=1 Jensen gain. **UNVERIFIED** The large-F limit (leading-order estimate about 8.3e-4), correlated or nonproduct amplitudes and the unrestricted ground state remain open. This is not a full-model no-go.
+
 - [Adaptive common scalar for the connected cycle backbone](adaptive-scalar-cycle-backbone-2026-11-30.md) — **DERIVED** Optimizing the graph-independent scalar for the mean stiffness S̄=I+(1-p)L_B+p(NI-J) does not close the gap. In the large-F limit at unit parameters, the backbone reaches 1.094980733 (alpha*≈0.133344). The equally optimized fragment trial reaches 1.094165883 (alpha*≈0.133238), and the original benchmark is 1.094303781. The backbone loses by 8.15e-4 to the relaxed fragment trial and by 6.77e-4 to the original benchmark. An exact Hermite/fourth-moment bound shows the backbone is higher at every alpha and every N against a same-D fragment control, with optimized gap ≥ 25/790272. **UNVERIFIED** Graph-dependent scalars on connected backbones, correlated additions and the unrestricted ground state remain open. This is not a full-model no-go.
 
 - [Grok handoff: adaptive scalar calculation](GROK_HANDOFF_2026-11-30.md) — **ASSUMED** Next-task specification: optimize the common scalar state for the dressed mean stiffness, compare both the original and equally relaxed fragment benchmarks, and retain actual component observables. No new analytic result is claimed by this handoff.
@@ -31,6 +33,8 @@
 
 ### Added checkpoint archive
 
+- [Entangled (graph-dependent) scalar on the connected cycle backbone](entangled-scalar-cycle-backbone-2026-11-30.md)
+
 - [Adaptive common scalar for the connected cycle backbone](adaptive-scalar-cycle-backbone-2026-11-30.md)
 
 - [Daily status 2026-11-30](daily-status-2026-11-30.md)
@@ -53,6 +57,8 @@
 (Full archive list retained in repository history.)
 
 ### Reproducible checks
+
+- [Entangled-scalar cycle-backbone sampling checks](physics/check_entangled_scalar_backbone.py) — **DERIVED** Gaussian overlap formula (grid integral), λ² overlap expansion, exact-sampled energies with control variates, actual connectivity/C_12, and lower-bound positivity passed.
 
 - [Adaptive-scalar cycle-backbone checks](physics/check_adaptive_scalar_backbone.py) — **DERIVED** Mean-stiffness identity, full versus closed-form spectra, scalar optimality, exact degree/triangle sums, finite-N energies, converged large-F limits and rigorous gap inequalities passed.
 
