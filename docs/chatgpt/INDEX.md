@@ -6,6 +6,8 @@
 
 ## Latest checkpoint — November 30, 2026
 
+- [Grok handoff: adaptive scalar calculation](GROK_HANDOFF_2026-11-30.md) — **ASSUMED** Next-task specification: optimize the common scalar state for the dressed mean stiffness, compare both the original and equally relaxed fragment benchmarks, and retain actual component observables. No new analytic result is claimed by this handoff.
+
 - [Daily status 2026-11-30](daily-status-2026-11-30.md) — **UNVERIFIED** No new analytic insight or numerical result. Isolation-suppression / correlated-trial problem remains open; independent-product trial remains the strongest explicit upper bound among examined constructions. Open: small-$F$ DMRG / exact inter-edge diagonalisation, local-doubles variational CC, shallow algebraic quantum-expander circuit trial on $F=4$–$6$.
 
 ## Latest checkpoint — November 29, 2026
