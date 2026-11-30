@@ -6,6 +6,8 @@
 
 ## Latest checkpoint — November 29, 2026
 
+- [Cyclic regrouping: reference-isolation loophole](cyclic-regrouping-isolation-loophole-2026-11-29.md) — **DERIVED** An explicit permutation of the product trial has exactly zero OLD-reference isolation, bounded mean degree, and excess energy O(1/F), while its actual twelve-site component fraction tends to exp(-12 alpha)>0 and its connectivity probability tends to zero. The literal unrestricted reference-block version of (A) is satisfied; it is not connected-space emergence. **UNVERIFIED** Competitive partition-independent suppression of small components remains open.
+
 - [Interior relaxation: missing-bond density bound](interior-defect-density-bound-2026-11-29.md) — **DERIVED** At unit parameters, arbitrary scalar states, internal additions and internal coherences cannot evade the isolation gap if expected reference-bond removal is subextensive. A full-state conditional bound gives necessary positive damaged-block and missing-bond densities for any potential escape. **UNVERIFIED** Competitive finite-density rearrangements remain open.
 
 - [Isolation no-go with arbitrary scalars and fixed interiors](scalar-relaxed-isolation-nogo-2026-11-29.md) — **DERIVED** At unit parameters and W>=0, arbitrary graph-dependent scalar states and graph–scalar entanglement obey a positive isolation-energy gap with fixed interiors: p_isol tending to zero implies liminf(e-e_product)>=2/14175. One 454-by-454 algebraic matrix and 454 exact rational row inequalities certify the star bound. **UNVERIFIED** Interior relaxation and other parameters remain open.
@@ -15,9 +17,11 @@
 - [Correlated and entangled trial states for normalized flips](correlated-entangled-trial-exploration-2026-11-29.md) — Independent product strongest explicit upper bound among simple entangled constructions; expander and stabilizer routes examined.
 - [Normalized flips: first verdict](normalized-flips-first-verdict-2026-11-28.md) — Bounded mean degree, extensive lowering, vanishing bare-fragment weight; residual isolation under independent links.
 
-**Next calculation:** Test a genuinely finite-density internal-to-external bond-rearrangement family, including scalar energy and flip coherence. **DERIVED** Subextensive removal and arbitrary additions alone are insufficient. The inherited 454-row witness now passes independently assembled Python Fraction checks and the Node CLI. **UNVERIFIED** A competitive finite-density construction or full unrestricted no-go remains open; no gravitational emergence is established.
+**Next calculation:** Use partition-independent component observables C_M and actual graph-connectivity probability. **DERIVED** Cyclic regrouping satisfies the literal reference-isolation criterion without changing physical fragmentation, so that criterion alone is insufficient after interior relaxation. **UNVERIFIED** A competitive construction suppressing actual bounded components, or a suitable invariant no-go, remains open. Earlier fixed-sector and small-removal-density bounds are not contradicted.
 
 ### Added checkpoint archive
+
+- [Cyclic regrouping: reference-isolation loophole](cyclic-regrouping-isolation-loophole-2026-11-29.md)
 
 - [Interior relaxation: missing-bond density bound](interior-defect-density-bound-2026-11-29.md)
 
@@ -33,6 +37,8 @@
 (Full archive list retained in repository history.)
 
 ### Reproducible checks
+
+- [Exact cyclic regrouping and occupation checks](physics/check_partition_shift.py) — **DERIVED** Edge permutation, reference boundaries, actual component counts, rational triangle expectations, and external-degree formulas passed; thermodynamic claims follow from the analytic derivation.
 
 - [Interior-defect constants and independent Python star verification](physics/check_interior_defects.py) — **DERIVED** All 454 inherited rows and exact defect coefficients passed with the Python standard library.
 
