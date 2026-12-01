@@ -6,6 +6,8 @@
 
 ## Latest checkpoint — December 1, 2026
 
+- [Hopfion knot locking: particle properties without tuning?](hopfion-knot-locking-tests.md) and [script](physics/hopfion_knot_tests.py) — "do-si-do" in earlier docs = metaphor for hopfion knot locking. **CITED** Sutcliffe 2007 Faddeev–Skyrme energies Q=1–16, Vakulenko–Kapitansky/Ward bound, Faddeev–Niemi glueball proposal, Morningstar–Peardon 1999 and Athenodorou–Teper 2020 lattice glueballs, Buniy–Kephart, Adkins–Nappi–Witten, Manko–Manton–Wood, Lau–Manton, Gillard–Harland–Speight, AME2020, Babaev et al., Hall et al., Kleckner–Irvine, Kleckner–Kauffman–Irvine, Finkelstein–Rubinstein, Krusch–Speight, Jehle, Bilson-Thompson (all fetched 2026-12-01). **DERIVED** Hopfion energy ratios are parameter-free (E ≈ 1.22 Q^{3/4}) and fail the glueball spectrum: 2⁺⁺/0⁺⁺ off by 6.7σ (MP) / 17.5σ (AT), 3 classical states vs 15–20 glueballs; the only hit (Q=3 within 0.4%) lands on different J^PC in the two lattice sets with look-elsewhere p ≈ 0.1 (**coincidence**). Buniy–Kephart's tight-knot fit is matched by random masses 22% of the time. Hopfion binding as nuclei is 38–155× too large; Skyrmions (3 fitted params) get ¹²C band-slope ratio to 3% but binding ×19 too large. GP knot untying t ≈ 0.6 (r₀/ξ)² ξ/c reaches 0.35–0.9 as only with r₀ ≈ 2–3×10⁻²¹ m chosen by hand (consistent with 0eedd10: τ_c is not a vacuum property). Odd-Q hopfions can be fermions (spin ½ locked to isospin ½), but no lepton mass ratio emerges (μ/e needs Q ≈ 1200). Untie:retie 9.6:1 per reconnection; pure σ-model knots never unlock. Next test: collective-coordinate J^PC spectrum of Q=1,2 hopfions vs lattice.
+
 - [Superfluid + superconducting spacetime as the 4th dimension](superfluid-superconducting-spacetime.md) and [script](physics/superfluid_spacetime_checks.py) — **CITED** Volovik, Barceló–Liberati–Visser, Zloshchastiev, Huang, Babaev–Sudbø–Ashcroft ("superconducting superfluid"), Weinberg–Witten, PDG 2024, LHAASO, Liberati–Maccione, Planck, Eöt-Wash, MICROSCOPE (all fetched 2026-12-01). **DERIVED** A GP superfluid (defocusing cubic NLS, globally well posed) with quantized vortices regulates blowup, but a photon-phonon needs a healing length ξ < 2.3×10⁻³² m (LHAASO E_LIV,2 > 10⁻³ M_Pl). A viscous/non-Newtonian (dissipative) vacuum is constrained to ℓ_ν ≤ 5×10⁻⁶⁵ m. The vacuum is a superconductor for W/Z (Meissner lengths 2.5/2.2×10⁻¹⁸ m) but not for light (EM penetration length > 2×10¹¹ m). Mass = reactive stiffness (inductance), not resistance; gravity is not drag (MICROSCOPE η ~ 10⁻¹⁵). "Fluid = 4th dimension" is coherent only as emergent time (a preferred frame, Planck-suppressed); the KK-phase reading contradicts a massless photon; a bulk extra dimension is < 30 μm. **Honest negative:** τ_c = 0.35–0.9 as cannot be a vacuum property (excluded ×10²² as healing time, ×10⁵⁴ as viscoelastic relaxation).
 
 - [Audit of repo assumptions against 2026 settled mathematics](solved-math-2026-audit.md) — **CITED** (sources re-fetched this session). Alpöge's Lean proof of the Riemann hypothesis, including GRH for Dirichlet L-functions, was certified by the Lean FRO and Mathlib on 21 November 2026; Clay still lists it Active, with no prize. OpenAI's 8 September forced Navier–Stokes blowup addresses Clay C and D; Clay called it "apparently been settled" on 11 September, still lists it Active, and has awarded no prize. The 20 November unforced (A/B) claim is **UNVERIFIED** (numerical certificate unreleased). A 2026 Yang–Mills existence construction does not prove the mass gap. **DERIVED** from a full-tree search: no repo calculation assumes RH or NS regularity, so nothing is confirmed or contradicted. ζ(2), ζ(3), ζ(9) and "Riemann" as tensor or quadrature are not RH. "Mass gap" hits are laboratory mass ratios, not Jaffe–Witten. The hypersphere multi-fluid churn is an **ASSUMED** mapping, not Navier–Stokes; if it were a literal smooth continuum fluid, a regulator would be needed, and the repo already has candidate cutoffs (Planck, compactification, chronon, lattices) that are not derived as NS regulators.
@@ -51,6 +53,7 @@
 
 ### Added checkpoint archive
 
+- [Hopfion knot locking tests](hopfion-knot-locking-tests.md)
 - [Superfluid + superconducting spacetime](superfluid-superconducting-spacetime.md)
 - [Audit of repo assumptions against 2026 settled mathematics](solved-math-2026-audit.md)
 
@@ -90,6 +93,8 @@
 (Full archive list retained in repository history.)
 
 ### Reproducible checks
+
+- [Hopfion knot-locking tests](physics/hopfion_knot_tests.py) — **DERIVED** Faddeev–Skyrme ratio, glueball χ²/look-elsewhere, Buniy–Kephart look-elsewhere, binding fractions, lepton Q, GP unknotting-time checks (stdlib, fixed seed).
 
 - [Correlated-amplitude and connectivity-term checks](physics/check_correlated_and_connectivity.py) — **DERIVED** Non-product flip formula (exact enumeration), single-mode degree-weighted optimum with MCMC verification, stiffness and triangle weightings, KMS cycle counts, Erdős–Rényi component formula and g_c passed.
 
