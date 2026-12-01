@@ -99,7 +99,7 @@ That gives a dichotomy, with no free parameter:
 |---|---|---|---|
 | **Coherent, positive kernel on the amplitude** (minimum-phase) | yes | suppression 1/(1+x²), x = Eτ_c/ħ | **excluded for the window** (below) |
 | **Incoherent** (a random time shift of each electron, i.e. a rate-level convolution) | **no**: the delay is τ_c at all E, so S(E) = 0 | none | **alive**; visible only to absolute clocks |
-| **Coherent all-pass**, H = (1−ix)/(1+ix) | yes, group delay 2τ_a/(1+x²) | none, since \|H\| = 1 | **alive**. The impulse response is −δ(t) + (2/τ_a)e^{−t/τ_a}, so it is no longer a positive "release-time density". Physically it needs a universal complex zero of the amplitude (ASSUMED, with no mechanism). |
+| **Coherent all-pass**, causal Blaschke H = (E−iγ)/(E+iγ) | yes, signed group delay −2τ_a/(1+x²) (an **advance**) | none, since \|H\| = 1 | **alive**. The form first written here, (1−ix)/(1+ix), has the same \|τ_g\| but a pole in the upper half-plane and is not allowed as a factor of D(E). The causal impulse response is no longer a positive "release-time density". Physically it needs a universal complex zero of the amplitude (ASSUMED, with no mechanism). See the [2026-12-01 all-pass spec](all-pass-precision-requirements-2026-12-01.md). |
 | **Two-population** (prompt fraction 1−p plus an exponential tail) | small | ≈ 2p deficit | **alive but contrived** (§3.4) |
 
 ### 3.3 Numbers (DERIVED; ω from kinetic energy, assumption A4 of c9c509f)
@@ -143,18 +143,18 @@ The window starts at 350 zs, so the coherent minimum-phase reading is **excluded
 
 ## 4. Ranked combination #2: the all-pass branch gives a corrected keV prediction
 
-If the claim is kept as a coherent, energy-dependent delay, causality forces |H| = 1 (all-pass). Matching the low-energy delay 2τ_a to τ_c (τ_a = τ_c/2) gives a rigid new shape (DERIVED):
+If the claim is kept as a coherent, energy-dependent delay, causality forces |H| = 1 (all-pass). Matching the low-energy *magnitude* 2τ_a to τ_c (τ_a = τ_c/2) gives a rigid new shape (DERIVED). The form first written here, H = (1−ix)/(1+ix), has a pole in the upper half-plane of E and is not a legal factor of D(E) under the analyticity used in §3. The causality-compatible Blaschke factor H = (E−iγ)/(E+iγ), γ = ħ/τ_a, has the **same |S|** (table below, unchanged at 1.5 and 5 keV) and the **opposite sign**: an advance, largest at low energy. The full precision spec, signature figure, Wigner and sum-rule checks, and facility match are in [all-pass-precision-requirements-2026-12-01.md](all-pass-precision-requirements-2026-12-01.md).
 
-| τ_c | τ_a | E_1/2 = 2ħ/τ_c | S(1.5 keV) | S(5 keV) |
-|---|---|---|---|---|
-| 0.35 as | 175 zs | 3761 eV | 48 zs | 224 zs |
-| 0.90 as | 450 zs | 1463 eV | 461 zs | 829 zs |
+| τ_c | τ_a | E_1/2 = 2ħ/τ_c | \|S\|(1.5 keV) | \|S\|(5 keV) | \|S\|(12.8 keV) |
+|---|---|---|---|---|---|
+| 0.35 as | 175 zs | 3761 eV | 48 zs | 224 zs | 322 zs |
+| 0.90 as | 450 zs | 1463 eV | 461 zs | 829 zs | 888 zs |
 
 The **half-saturation energy doubles** compared with the excluded reading (ħ/τ_c → 2ħ/τ_c). The low-energy rise is ∝ E²τ_c³/4 instead of E²τ_c³.
-- **Testability:** the same LCLS-class same-pulse scheme as c9c509f. A 3σ detection at the lower edge needs σ(S) ≈ 75 zs at 5 keV, a gap of about ×130 relative to the demonstrated ~10 as.
+- **Testability:** the same LCLS-class same-pulse scheme as c9c509f. A 3σ detection at the lower edge needs σ(S) = 74.5 zs at 5 keV (×134 vs the demonstrated ~10 as) or 107 zs at 12.8 keV (×93). LCLS-II-HE (5–12.8 keV, users mid-to-late 2027) is the best energy match; EuXFEL already has 9 keV, ~200 as pulses, but no demonstrated delay precision at that energy.
 - **Novelty:** follows from #1.
 - **Rigidity:** zero parameters beyond τ_c.
-- **Weakness:** there is no mechanism for a universal amplitude zero, and the "release density" picture is lost.
+- **Weakness:** there is no mechanism for a universal amplitude zero, and the "release density" picture is lost. Wigner's bound τ > −2a/v (and even τ > −a_0/v = −28 as at 10 eV) does not exclude a 0.35–0.9 as advance. Optical sum rules are automatically satisfied because |H| = 1.
 
 ## 5. Ranked combination #3: quantum speed limit × universality
 
@@ -181,7 +181,7 @@ A window value can be a *complete* bound→free orthogonalisation time only if �
 | # | Combination | N | T | R | Score | Key output |
 |---|---|---|---|---|---|---|
 | 1 | Causality/Hilbert × release kernel × XERT absolute attenuation | 2 | 3 (already tested) | 3 | **18** | Coherent minimum-phase reading excluded: τ_c < 48–69 zs. Generic positive kernels: S(5 keV) ≤ 14–56 zs (264 zs for a contrived mixture). |
-| 2 | All-pass corollary → corrected keV signature | 2 | 1 (needs ~×130) | 3 | **6** | E_1/2 = 2ħ/τ_c = 1.46–3.76 keV; S(5 keV) = 224–829 zs |
+| 2 | All-pass corollary → corrected keV signature | 2 | 1 (needs ×93–134) | 3 | **6** | E_1/2 = 2ħ/τ_c = 1.46–3.76 keV; \|S\|(5 keV) = 224–829 zs (advance); 3σ @ 0.35 as = 74.5 zs (×134) |
 | 3 | Margolus–Levitin × universality | 1 | 1 | 3 | **3** | τ_c cannot be a bound→free time below 1.15–2.95 keV |
 | — | (not novel) Incoherent branch × absolute attoclock | 1 | 2 | 3 | 6 | Unchanged PHY-52 spec: σ ≤ 0.213 as. This is the **cheapest real test** of every surviving branch. |
 
@@ -251,13 +251,13 @@ A window value can be a *complete* bound→free orthogonalisation time only if �
 
 ## 8. What changes in the repo
 
-- [release-delay-experiment-proposal.md](release-delay-experiment-proposal.md) gets a banner: its Table A is the excluded coherent minimum-phase reading. The all-pass replacement is §4 here.
-- [precision-requirements-2026-11-30.md](precision-requirements-2026-11-30.md): the attoclock spec stands for every surviving branch, because the low-energy absolute delay is τ_c in all of them. The keV-streaking spec should be redone for the all-pass shape. At the lower edge that needs about 75 zs at 5 keV (3σ).
-- **Follow-up (2026-12-01).** The keV photoelectron/photoion-yield literature search is done (§9). The missing-flux loophole is closed.
+- [release-delay-experiment-proposal.md](release-delay-experiment-proposal.md) gets a banner: its Table A is the excluded coherent minimum-phase reading. The all-pass replacement is §4 here, with the sign and precision worked out in [all-pass-precision-requirements-2026-12-01.md](all-pass-precision-requirements-2026-12-01.md).
+- [precision-requirements-2026-11-30.md](precision-requirements-2026-11-30.md): the attoclock *magnitude* spec stands for every surviving branch (low-energy |δ| = τ_c). The keV-streaking half is superseded by the 2026-12-01 all-pass note: 3σ at 0.35 as needs 74.5 zs at 5 keV (×134 vs ~10 as) or 107 zs at 12.8 keV (×93). The causal all-pass is an advance; the attoclock sign can distinguish it from an incoherent delay.
+- **Follow-up (2026-12-01).** The keV photoelectron/photoion-yield literature search is done (§9). The missing-flux loophole is closed. A second follow-up the same day redid the keV precision spec for the all-pass and incoherent branches.
 - **Next real tests**, in order of cost:
-  1. the attoclock at the PHY-52 spec (all branches);
+  1. the attoclock at the PHY-52 spec (all branches; sign distinguishes all-pass from incoherent);
   2. Frankfurt event-level H₂ data (PHY-37);
-  3. LCLS-II-HE keV streaking for the all-pass shape.
+  3. LCLS-II-HE (or EuXFEL 9 keV) two-line streaking for the all-pass shape — next-generation, timing gap ×51–134 plus a keV-imaging gap.
 
 ## 9. Follow-up: the missing-flux loophole (2026-12-01)
 

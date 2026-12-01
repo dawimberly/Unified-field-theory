@@ -5,7 +5,7 @@
 > - all-pass: E_1/2 = 2ħ/τ_c, S(5 keV) = 224–829 zs;
 > - a contrived two-population kernel.
 >
-> See [cross-track-synthesis-2026-12-01.md](cross-track-synthesis-2026-12-01.md), Secs. 3–4. The text below is unchanged.
+> See [cross-track-synthesis-2026-12-01.md](cross-track-synthesis-2026-12-01.md), Secs. 3–4, and the live all-pass / incoherent precision spec, figure, and facility match in [all-pass-precision-requirements-2026-12-01.md](all-pass-precision-requirements-2026-12-01.md). The causality-compatible all-pass has the same |S| as Sec. 4 but is an *advance* (slow electron earlier). The text below is unchanged.
 
 
 **Date** 2026-11-30 (America/Chicago). **Status** experimental proposal for a *hypothesis*; nothing here is an observed effect. **Script** [`physics/make_release_delay_prediction.py`](physics/make_release_delay_prediction.py) (NumPy + matplotlib, about 1 s, ALL PASS). **Figure** [`figures/release_delay_prediction.png`](figures/release_delay_prediction.png). **Builds on** [chronon-release-time-link.md](chronon-release-time-link.md) (commit cdd9855).

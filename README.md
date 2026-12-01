@@ -12,8 +12,9 @@ As of 2026-12-01, causality (the Hilbert relation between photoionization delay 
 2. [Cross-track synthesis 2026-12-01](docs/chatgpt/cross-track-synthesis-2026-12-01.md) and its [script](docs/chatgpt/physics/cross_track_synthesis.py)
 3. Evidence and bounds:
    - [published-data tests](docs/chatgpt/published-data-tests-2026-11-30.md)
-   - [precision requirements](docs/chatgpt/precision-requirements-2026-11-30.md)
-4. [Proposed experiment](docs/chatgpt/release-delay-experiment-proposal.md) (see its 2026-12-01 banner)
+   - [precision requirements (attoclock; keV half superseded)](docs/chatgpt/precision-requirements-2026-11-30.md)
+   - [all-pass / incoherent precision requirements, 2026-12-01](docs/chatgpt/all-pass-precision-requirements-2026-12-01.md)
+4. [Proposed experiment](docs/chatgpt/release-delay-experiment-proposal.md) (see its 2026-12-01 banner; live keV curve is the all-pass note)
 5. Origin:
    - [angle-of-incidence](docs/chatgpt/angle-of-incidence.md)
    - [lock / release model](docs/chatgpt/do-si-do-deep-dive.md) ("do-si-do" was only a metaphor for hopfion knot locking)

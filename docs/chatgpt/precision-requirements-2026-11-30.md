@@ -1,5 +1,7 @@
 # What each measurement would need: precision requirements for the τ_c window
 
+> **Update 2026-12-01.** The keV-streaking half of this note (Table and the ×54–86 factors) assumes the coherent minimum-phase kernel that is now excluded. The live spec for the surviving all-pass and incoherent branches, including the signature figure, energy pairs, facility match, Wigner / sum-rule checks, and the all-pass sign, is [all-pass-precision-requirements-2026-12-01.md](all-pass-precision-requirements-2026-12-01.md). The attoclock magnitude numbers below (σ ≤ 0.213 as, intensity scale ≤ 0.27 %) still stand for both survivors.
+
 **Date** 2026-11-30 (America/Chicago). **Script** [`physics/precision_requirements.py`](physics/precision_requirements.py) (NumPy only, under 1 s, ALL PASS). **Builds on** [published-data-tests-2026-11-30.md](published-data-tests-2026-11-30.md) (T1, T5) and [release-delay-experiment-proposal.md](release-delay-experiment-proposal.md) (c9c509f).
 
 Labels: **DERIVED** by the script from the stated inputs. **CITED** from sources fetched on 2026-11-30 (quotes and links in the two documents above). **VECTOR** values read exactly from published vector figures (`physics/data/*.csv`). **ASSUMED** is a stated convention or modelling choice. **UNVERIFIED** is not established.

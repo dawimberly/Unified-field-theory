@@ -32,14 +32,12 @@ Labels used throughout the repo: **DERIVED** (computed from stated inputs by a c
    - [chronon-release-time-link.md](chatgpt/chronon-release-time-link.md): τ = ħ/E is excluded by helium, the universal τ_c is allowed, and the gravity link is relabeling.
 3. **Evidence and bounds**
    - [published-data-tests-2026-11-30.md](chatgpt/published-data-tests-2026-11-30.md):
-     - attoclock (H): τ_c ≲ 10.3 as (95 %), with the data sitting 2.5σ on the wrong side for a delay;
+     - attoclock (H): τ_c ≲ 10.3 as (95 %), with the data sitting 2.5σ on the advance side (wrong sign for a delay; the right sign for the causal all-pass, but ~10× the window and read as an intensity systematic, not evidence);
      - H₂ vs correlated TDSE: |d| < 350 zs;
      - CO, W(110), and HHG are uninformative.
 4. **What a decisive test needs**
-   - [precision-requirements-2026-11-30.md](chatgpt/precision-requirements-2026-11-30.md):
-     - attoclock: total σ ≤ 0.213 as (×30), with intensity scale ≤ 0.27 %;
-     - keV streaking: ×54–86.
-   - The attoclock spec holds in every surviving branch. The keV spec has to be redone for the all-pass shape (synthesis Sec. 4).
+   - [precision-requirements-2026-11-30.md](chatgpt/precision-requirements-2026-11-30.md): attoclock total σ ≤ 0.213 as (×30), intensity scale ≤ 0.27 %. The keV half of that note used the excluded minimum-phase kernel and should not be used.
+   - [all-pass-precision-requirements-2026-12-01.md](chatgpt/all-pass-precision-requirements-2026-12-01.md) and [script](chatgpt/physics/allpass_streaking_spec.py): all-pass signature and both-survivor spec. At 5 keV, 3σ at 0.35 as needs 74.5 zs (×134 vs 10 as); at 12.8 keV, 107 zs (×93). The causal all-pass is an *advance*. Attoclock magnitude spec unchanged; sign can distinguish all-pass from incoherent.
 5. **Proposed experiments**
    - [release-delay-experiment-proposal.md](chatgpt/release-delay-experiment-proposal.md): same-pulse slow/fast photolines at LCLS-class facilities. **Its Table A assumes the coherent minimum-phase kernel that is now excluded.** See the banner in that file.
 6. **Cross-track synthesis (2026-12-01)**
@@ -52,8 +50,8 @@ Labels used throughout the repo: **DERIVED** (computed from stated inputs by a c
 
 **Open items for the core**
 - PHY-37: waiting on Frankfurt event-level H₂ data.
-- The attoclock at the PHY-52 spec (H, 770 nm, 9 intensities).
-- An all-pass keV prediction for LCLS-II-HE-class streaking.
+- The attoclock at the PHY-52 spec (H, 770 nm, 9 intensities): **still open**. Magnitude spec unchanged (σ ≤ 0.213 as, ×30); intensity scale ≤ 0.27 %.
+- All-pass keV prediction and precision spec for LCLS-II-HE-class streaking: **done**, 2026-12-01 ([all-pass-precision-requirements-2026-12-01.md](chatgpt/all-pass-precision-requirements-2026-12-01.md)). Causal (UHP-analytic) all-pass: E_1/2 = 2ħ/τ_c, |S|(5 keV) = 224–829 zs, sign is an advance; 3σ at 0.35 as needs 74.5 zs at 5 keV (×134 vs 10 as) or 107 zs at 12.8 keV (×93). Wigner −a_0/v and sum rules do not exclude the window. The theoretical weakness is a universal amplitude zero with no mechanism. Measurement remains a next-generation target (timing gap plus keV imaging).
 - Photoelectron quantum-yield data at keV: **done**, 2026-12-01. The redirected-flux loophole is closed ([synthesis §9](chatgpt/cross-track-synthesis-2026-12-01.md)). Conservative gas-phase bound τ_c < 113 zs; Si photodiode bound τ_c < 21 zs.
 
 ---
