@@ -6,6 +6,8 @@
 
 ## Latest checkpoint — November 30, 2026
 
+- [Published-data tests for a finite release delay](published-data-tests-2026-11-30.md) and [script](physics/published_data_tests.py) — Hypothesis-neutral. **DERIVED/DIGITIZED** The H-atom attoclock (Sainadh 2019) is the first absolute, field-referenced observable: exp − Coulomb TDSE = −10.6 ± 4.2 as (wrong sign for a delay). A universal τ_c ≳ 7 as is excluded in both conventions (E≈0 reading), closing the group gap above 251 as. The 425 zs–0.9 as window is allowed (Δχ² ≤ 1.1) and needs about 30× better precision. CO stereo delays (Vos 2018) are ~53× too coarse. The W(110) absolute chain (Ossiander 2018) cancels a universal τ_c (≤16 zs vs ±3 as). The HHG lock/unlock asymmetry is not testable (absorbed by the baseline). No anomaly attributable to a release delay.
+
 - [Experimental proposal: universal photoemission release time τ_c](release-delay-experiment-proposal.md), [prediction script](physics/make_release_delay_prediction.py) and [figure](figures/release_delay_prediction.png) — **ASSUMED** hypothesis (universal exponential release, τ_c window 425 zs–0.9 as from H₂ ceilings; the H₂ angle effect is 1.3σ, not significant). **DERIVED** In the same pulse and atom, a fast photoelectron emerges *earlier* than a 10 eV one by S = 87–206 zs (τ_c=425 zs) to 410–727 zs (0.9 as) at 1.5 keV (phase/group), growing ∝E² and saturating at τ_c above E_1/2=ħ/τ_c (0.73–1.55 keV, group). Detection needs 1σ ≈ 0.03–0.3 as. **CITED** The best keV method (LCLS angular streaking, Driver 2024 Nature) is at ≲10 as systematic and <5 as reference theory, and HHG streaking (Ossiander 2017) at about 1 as for ≤113 eV photons, so it is **not feasible today** (gap about 30–350×). A null at 0.1 as would exclude the whole window. No gravitational claim.
 
 - [Chronon τ_c = do-si-do release time?](chronon-release-time-link.md) and [check script](physics/check_chronon_release_link.py) — **DERIVED** The H₂ data give only ceilings (fork A τ₀ ≲ 0.76–0.90 as; |d₁| < 425/489 zs; d=0 allowed), so they do not fix τ_c. These readings give f_c ≈ 1.8–3.7e17 Hz, mc² ≈ 0.73–1.55 keV and a 1.3–2.7 Å range: not radiable as GWs, graviton-mass reading excluded by 3e25, and gravitational-strength Yukawa, stellar-cooling and atomic bounds trivially safe. The energy-dependent τ=ħ/E is excluded by Ossiander 2017 He direct/shake-up delays (χ² 96–568 vs 1.34) and is circular (F=1/2 ≡ V=0.50). A universal τ_c is excluded only above about 6–9 as (ASSUMED kernel transfer); H₂-scale τ_c gives ≤9 zs in He, so it is allowed but untested. Prediction: 0.03–0.7 as extra delay between 10 eV and keV photoelectrons. The gravitational link is relabeling. No spin-2 or quantum-gravity result.
@@ -40,6 +42,8 @@
 **Next calculation:** Optimize the scalar state for the dressed mean stiffness and compare actual component observables and energy. **DERIVED** A truly connected six-regular backbone with its own frozen Gaussian and independent uniform nonedge dressing cannot match the product benchmark; this is a restricted variational obstruction, not a full-model no-go. **UNVERIFIED** Adaptive Gaussian/scalar states, correlated additions and unrestricted connected ground states remain open.
 
 ### Added checkpoint archive
+
+- [Published-data tests for a finite release delay](published-data-tests-2026-11-30.md)
 
 - [Experimental proposal: universal photoemission release time τ_c](release-delay-experiment-proposal.md)
 
