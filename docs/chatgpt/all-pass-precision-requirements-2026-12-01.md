@@ -6,7 +6,7 @@ Labels: **DERIVED** by the script from the stated inputs. **CITED** from sources
 
 The interval τ_c = 0.35–0.9 as (REPO, 0b41390 and ee733ec) is a **motivating range** of H₂ ceilings, not a window and not a lower bound on an isotropic τ_c: the 0.35 as edge comes from |d| < 350 zs on an *angle-dependent* term. Nothing bounds an isotropic τ_c from below. The only real ceiling on a universal τ_c is the attoclock, 10.3 as at 95 % (REPO ee733ec). The minimum-phase exclusion holds for any τ_c above ~21–113 zs, independently of the motivating range. The incoherent (pure-delay) branch is allowed anywhere under the attoclock ceiling.
 
-This note covers the two principal surviving branches: the **causality-compatible all-pass** (energy-dependent *delay*, unit modulus) and a **pure time translation** H = exp(i E τ_c/ħ) (a global clock offset, flat delay, attoclock only). The contrived two-population kernel is left to synthesis §3.4.
+This note covers the two principal surviving branches: the **causality-compatible all-pass** (energy-dependent *delay*, unit modulus) and a **pure time translation** H = exp(i E τ_c/ħ) (a global clock offset, flat delay, attoclock only). The contrived two-population kernel is left to synthesis §3.4. Its high-energy cross-section deficit is 1−(1−p)² = 2p−p² ≈ 2p (script `two_population_deficit`).
 
 ---
 
@@ -128,19 +128,20 @@ Official statements of the date when user operations start therefore range over 
 
 **Optical sum rules: satisfied automatically.** |H| = 1 on the real axis, so the photoionization cross section is unchanged. Thomas–Reiche–Kuhn / oscillator-strength sum rules, and the X-ray attenuation and ionization tests that excluded the minimum-phase kernel, are untouched. That is the point of the all-pass.
 
-**Wigner causality bound on negative delays: does not exclude the motivating range.** CITED, Wigner, *Phys. Rev.* **98**, 145 (1955): "the scattered wave cannot leave the scatterer before the incident wave has reached it"; "the 'retardation' cannot assume arbitrarily large negative values, in classical theory it could not be less than −2a"; "dn/dk > −a"; "the wave nature of the particles does permit some infringement"; "nevertheless, (2) is essentially preserved also in quantum theory. It does hold, in particular, for large k."
+**Wigner causality bound: inapplicable to a delay.** The bound τ > −2a/v (Wigner 1955) constrains advances. The causal all-pass is a delay, so the −28 as (−a₀/v at 10 eV) figure does not test this branch.
 
-The corresponding time-delay bound is τ > −2a/v (and, for photoionization as half-scattering, a tighter τ > −a/v is sometimes used). Taking a = a_0 (atomic size; a smaller a is the more restrictive choice) and a non-relativistic v = c √(2E/m_e c²) (at 5 keV, v/c ≈ 0.14, so a relativistic correction is about 1 % and is not needed for this bound):
+**Atomic Wigner term and theory uncertainty.** Real atoms already have positive, energy-dependent Wigner (and Coulomb–laser) delays of tens to hundreds of attoseconds at low energy, falling with E. A universal sub-as Lorentzian has to be extracted from under that channel-specific term. Table |S| and the 75–107 zs timing specification assume a calibrated ab initio subtraction. Fetched 1 December 2026:
 
-| E | −2 a_0/v | −a_0/v | all-pass delay in the motivating range |
-|---|---|---|---|
-| 10 eV (slow line; most restrictive) | −56.4 as | −28.2 as | 0.35–0.90 as |
-| 100 eV | −17.8 as | −8.9 as | 0.35–0.90 as |
-| 5 keV | −2.52 as | −1.26 as | only 27–71 zs (almost saturated) |
+- Isinger et al., *Science* **358**, 893 (2017), doi 10.1126/science.aao7043: neon 2s Wigner delay “approximately equal to −3 as” between 65 and 100 eV; 2s–2p difference agrees with calculations “within a few attoseconds.”
+- Kheifets, *J. Phys. B* **56**, 022001 (2023), doi 10.1088/1361-6455/acb188, Table 1: Ne 2s–2p at 105 eV, theories 8.4–12 as, Isinger experiment 11 ± 7 as. Near the Ar 3s Cooper minimum, correlation “drives the time delay in the 3s shell to several hundreds of attoseconds.”
+- Palatchi et al., *J. Phys. B* **47**, 245003 (2014), doi 10.1088/0953-4075/47/24/245003: extracted rare-gas delays “are consistent within 30 as over the energy range from 10 to 50 eV.”
+- Driver et al. 2024 (already cited): delays “ranging up to 700 attoseconds” near the O K threshold of NO; a high-energy N K reference “calculated with confidence to be less than ∼5 as.”
 
-A delay of 0.90 as at 10 eV is far inside the bound (the bound is a lower, not an upper, limit on τ). The bound does not exclude the motivating range at atomic size. (Using a few times a_0 only loosens it.) A slow-electron delay falling at high energy also resembles ordinary Wigner (~2a/v) delay; see §3.
+The required theory accuracy on the slow-minus-fast atomic delay is 75–107 zs (0.075–0.107 as) at 3σ for 0.35 as. Existing consistency is a few as in the cleanest valence cases, ~30 as over 10–50 eV, and ≲5 as for Driver's high-energy reference — still a factor of 50–70 coarser than 75–107 zs (400× if the 30 as figure is used). No calibrated ab initio subtraction at 5–13 keV at this accuracy was found. Without one, the shape test is limited by theory uncertainty, not just by σ(S).
 
-**No other hard constraint was found** that the all-pass must satisfy and that the motivating range fails. The remaining objection is theoretical, not a sum-rule or causality exclusion: see §8.
+**Lorentzian vs E^{−1/2} (DERIVED, script `shape_discrimination`).** Wigner ~ E^{−1/2} only in a Coulomb-like regime, away from thresholds and resonances. On the proposed scan (slow line fixed at 10 eV, fast line 1–13 keV) the two are *not* degenerate: between 1.5 and 12.8 keV, S for E^{−1/2} rises by only 6%, while the 0.35 as all-pass still rises through E_{1/2} by a factor of 6.7. Best-fit residual on a six-point grid: 111 zs (E^{−1/2}; A E^{−1/2}+B is the same, because a constant cancels in S), or 88 zs for free n (including the log limit). A 3σ distinction needs σ ≲ 82 zs (E^{−1/2}) or ≲ 58 zs (free n) per point, comparable to the 75 zs timing spec. A two-point measurement at 5 and 12.8 keV *is* nearly degenerate with A E^{−n} at 0.90 as (residual 0.12 zs), because both points sit past E_{1/2}. Discrimination requires a scan through E_{1/2}, not two high-energy lines.
+
+
 
 ---
 

@@ -265,17 +265,128 @@ def energy_pairs(prec):
     return prec[12800]
 
 
-def wigner_note():
-    print("\n=== Wigner bound (now automatically satisfied) and resemblance to ordinary Wigner delay ===")
-    print("  Causal all-pass delay is positive, so Wigner's tau > -2a/v is automatic.")
-    print("  A slow-electron delay that falls toward zero at high E resembles an ordinary")
-    print("  Wigner/EWS delay (e.g. ~2a/v ~ E^{-1/2}).  The all-pass shape is Lorentzian in E,")
-    print("  not 1/v; a scan through E_1/2 can still discriminate, but the signature is less")
-    print("  distinct from conventional delay than an advance would have been.")
-    for E in (10, 100, 5000):
-        bound2 = 2 * A0 / v_of(E) / AS
-        print(f"    E={E:5d} eV: 2 a0/v = {bound2:.2f} as  (ordinary travel-time scale)")
-    check(True, "positive all-pass delay satisfies the Wigner lower bound automatically")
+def _S_power(E, A, n, elo=E_LO):
+    """S(E) = A (elo^{-n} - E^{-n}); n=0 is the log limit A ln(E/elo)."""
+    E = np.asarray(E, dtype=float)
+    if abs(n) < 1e-12:
+        return A * np.log(E / elo)
+    return A * (elo ** (-n) - E ** (-n))
+
+
+def _fit_power(E, S, n=None, n_grid=None):
+    E = np.asarray(E, dtype=float)
+    S = np.asarray(S, dtype=float)
+
+    def fit_fixed(nfix):
+        if abs(nfix) < 1e-12:
+            d = np.log(E / E_LO)
+        else:
+            d = E_LO ** (-nfix) - E ** (-nfix)
+        denom = np.dot(d, d)
+        A = (np.dot(d, S) / denom) if denom > 0 else 0.0
+        pred = A * d
+        rms = float(np.sqrt(np.mean((S - pred) ** 2)))
+        return {"n": float(nfix), "A": float(A), "pred": pred, "rms": rms}
+
+    if n is not None:
+        return fit_fixed(n)
+    best = None
+    grid = n_grid if n_grid is not None else np.concatenate(([0.0], np.linspace(0.02, 2.5, 500)))
+    for ntry in grid:
+        rec = fit_fixed(ntry)
+        if best is None or rec["rms"] < best["rms"]:
+            best = rec
+    return best
+
+
+def shape_discrimination():
+    """Lorentzian all-pass S vs A E^{-1/2}, A E^{-1/2}+B (B drops out of S), and A E^{-n}."""
+    print("\n=== Shape discrimination: all-pass Lorentzian vs power-law Wigner forms ===")
+    print("  Observable S(E)=delta(E_lo)-delta(E) with E_lo=10 eV.  A constant B cancels in S,")
+    print("  so A E^{-1/2}+B is the same test as A E^{-1/2}.")
+    print("  Wigner ~ E^{-1/2} only in a Coulomb-like regime, away from thresholds and resonances.")
+    grids = {
+        "proposed 1-13 keV (6 pts)": np.array([1000., 1500., 3000., 5000., 9000., 12800.]),
+        "dense 1-13 keV (13 pts)": np.geomspace(1000.0, 13000.0, 13),
+        "two-line 5 and 12.8 keV": np.array([5000., 12800.]),
+        "scan through E_1/2 from 0.2 keV (12 pts)": np.array(
+            [200., 400., 700., 1000., 1500., 2000., 3000., 4000., 5000., 7000., 9000., 12800.]
+        ),
+    }
+
+    def sigma_3s(rms, N, k):
+        dof = max(N - k, 1)
+        return rms * np.sqrt(dof) / 3.0, dof
+
+    results = {}
+    for tc in (T_LO, T_HI):
+        print(f"  true model: all-pass at tau_c = {tc:.2f} as  (E_1/2 = {2*HBAR/(tc*AS):.0f} eV)")
+        for gname, E in grids.items():
+            Strue = np.array([S_mag(e, tc) * 1000.0 for e in E])  # zs
+            print(f"    {gname}: S = [{', '.join(f'{s:.1f}' for s in Strue)}] zs")
+            for label, nfix, k in (("A E^{-1/2}", 0.5, 1), ("A E^{-n} (free n, incl. log)", None, 2)):
+                fit = _fit_power(E, Strue, n=nfix)
+                sig, dof = sigma_3s(fit["rms"], len(E), k)
+                print(f"      {label}: n={fit['n']:.3f}, rms={fit['rms']:.2f} zs, "
+                      f"sigma for 3sigma distinction (N-k={dof}) <= {sig:.2f} zs")
+                results[(tc, gname, label)] = (fit, sig)
+    # dynamic range
+    s15, s128 = S_mag(1500, T_LO) * 1000, S_mag(12800, T_LO) * 1000
+    r_ap = s128 / s15
+    r_w = (E_LO ** (-0.5) - 12800 ** (-0.5)) / (E_LO ** (-0.5) - 1500 ** (-0.5))
+    print(f"  dynamic range 1.5-12.8 keV: all-pass (0.35 as) S ratio = {r_ap:.2f}; "
+          f"E^{{-1/2}} S ratio = {r_w:.3f} (only {(r_w-1)*100:.1f} % rise).")
+    # checks
+    fit_half, sig_half = results[(T_LO, "proposed 1-13 keV (6 pts)", "A E^{-1/2}")]
+    check(fit_half["rms"] > 80.0,
+          f"E^{{-1/2}} is not degenerate with all-pass on the 1-13 keV 6-pt scan (rms={fit_half['rms']:.1f} zs)")
+    check(70.0 < sig_half < 100.0,
+          f"3sigma distinction from E^{{-1/2}} on that grid needs sigma <= {sig_half:.1f} zs (comparable to 74.5 zs timing spec)")
+    fit_n, sig_n = results[(T_LO, "proposed 1-13 keV (6 pts)", "A E^{-n} (free n, incl. log)")]
+    check(fit_n["rms"] > 60.0,
+          f"free-n power law is not degenerate on the 6-pt 1-13 keV scan (rms={fit_n['rms']:.1f} zs)")
+    fit_2, sig_2 = results[(T_HI, "two-line 5 and 12.8 keV", "A E^{-n} (free n, incl. log)")]
+    check(fit_2["rms"] < 2.0,
+          f"two-line 5 & 12.8 keV at 0.90 as IS nearly degenerate with free n (rms={fit_2['rms']:.2f} zs); a scan through E_1/2 is required")
+    print("  Verdict: over the proposed 1-13 keV scan, a fixed E^{-1/2} (and E^{-1/2}+B) is")
+    print("  clearly distinguishable: it is already almost flat, while the 0.35 as all-pass is")
+    print("  still rising through E_1/2.  Free n is not degenerate on that scan either")
+    print(f"  (rms={fit_n['rms']:.0f} zs; sigma <~ {sig_n:.0f} zs at 6 points).  A two-point")
+    print("  5 and 12.8 keV measurement is nearly degenerate with A E^{-n} at 0.90 as")
+    print("  (both points sit past E_1/2, on the plateau).  Discrimination requires a scan")
+    print("  through E_1/2, not two high-energy lines alone.")
+    return results
+
+
+def two_population_deficit():
+    """H = (1-p) + p/(1-i x).  At high E, |H|^2 -> (1-p)^2, deficit = 2p-p^2 ~= 2p."""
+    print("\n=== Two-population high-energy cross-section deficit ===")
+    print("  H(E) = (1-p) + p/(1 - i E tau/hbar)  (prompt fraction 1-p plus a delayed exponential).")
+    print("  As E -> oo, H -> 1-p, so |H|^2 -> (1-p)^2 and the deficit is 1-(1-p)^2 = 2p-p^2.")
+    print("  For small p this is ~= 2p.  (Same |H| in the opposite-i convention.)")
+    # numerical check at large E, and the p=0.016, tau=28 as case from the synthesis scan
+    E_inf = 1.0e7  # eV
+    for p, tau in ((0.02, 1.0), (0.016, 28.0), (0.10, 1.0)):
+        x = E_inf * tau * AS / HBAR
+        H = (1 - p) + p / (1 - 1j * x)
+        defc = 1.0 - abs(H) ** 2
+        exact = 1.0 - (1 - p) ** 2
+        approx = 2 * p
+        print(f"    p={p}, tau={tau} as, E={E_inf:.0e} eV: deficit={defc:.6f}, "
+              f"2p-p^2={exact:.6f}, 2p={approx:.4f}")
+        check(abs(defc - exact) < 1e-6,
+              f"high-E deficit equals 2p-p^2 for p={p}")
+        if p <= 0.02:
+            check(abs(approx - exact) / exact < 0.02,
+                  f"2p approximates 2p-p^2 to <2% at p={p}")
+    # also check a finite keV energy is already close
+    p, tau, E = 0.016, 28.0, 5000.0
+    x = E * tau * AS / HBAR
+    H = (1 - p) + p / (1 - 1j * x)
+    defc = 1.0 - abs(H) ** 2
+    exact = 1.0 - (1 - p) ** 2
+    print(f"    at 5 keV, p=0.016, tau=28 as: deficit={defc:.6f} (exact high-E 2p-p^2={exact:.6f})")
+    check(abs(defc - exact) / exact < 0.02, "at 5 keV the deficit is already within 2% of 2p-p^2")
 
 
 def attoclock_incoherent():
@@ -390,7 +501,8 @@ def main():
     allpass_shape()
     p = precision_table()
     energy_pairs(p)
-    wigner_note()
+    shape_discrimination()
+    two_population_deficit()
     attoclock_incoherent()
     margolus_levitin()
     make_figure(p)
