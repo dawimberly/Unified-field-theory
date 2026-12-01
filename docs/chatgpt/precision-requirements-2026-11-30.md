@@ -30,7 +30,7 @@ Labels: **DERIVED** by the script from the stated inputs. **CITED** from sources
 
 **Inputs.**
 - CITED: λ = 770 nm, "1° … ≈ 7.13 attoseconds"; per-point errors (VECTOR) 1.42–2.18°; Coulomb-TDSE offsets 7.7–16.1° with fit errors 0.14–0.25°; the two TDSE codes differ by 0.24° at 1.65×10¹⁴ (13.83 vs 13.59°); short-range (Yukawa) offsets up to |0.13|°.
-- CITED, Sainadh thesis Sec. 4.7: the in situ intensity method "typically suffers from 10% error". Thesis p. 2160 region: few-cycle intensities with an H standard "calibrated within an accuracy of 1%".
+- CITED, Sainadh thesis Sec. 4.7: the in situ intensity method "typically suffers from 10% error". Thesis PDF p. 67: few-cycle intensities with an H standard "calibrated within an accuracy of 1%"; the 10 % quote is on PDF p. 92.
 
 **Signal (DERIVED).** τ_c = 0.35 as → **0.049°**; 0.9 as → **0.126°**.
 
