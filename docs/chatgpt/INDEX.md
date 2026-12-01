@@ -6,6 +6,8 @@
 
 ## Latest checkpoint — November 30, 2026
 
+- [Precision requirements for the τ_c window](precision-requirements-2026-11-30.md) and [script](physics/precision_requirements.py) — **DERIVED** Testing τ_c = 0.35–0.9 as needs a total σ ≤ 0.213 as for 95% exclusion (0.117 as for 3σ at 0.35 as). Attoclock (H, 770 nm): ×30 overall; intensity scale ≤ 0.27 % (the best demonstrated 1 % leaves a 0.44 as floor), TDSE/Yukawa offsets ≤ 0.017°, ≈650× data. Longer λ shrinks the angular signal. keV streaking: ×54+ at 5 keV. H₂ angle: tests only an angle term; settling the +106 zs residual needs 35 zs (×3.5: 4× events, zero point ±0.006 au). The best target is the attoclock spec.
+
 - [Published-data tests for a finite release delay](published-data-tests-2026-11-30.md), [script](physics/published_data_tests.py) and vector-extracted data ([attoclock](physics/data/sainadh2019_fig3_vector.csv), [H₂ thesis](physics/data/grundmann2022_fig12_vector.csv)) — Hypothesis-neutral. **VECTOR/FITTED** H-atom attoclock (Sainadh 2019; exact Fig. 3 values from the NSF PAR manuscript; 10 % intensity systematic from the thesis): exp − Coulomb TDSE = −10.6 ± 6.3 as, the wrong sign for a delay. A universal τ_c ≳ 10.3 as is excluded in both conventions (E≈0 reading); the window is allowed and needs about 44× better precision. H₂ slope vs correlated TDSE (Grundmann thesis Fig. 12.4C): d = +106 ± 124 zs (0.9σ), so |d| < 350 zs (was 425). CO stereo is ~53× too coarse, the W(110) chain cancels, and the HHG lock/unlock test is not testable. Open-data search: no Source Data for the attoclock; Grundmann Zenodo 3899920 was already used. No anomaly attributable to a release delay.
 
 - [Experimental proposal: universal photoemission release time τ_c](release-delay-experiment-proposal.md), [prediction script](physics/make_release_delay_prediction.py) and [figure](figures/release_delay_prediction.png) — **ASSUMED** hypothesis (universal exponential release, τ_c window 425 zs–0.9 as from H₂ ceilings; the H₂ angle effect is 1.3σ, not significant). **DERIVED** In the same pulse and atom, a fast photoelectron emerges *earlier* than a 10 eV one by S = 87–206 zs (τ_c=425 zs) to 410–727 zs (0.9 as) at 1.5 keV (phase/group), growing ∝E² and saturating at τ_c above E_1/2=ħ/τ_c (0.73–1.55 keV, group). Detection needs 1σ ≈ 0.03–0.3 as. **CITED** The best keV method (LCLS angular streaking, Driver 2024 Nature) is at ≲10 as systematic and <5 as reference theory, and HHG streaking (Ossiander 2017) at about 1 as for ≤113 eV photons, so it is **not feasible today** (gap about 30–350×). A null at 0.1 as would exclude the whole window. No gravitational claim.
@@ -42,6 +44,8 @@
 **Next calculation:** Optimize the scalar state for the dressed mean stiffness and compare actual component observables and energy. **DERIVED** A truly connected six-regular backbone with its own frozen Gaussian and independent uniform nonedge dressing cannot match the product benchmark; this is a restricted variational obstruction, not a full-model no-go. **UNVERIFIED** Adaptive Gaussian/scalar states, correlated additions and unrestricted connected ground states remain open.
 
 ### Added checkpoint archive
+
+- [Precision requirements for the τ_c window](precision-requirements-2026-11-30.md)
 
 - [Published-data tests for a finite release delay](published-data-tests-2026-11-30.md)
 
