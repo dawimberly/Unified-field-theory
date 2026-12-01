@@ -1,8 +1,12 @@
 # ChatGPT Physics research index
 
-**Conversation date range** 2025-03-30 to 2026-11-30 (recovered records)
+**Conversation date range** 2025-03-30 to 2026-12-01 (recovered records)
 
 **UNVERIFIED** This index catalogs the recovered Hopfion capture rule, field-stability and induced-gravity research. **ASSUMED** The original hypotheses remain working premises where the archive treated them as such. **UNVERIFIED** Missing conversation dates, provisional claims and incomplete citation locations remain open.
+
+## Latest checkpoint — December 1, 2026
+
+- [Audit of repo assumptions against 2026 settled mathematics](solved-math-2026-audit.md) — **CITED** (sources re-fetched this session). Alpöge's Lean proof of the Riemann hypothesis, including GRH for Dirichlet L-functions, was certified by the Lean FRO and Mathlib on 21 November 2026; Clay still lists it Active, with no prize. OpenAI's 8 September forced Navier–Stokes blowup addresses Clay C and D; Clay called it "apparently been settled" on 11 September, still lists it Active, and has awarded no prize. The 20 November unforced (A/B) claim is **UNVERIFIED** (numerical certificate unreleased). A 2026 Yang–Mills existence construction does not prove the mass gap. **DERIVED** from a full-tree search: no repo calculation assumes RH or NS regularity, so nothing is confirmed or contradicted. ζ(2), ζ(3), ζ(9) and "Riemann" as tensor or quadrature are not RH. "Mass gap" hits are laboratory mass ratios, not Jaffe–Witten. The hypersphere multi-fluid churn is an **ASSUMED** mapping, not Navier–Stokes; if it were a literal smooth continuum fluid, a regulator would be needed, and the repo already has candidate cutoffs (Planck, compactification, chronon, lattices) that are not derived as NS regulators.
 
 ## Latest checkpoint — November 30, 2026
 
@@ -44,6 +48,8 @@
 **Next calculation:** Optimize the scalar state for the dressed mean stiffness and compare actual component observables and energy. **DERIVED** A truly connected six-regular backbone with its own frozen Gaussian and independent uniform nonedge dressing cannot match the product benchmark; this is a restricted variational obstruction, not a full-model no-go. **UNVERIFIED** Adaptive Gaussian/scalar states, correlated additions and unrestricted connected ground states remain open.
 
 ### Added checkpoint archive
+
+- [Audit of repo assumptions against 2026 settled mathematics](solved-math-2026-audit.md)
 
 - [Precision requirements for the τ_c window](precision-requirements-2026-11-30.md)
 
