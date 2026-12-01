@@ -1,14 +1,20 @@
 # Working paper: causality and absolute photoionization bounds on τ_c
 
-**PHY-57** (1 December 2026; revised the same day). Author: Dan Wimberly (independent researcher, San Antonio, Texas).
+**PHY-57**, working paper **v4**, 1 December 2026. Author: Dan Wimberly (independent researcher, San Antonio, Texas).
 
 - Source: [`release_time_bounds.tex`](release_time_bounds.tex), [`refs.bib`](refs.bib)
 - Figures: [`figures/`](figures/)
-- Compiled PDF: [`release_time_bounds.pdf`](release_time_bounds.pdf) (letter; this revision is 9 pages)
+- Compiled PDF: [`release_time_bounds.pdf`](release_time_bounds.pdf) (letter; 9 pages)
+- The title page carries the label **Working paper v4, 1 December 2026** and a **Source commit** hash. That hash is the commit that contains this source tree (tex, bib, figures, and scripts); a follow-up commit stamps the hash into the PDF.
 
 This is a working paper, not a journal or arXiv submission. Every numerical claim is taken from the committed 30 November and 1 December 2026 analyses in this repository, or from sources cited with DOI or arXiv id.
 
-The same-day revision corrects a sign-convention inconsistency in the first draft (commit `af3a1fe`): one convention (time factor e^{−iEt/ħ}, causal ⇒ analytic in the upper half-plane, τ_g = +ħ ∂φ/∂E) is used throughout, the causal all-pass is restated as a delay, the 0.35–0.9 as interval is restated as a motivating range rather than a window, the incoherent branch is restated as a global clock offset, and the Margolus–Levitin thresholds are reported using the photon energy. Magnitudes were unchanged.
+## Revision history
+
+- **v1** (`af3a1fe`, 1 December 2026): first draft.
+- **v2** (`3a96327`, 1 December 2026): one sign convention throughout; causal all-pass restated as a delay; 0.35–0.9 as restated as a motivating range; incoherent branch restated as a global clock offset; Margolus–Levitin thresholds reported using the photon energy. Magnitudes unchanged.
+- **v3** (`ae4db44`, 1 December 2026): Wigner causality bound marked inapplicable to a delay; keV shape test quantified as theory-limited; Lorentzian vs E^{−1/2} discrimination; two-population deficit 2p−p² derived; abstract shortened; bibliographic notes cleaned.
+- **v4** (this revision, 1 December 2026): p in the two-population kernel identified as an amplitude weight (delayed flux ~p², not p); Δχ² = 9 sigma convention stated and matched to the script; “tens to hundreds of attoseconds” softened to match the citations; recommended slow line 50–100 eV; version label and source-commit stamp on the title page.
 
 ## Compile
 
