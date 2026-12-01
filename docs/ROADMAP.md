@@ -42,7 +42,9 @@ Labels used throughout the repo: **DERIVED** (computed from stated inputs by a c
    - [release-delay-experiment-proposal.md](chatgpt/release-delay-experiment-proposal.md): same-pulse slow/fast photolines at LCLS-class facilities. **Its Table A assumes the coherent minimum-phase kernel that is now excluded.** See the banner in that file.
 6. **Cross-track synthesis (2026-12-01)**
    - [cross-track-synthesis-2026-12-01.md](chatgpt/cross-track-synthesis-2026-12-01.md), with its [script](chatgpt/physics/cross_track_synthesis.py).
-7. **Supporting stage results**
+7. **Working paper (PHY-57, 2026-12-01)**
+   - [Causality and absolute photoionization bounds on a universal photoemission release time](paper/release_time_bounds.pdf) ([tex](paper/release_time_bounds.tex), [notes](paper/README.md)). 8-page working paper: kernel definitions, KK + attenuation/ionization exclusion, surviving branches, and experimental requirements. Not submitted.
+8. **Supporting stage results**
    - [hyperfield/HYPERFIELD_RESULTS.md](hyperfield/HYPERFIELD_RESULTS.md)
    - [hyperfield/WRITEUP.md](hyperfield/WRITEUP.md)
    - [STAGE53](hyperfield/STAGE53_lpf_highfreq.md)
