@@ -35,6 +35,7 @@ tau_c is the attoclock (10.3 as at 95%).
 Inputs fetched 2026-12-01 (quotes in the companion .md).  No tuned
 parameters.  NumPy + matplotlib.  Prints ALL PASS.
 """
+import math
 import os
 import numpy as np
 import matplotlib
@@ -299,6 +300,35 @@ def _fit_power(E, S, n=None, n_grid=None):
     return best
 
 
+def chi2_3sigma(k):
+    """Exact 3-sigma (two-sided, P = erf(3/sqrt2) = 0.9973002) chi^2 quantile for k = 1 or 2 dof.
+    k=1: x = 3^2 = 9 exactly.  k=2: CDF = 1 - exp(-x/2) => x = -2 ln(erfc(3/sqrt2)) = 11.829.
+    (no scipy needed; equals scipy.stats.chi2.ppf(0.9973002039, k))"""
+    if k == 1:
+        return 9.0
+    if k == 2:
+        return -2.0 * math.log(math.erfc(3.0 / math.sqrt(2.0)))
+    raise ValueError("only k=1,2 implemented")
+
+
+DCHI2 = {1: chi2_3sigma(1), 2: chi2_3sigma(2)}
+
+
+def sig_equiv(delta, k):
+    """Gaussian-equivalent significance (two-sided) of Delta chi^2 = delta at k dof; k=1,2."""
+    if k == 1:
+        return math.sqrt(delta)
+    p = math.exp(-delta / 2.0)                    # k=2 tail probability
+    lo, hi = 0.0, 10.0
+    for _ in range(100):                           # bisect erfc(z/sqrt2) = p
+        mid = 0.5 * (lo + hi)
+        if math.erfc(mid / math.sqrt(2.0)) > p:
+            lo = mid
+        else:
+            hi = mid
+    return 0.5 * (lo + hi)
+
+
 def shape_discrimination():
     """Lorentzian all-pass S vs A E^{-1/2}, A E^{-1/2}+B (B drops out of S), and A E^{-n}."""
     print("\n=== Shape discrimination: all-pass Lorentzian vs power-law Wigner forms ===")
@@ -306,9 +336,12 @@ def shape_discrimination():
     print("  so A E^{-1/2}+B is the same test as A E^{-1/2}.")
     print("  Wigner ~ E^{-1/2} only in a Coulomb-like regime, away from thresholds and resonances.")
     print("  Sigma convention: chi^2 = sum_i resid_i^2 / sigma^2 over N points;")
-    print("  require Delta chi^2 = 9 vs the noiseless all-pass => sigma = sqrt(sum resid^2 / 9)")
-    print("  = rms * sqrt(N) / 3, with rms = sqrt(mean(resid^2)).  Fit-parameter count k is")
-    print("  reported but does not enter the threshold.")
+    print("  require Delta chi^2 = D_k vs the noiseless all-pass => sigma = sqrt(sum resid^2 / D_k)")
+    print("  = rms * sqrt(N) / sqrt(D_k), rms = sqrt(mean(resid^2)).  D_k is the exact two-sided 3-sigma")
+    print(f"  (99.73%) chi^2 quantile for k fitted parameters of the alternative: D_1 = {DCHI2[1]:.4f} (= 9),")
+    print(f"  D_2 = {DCHI2[2]:.4f}.  The older single-threshold D = 9 for k = 2 is only ~{sig_equiv(9.0, 2):.2f} sigma (lenient).")
+    print("  Caveat: the all-pass tau_c is itself a fitted parameter, so the test is not strictly nested;")
+    print("  D_k is the standard approximation, not a Monte-Carlo calibration.")
     grids = {
         "proposed 1-13 keV (6 pts)": np.array([1000., 1500., 3000., 5000., 9000., 12800.]),
         "dense 1-13 keV (13 pts)": np.geomspace(1000.0, 13000.0, 13),
@@ -319,13 +352,11 @@ def shape_discrimination():
     }
 
     # Convention (stated in the paper): chi^2 = sum_i resid_i^2 / sigma^2 over N points;
-    # require Delta chi^2 = 9 between the noiseless all-pass and the best-fit alternative
-    # (3 sigma for one interesting parameter).  Then
-    #   sigma = sqrt(sum resid^2 / 9) = rms * sqrt(N) / 3,
-    # with rms = sqrt(mean(resid^2)) = sqrt(sum resid^2 / N).
-    # The number of fit parameters k is reported but is not used in the threshold.
+    # require Delta chi^2 = D_k between the noiseless all-pass and the best-fit alternative,
+    # D_k = exact 3-sigma (two-sided 99.73%) chi^2 quantile for k parameters (k = 1: 9; k = 2: 11.83).
+    #   sigma = sqrt(sum resid^2 / D_k) = rms * sqrt(N) / sqrt(D_k).
     def sigma_3s(rms, N, k):
-        sig = rms * np.sqrt(N) / 3.0
+        sig = rms * np.sqrt(N) / np.sqrt(DCHI2[k])
         return sig, N
 
     results = {}
@@ -338,7 +369,7 @@ def shape_discrimination():
                 fit = _fit_power(E, Strue, n=nfix)
                 sig, dof = sigma_3s(fit["rms"], len(E), k)
                 print(f"      {label}: n={fit['n']:.3f}, k={k}, rms={fit['rms']:.2f} zs, "
-                      f"sigma (Delta chi^2=9, N={dof}) <= {sig:.2f} zs")
+                      f"sigma (Delta chi^2={DCHI2[k]:.2f}, N={dof}) <= {sig:.2f} zs")
                 results[(tc, gname, label)] = (fit, sig)
     # dynamic range
     s15, s128 = S_mag(1500, T_LO) * 1000, S_mag(12800, T_LO) * 1000
@@ -356,11 +387,16 @@ def shape_discrimination():
     pred6 = _fit_power(E6, S6, n=0.5)["pred"]
     sumsq = float(np.sum((S6 - pred6) ** 2))
     sig_from_sum = np.sqrt(sumsq / 9.0)
+    check(abs(DCHI2[2] - 11.829) < 0.001 and abs(sig_equiv(9.0, 2) - 2.5) < 0.1 and abs(sig_equiv(DCHI2[2], 2) - 3.0) < 1e-6,
+          f"2-dof 3-sigma threshold = {DCHI2[2]:.3f} (Delta chi^2=9 at 2 dof is only {sig_equiv(9.0, 2):.2f} sigma)")
     check(abs(sig_from_sum - sig_half) < 0.02,
           f"sigma formula sqrt(sum resid^2 / 9) reproduces the printed value ({sig_half:.2f} zs)")
     check(85.0 < sig_half < 96.0,
           f"3sigma distinction from E^{{-1/2}} on that grid needs sigma <= {sig_half:.1f} zs (Delta chi^2=9)")
     fit_n, sig_n = results[(T_LO, "proposed 1-13 keV (6 pts)", "A E^{-n} (free n, incl. log)")]
+    sumsq_n = float(np.sum((S6 - _fit_power(E6, S6, n=None)["pred"]) ** 2))
+    check(abs(np.sqrt(sumsq_n / DCHI2[2]) - sig_n) < 0.02 and 58.0 < sig_n < 66.0,
+          f"free-n 2-dof sigma = sqrt(sum resid^2 / {DCHI2[2]:.2f}) = {sig_n:.2f} zs reproduces the printed value")
     check(fit_n["rms"] > 60.0,
           f"free-n power law is not degenerate on the 6-pt 1-13 keV scan (rms={fit_n['rms']:.1f} zs)")
     fit_2, sig_2 = results[(T_HI, "two-line 5 and 12.8 keV", "A E^{-n} (free n, incl. log)")]
@@ -369,7 +405,7 @@ def shape_discrimination():
     print("  Verdict: over the proposed 1-13 keV scan, a fixed E^{-1/2} (and E^{-1/2}+B) is")
     print("  clearly distinguishable: it is already almost flat, while the 0.35 as all-pass is")
     print("  still rising through E_1/2.  Free n is not degenerate on that scan either")
-    print(f"  (rms={fit_n['rms']:.0f} zs; sigma <~ {sig_n:.0f} zs at 6 points).  A two-point")
+    print(f"  (rms={fit_n['rms']:.0f} zs; sigma <~ {sig_n:.0f} zs at 6 points, 2-dof threshold).  A two-point")
     print("  5 and 12.8 keV measurement is nearly degenerate with A E^{-n} at 0.90 as")
     print("  (both points sit past E_1/2, on the plateau).  Discrimination requires a scan")
     print("  through E_1/2, not two high-energy lines alone.")
