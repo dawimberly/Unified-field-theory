@@ -1,5 +1,13 @@
 # Proposal: test for a universal photoemission release time τ_c (425 zs – 0.9 as)
 
+> **Update 2026-12-01 (PHY-56): read this first.** Both conventions in A2 below, the phase delay arctan(ωτ)/ω and the group delay τ/[1+(ωτ)²], are the phase of one causal minimum-phase factor 1/(1+iωτ_c). By the Hilbert (Kramers–Kronig) relation, that same factor multiplies the photoionization cross section by 1/[1+(Eτ_c/ħ)²]. For the window, that means 74–99 % suppression of keV photoabsorption. Precision X-ray attenuation data (Si 5–20 keV, Au 38–50 keV) agree with theory to about 5 %, so this reading is **excluded** (τ_c < 48–69 zs). **Table A below therefore describes an excluded reading.** Surviving readings:
+> - an incoherent lag: S(E) = 0, attoclock only;
+> - all-pass: E_1/2 = 2ħ/τ_c, S(5 keV) = 224–829 zs;
+> - a contrived two-population kernel.
+>
+> See [cross-track-synthesis-2026-12-01.md](cross-track-synthesis-2026-12-01.md), Secs. 3–4. The text below is unchanged.
+
+
 **Date** 2026-11-30 (America/Chicago). **Status** experimental proposal for a *hypothesis*; nothing here is an observed effect. **Script** [`physics/make_release_delay_prediction.py`](physics/make_release_delay_prediction.py) (NumPy + matplotlib, about 1 s, ALL PASS). **Figure** [`figures/release_delay_prediction.png`](figures/release_delay_prediction.png). **Builds on** [chronon-release-time-link.md](chronon-release-time-link.md) (commit cdd9855).
 
 Labels: **DERIVED** comes from the stated model by the script. **ASSUMED** is a modelling choice. **CITED** is quoted from a source fetched on 2026-11-30, with its location. **UNVERIFIED** is not established. The proposal makes no gravitational, spin-2 or quantum-gravity claim.

@@ -1,0 +1,128 @@
+# Roadmap: one core claim, five optional side tracks
+
+**Date** 2026-12-01 (America/Chicago). **Purpose** This page is the map of the repository. One claim is the **core**. Everything else is a **side track**: separate, optional, and independent of the core. A failure in one track says nothing about the others, and no track borrows support from another unless the [cross-track synthesis](chatgpt/cross-track-synthesis-2026-12-01.md) shows a real shared equation, scale, or observable.
+
+Labels used throughout the repo: **DERIVED** (computed from stated inputs by a committed script), **ASSUMED** (a modelling choice or hypothesis), **CITED** (quoted from a source fetched in the session named), **FITTED** (a parameter fit to data), **UNVERIFIED** (not established). No file was deleted or moved in this reorganization. Every path below is unchanged; this page only links them.
+
+---
+
+## Core claim: a finite particle-to-wave release time τ_c
+
+**Statement (ASSUMED hypothesis).** A bound electron is a locked configuration. When a probe opens the lock, the electron is not released instantly. It is released over a finite, **universal** time τ_c (the same for every atom, shell, and energy), and the gate shows lock/unlock hysteresis. This grew out of Dan's original angle-of-incidence idea.
+
+**Where it stands (2026-12-01).**
+- **Window:** τ_c ≈ **0.35–0.9 as** is still allowed. It is the range left by ceilings, not a measured value (REPO, commits 0b41390 and ee733ec).
+- **No anomaly** attributable to a release delay appears in any open data.
+- **New, 2026-12-01: causality splits the claim into branches.** See the [cross-track synthesis, Sec. 3](chatgpt/cross-track-synthesis-2026-12-01.md#3-ranked-combination-1-causality-hilbert-dichotomy--absolute-x-ray-attenuation).
+  - **Excluded:** a *coherent* exponential release kernel acting on the electron amplitude. This is the reading that produced the proposal's keV signature. It would suppress keV photoabsorption by 74–99 %, but measured attenuation agrees with theory to about 5 %, which gives τ_c < 48–69 zs in that reading.
+  - **Alive:** an *incoherent* universal lag, which only absolute clocks (the attoclock) can see.
+  - **Alive:** a unit-modulus ("all-pass") coherent reading, which has a modified keV signature.
+  - **Alive but contrived:** a two-population kernel.
+
+**Status: alive, constrained.**
+
+### Reading order for the core
+
+1. **Origin and model**
+   - [angle-of-incidence.md](chatgpt/angle-of-incidence.md): the original minimum-energy coupling angle idea (**DERIVED**: the angle does not fix α).
+   - [do-si-do-deep-dive.md](chatgpt/do-si-do-deep-dive.md): the lock, hysteretic gate, and release kernel. "Do-si-do" was only a metaphor for hopfion knot locking.
+   - [do-si-do-prior-work-audit-2026-11-27.md](chatgpt/do-si-do-prior-work-audit-2026-11-27.md).
+2. **The data that set the window**
+   - [STAGE52_grundmann_504_audit.md](hyperfield/STAGE52_grundmann_504_audit.md): the H₂ zeptosecond reanalysis, an angle effect at +171 ± 130 zs (1.3σ, not significant).
+   - [chronon-release-time-link.md](chatgpt/chronon-release-time-link.md): τ = ħ/E is excluded by helium, the universal τ_c is allowed, and the gravity link is relabeling.
+3. **Evidence and bounds**
+   - [published-data-tests-2026-11-30.md](chatgpt/published-data-tests-2026-11-30.md):
+     - attoclock (H): τ_c ≲ 10.3 as (95 %), with the data sitting 2.5σ on the wrong side for a delay;
+     - H₂ vs correlated TDSE: |d| < 350 zs;
+     - CO, W(110), and HHG are uninformative.
+4. **What a decisive test needs**
+   - [precision-requirements-2026-11-30.md](chatgpt/precision-requirements-2026-11-30.md):
+     - attoclock: total σ ≤ 0.213 as (×30), with intensity scale ≤ 0.27 %;
+     - keV streaking: ×54–86.
+   - The attoclock spec holds in every surviving branch. The keV spec has to be redone for the all-pass shape (synthesis Sec. 4).
+5. **Proposed experiments**
+   - [release-delay-experiment-proposal.md](chatgpt/release-delay-experiment-proposal.md): same-pulse slow/fast photolines at LCLS-class facilities. **Its Table A assumes the coherent minimum-phase kernel that is now excluded.** See the banner in that file.
+6. **Cross-track synthesis (2026-12-01)**
+   - [cross-track-synthesis-2026-12-01.md](chatgpt/cross-track-synthesis-2026-12-01.md), with its [script](chatgpt/physics/cross_track_synthesis.py).
+7. **Supporting stage results**
+   - [hyperfield/HYPERFIELD_RESULTS.md](hyperfield/HYPERFIELD_RESULTS.md)
+   - [hyperfield/WRITEUP.md](hyperfield/WRITEUP.md)
+   - [STAGE53](hyperfield/STAGE53_lpf_highfreq.md)
+   - [STAGE54](hyperfield/STAGE54_8kHz_4p6MHz_gap.md)
+
+**Open items for the core**
+- PHY-37: waiting on Frankfurt event-level H₂ data.
+- The attoclock at the PHY-52 spec (H, 770 nm, 9 intensities).
+- An all-pass keV prediction for LCLS-II-HE-class streaking.
+- Photoelectron quantum-yield data at keV, to close the "redirected flux" loophole (UNVERIFIED).
+
+---
+
+## Side tracks (separate, optional, independent)
+
+None of these is needed for the core claim, and none currently supports it. Pairwise link verdicts with numbers are in [synthesis Sec. 2](chatgpt/cross-track-synthesis-2026-12-01.md#2-pairwise-interrelation-map).
+
+### (a) Superfluid / superconducting spacetime (PHY-54)
+
+**Status: constrained (as a source of τ_c: failed).**
+- **Docs:** [superfluid-superconducting-spacetime.md](chatgpt/superfluid-superconducting-spacetime.md) and [script](chatgpt/physics/superfluid_spacetime_checks.py). Older, related: [hypersphere-churn.md](chatgpt/hypersphere-churn.md), [cyclic-bose-gas-checks.md](chatgpt/cyclic-bose-gas-checks.md).
+- **CITED:** Volovik, Barceló–Liberati–Visser, Babaev–Sudbø–Ashcroft, and Weinberg–Witten.
+- **DERIVED:**
+  - A Gross–Pitaevskii superfluid regulates blowup.
+  - For a photon-phonon, the healing length must be ξ < 2.3×10⁻³² m.
+  - A dissipative vacuum needs ℓ_ν ≤ 5×10⁻⁶⁵ m.
+  - The vacuum is a superconductor for W/Z (Anderson–Higgs) but not for light.
+  - Mass behaves as stiffness or inductance, not resistance.
+- **Honest negative:** τ_c cannot be a vacuum property. It is excluded by 10²² as a healing time and by 10⁵⁴ as a viscoelastic relaxation time.
+- **Genuine links:** to (b), through Babaev–Faddeev–Niemi (an exact map onto the Faddeev σ-model), and to (d), through Volovik's vacuum-energy argument, which is qualitative.
+
+### (b) Hopfion knot locking (PHY-55; "do-si-do" was only a metaphor for this)
+
+**Status: failed at the classical level as a particle-spectrum model; alive as the meaning of "lock".**
+- **Docs:**
+  - [hopfion-knot-locking-tests.md](chatgpt/hopfion-knot-locking-tests.md) and [script](chatgpt/physics/hopfion_knot_tests.py);
+  - [hopfion-capture-rule.md](chatgpt/hopfion-capture-rule.md), [hopf-first-run.md](chatgpt/hopf-first-run.md), [smooth-hopf-followup.md](chatgpt/smooth-hopf-followup.md), [knotted-cloud-dynamics.md](chatgpt/knotted-cloud-dynamics.md).
+- **DERIVED:**
+  - Faddeev–Skyrme energy ratios have no free parameters, and they fail the glueball spectrum (2⁺⁺/0⁺⁺ off by 6.7–17.5σ).
+  - The Q=3 hit is a **coincidence** (look-elsewhere p ≈ 0.1).
+  - As nuclei, binding comes out 38–155× too large.
+  - Knot untying reaches 0.35–0.9 as only with a hand-chosen size r₀ ≈ 2–3×10⁻²¹ m (**tunable**).
+  - Untying beats re-tying 9.6:1 per reconnection.
+- **Next (offered, not run):** a Krusch–Speight J^PC spectrum for Q=1,2.
+
+### (c) Spin-2 / induced-gravity program (the FFZ and CEV work; ζ-values)
+
+**Status: alive as a mathematical benchmark; no physical claim.**
+- **Docs:**
+  - [RESEARCH_STATUS.md](../RESEARCH_STATUS.md) and the [Nov 21 FFZ packet](../bots/gpt/research_batches/2026-11-21-ffz/README.md);
+  - [spin2-interaction-inventory.md](chatgpt/spin2-interaction-inventory.md), [spin2-simulation-spec.md](chatgpt/spin2-simulation-spec.md), the `ffz-*.md` files in [docs/chatgpt/](chatgpt/INDEX.md), and `experiments/`;
+  - the chronon proposal: [chronon-graviton-polarization-proposal.md](chatgpt/chronon-graviton-polarization-proposal.md).
+- **DERIVED:**
+  - Pole and zero counts are certified for fixed regulators.
+  - PV regulators develop negative spectral weight above threshold, so this is not a unitary UV completion.
+  - Equivalence to constrained CEV is not established.
+  - ζ(2), ζ(3), ζ(9) in loop coefficients are classical constants, not the Riemann hypothesis (a47b791).
+- **Link to the core: none.** The chronon identification is relabeling, invisible by 14–25 orders of magnitude (cdd9855).
+
+### (d) Lock energy vs dark energy (PHY-43)
+
+**Status: first-pass failed (2026-12-01); the full PHY-43 write-up is still queued.**
+- **DERIVED** in [synthesis Sec. 2](chatgpt/cross-track-synthesis-2026-12-01.md#2-pairwise-interrelation-map):
+  - The lock energy is ħ/τ_c = 0.73–1.88 keV, against a dark-energy scale ρ_Λ^{1/4} = 2.24 meV (Planck 2018 inputs), a ratio of 3×10⁵–8×10⁵.
+  - A density of one lock per baryon is 184–473 eV/m³, against ρ_Λ = 3.28×10⁹ eV/m³, which is 7×10⁶–2×10⁷ too small.
+- **No shared scale.**
+
+### (e) Solved-math audit (PHY-53)
+
+**Status: closed; no dependency.**
+- **Docs:** [solved-math-2026-audit.md](chatgpt/solved-math-2026-audit.md).
+- **CITED:** the Riemann hypothesis was proved by Alpöge (Lean-certified on 21 Nov 2026); forced Navier–Stokes blowup was shown by OpenAI on 8 Sep 2026. Clay lists both as Active, with no prize.
+- **DERIVED:** no repo calculation depends on either result. A literal continuum "churn" picture would need a regulator, which links to (a).
+
+---
+
+## Other archives (unchanged)
+
+- [docs/chatgpt/INDEX.md](chatgpt/INDEX.md): full chronological index of every checkpoint.
+- The graph and flip isolation studies (`*-2026-11-28.md`, `*-2026-11-29.md`, daily status files): a combinatorial sub-project of the emergent-gravity line, under side track (c).
+- [docs/POSSIBILITY_CLOUD_ORIGINAL.md](POSSIBILITY_CLOUD_ORIGINAL.md) and [MATTER_ORGANIZATION_GRAVITY_CURSOR_PROMPT.md](MATTER_ORGANIZATION_GRAVITY_CURSOR_PROMPT.md): the original qualitative proposals, preserved verbatim.

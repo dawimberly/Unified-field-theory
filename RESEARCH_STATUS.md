@@ -1,3 +1,5 @@
+> **Scope note (2026-12-01).** This file is the status page for **side track (c)**, the spin-2 / induced-gravity program. The repository's core claim is the finite release time τ_c. See [docs/ROADMAP.md](docs/ROADMAP.md).
+
 # Research checkpoint
 
 ## Goal

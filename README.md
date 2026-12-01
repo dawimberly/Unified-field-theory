@@ -1,4 +1,39 @@
-# Quantum-to-Einstein gravity research
+# Unified-field-theory: research notebook
+
+An exploratory research notebook, not a demonstrated unified theory. **Start with the [Roadmap](docs/ROADMAP.md)**: one core claim first, then five clearly separated optional side tracks.
+
+## Core claim: finite particle-to-wave release time τ_c
+
+**Hypothesis (ASSUMED).** A bound electron is released over a finite, universal time τ_c, with lock/unlock hysteresis, rather than instantly. The idea grew out of the original angle-of-incidence idea. Published data leave a window of **τ_c ≈ 0.35–0.9 as**. No anomaly has been seen.
+
+As of 2026-12-01, causality (the Hilbert relation between photoionization delay and cross section), combined with absolute keV X-ray attenuation data, **excludes the coherent minimum-phase reading** that the keV proposal assumed: in that reading τ_c < 48–69 zs. The incoherent, all-pass and two-population readings survive. The cheapest real test is the attoclock.
+
+1. [Roadmap and track status](docs/ROADMAP.md)
+2. [Cross-track synthesis 2026-12-01](docs/chatgpt/cross-track-synthesis-2026-12-01.md) and its [script](docs/chatgpt/physics/cross_track_synthesis.py)
+3. Evidence and bounds:
+   - [published-data tests](docs/chatgpt/published-data-tests-2026-11-30.md)
+   - [precision requirements](docs/chatgpt/precision-requirements-2026-11-30.md)
+4. [Proposed experiment](docs/chatgpt/release-delay-experiment-proposal.md) (see its 2026-12-01 banner)
+5. Origin:
+   - [angle-of-incidence](docs/chatgpt/angle-of-incidence.md)
+   - [lock / release model](docs/chatgpt/do-si-do-deep-dive.md) ("do-si-do" was only a metaphor for hopfion knot locking)
+   - [H₂ Stage 52 audit](docs/hyperfield/STAGE52_grundmann_504_audit.md)
+
+## Side tracks (separate, optional, independent of the core)
+
+| Track | Status | Entry point |
+|---|---|---|
+| (a) Superfluid / superconducting spacetime | constrained; as a source of τ_c it **failed** (excluded by ≥10²²) | [superfluid-superconducting-spacetime.md](docs/chatgpt/superfluid-superconducting-spacetime.md) |
+| (b) Hopfion knot locking | **failed at the classical level** as a particle-spectrum model | [hopfion-knot-locking-tests.md](docs/chatgpt/hopfion-knot-locking-tests.md) |
+| (c) Spin-2 / induced gravity (FFZ, CEV; ζ-values) | alive as a mathematical benchmark; no physical claim | [RESEARCH_STATUS.md](RESEARCH_STATUS.md), and the section below |
+| (d) Lock energy vs dark energy | first pass **failed** (10⁵–10⁷ off); full write-up queued | [synthesis §2](docs/chatgpt/cross-track-synthesis-2026-12-01.md#2-pairwise-interrelation-map) |
+| (e) Solved-math audit (RH, Navier–Stokes) | closed; no dependency | [solved-math-2026-audit.md](docs/chatgpt/solved-math-2026-audit.md) |
+
+The full chronological index is at [docs/chatgpt/INDEX.md](docs/chatgpt/INDEX.md).
+
+---
+
+# Side track (c): quantum-to-Einstein gravity program (previous README, unchanged below)
 
 An exploratory research notebook, not a demonstrated unified theory. Start with [RESEARCH_STATUS.md](RESEARCH_STATUS.md) for current results, limits, and next calculations.
 
