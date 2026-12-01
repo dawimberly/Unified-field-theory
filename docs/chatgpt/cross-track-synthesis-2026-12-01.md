@@ -2,7 +2,9 @@
 
 **Date** 2026-12-01 (America/Chicago). **Script** [`physics/cross_track_synthesis.py`](physics/cross_track_synthesis.py): NumPy only, about 1 s, ALL PASS. **Map** [../ROADMAP.md](../ROADMAP.md).
 
-**Goal (Dan).** Find proven or strong established results that have not been applied together in this particular way, where combining them makes progress on the **core claim**: a universal finite release time τ_c, with the window 0.35–0.9 as.
+**Goal (Dan).** Find proven or strong established results that have not been applied together in this particular way, where combining them makes progress on the **core claim**: a universal finite release time τ_c. The interval 0.35–0.9 as is a **motivating range** of H₂ ceilings, not a window and not a lower bound on an isotropic τ_c (the 0.35 as edge is |d| < 350 zs on an angle-dependent term). The only real ceiling on a universal τ_c is the attoclock, 10.3 as at 95 %. The minimum-phase exclusion below holds for any τ_c above ~21–113 zs, independently of that range.
+
+> **Revision, 1 December 2026 (same day).** A sign-convention inconsistency in the first 1 December draft (and in the working paper at `af3a1fe`) is corrected here and in [release_time_bounds](../paper/release_time_bounds.pdf): one convention (e^{−iEt/ħ}, UHP analyticity, τ_g = +ħ ∂φ/∂E) is used throughout. The causal all-pass is a **delay**, not an advance. Magnitudes |S| were already computed with the positive delay +2 τ_a/(1+x²) in `cross_track_synthesis.py` and are unchanged. The attoclock sign no longer distinguishes the two surviving principal branches. The “rate-level” label on the incoherent branch is dropped: that branch is a pure time translation (a global clock offset).
 
 **Labels.**
 - **DERIVED:** computed by the script from the inputs.
@@ -22,13 +24,13 @@ Tolerances (5 %, 10 %, 3 %) were fixed from the cited accuracy statements before
    - spin-2 ↔ dark energy: a shared, unsolved vacuum-energy tadpole.
    None of the three touches τ_c.
 2. **The most productive combination is not between our tracks.** It is between the core claim and an established result from outside: **causality, meaning that the photoionization amplitude is analytic, so its phase and log-modulus are Hilbert transforms of each other.** Combined with precision absolute X-ray attenuation data, this gives a rigid, zero-parameter test that has already been run.
-   - **It excludes the reading of the core claim that the keV proposal relied on** (coherent, minimum-phase exponential release). In that reading the whole window would suppress keV photoabsorption by 74–99 %. The data agree with theory to about 5 %, which gives **τ_c < 48 zs** (5 % tolerance) or **< 69 zs** (10 %).
+   - **It excludes the reading of the core claim that the keV proposal relied on** (coherent, minimum-phase exponential release). In that reading any τ_c in (or above) the motivating range would suppress keV photoabsorption by 74–99 % (and the exclusion holds for any τ_c above ~21–113 zs, independently of the range). The data agree with theory to about 5 %, which gives **τ_c < 48 zs** (5 % tolerance) or **< 69 zs** (10 %).
    - **The 'missing flux goes to another absorption channel' loophole is closed** (§9). Photon attenuation alone cannot close it, but photoion/photoelectron yields and silicon-photodiode ionization, compared with cryogenic radiometers, agree with theory to 1–4 % at 1.5–14 keV, in gas and in silicon. A 74–99 % diversion of photoelectric flux would have been seen. Conservative gas-phase bound: **τ_c < 113 zs** (Ar K at 4.4 keV, 4 %). Tighter ionization bound: **τ_c < 21 zs** (Si photodiode at 5 keV, 1 %).
    - **Three readings survive:**
-     - an **incoherent** universal lag, visible only to absolute clocks (the attoclock);
+     - a **pure time translation** (a global clock offset, H = exp(i E τ_c/ħ)), visible only to an absolute clock referenced to the field, and allowed anywhere under the attoclock ceiling;
      - an **all-pass** coherent reading, with a modified keV signature;
      - a contrived **two-population** kernel.
-3. **The quantum speed limit (Margolus–Levitin)** shows that a 0.35–0.9 as process cannot be a complete bound→free orthogonalisation unless the mean energy above the ground state is ≥ 1.15–2.95 keV. That includes the 800 eV H₂ data that motivated the window, where τ_ML ≥ 1.29 as. "Release" must therefore be a lag of an already-formed outgoing wave, not the particle→wave transition itself.
+3. **The quantum speed limit (Margolus–Levitin)** shows that a 0.35–0.9 as process cannot be a complete bound→free orthogonalisation unless the mean energy above the ground state is ≥ 1.15–2.95 keV. That includes the 800 eV H₂ *photon* energy that motivated the range, where τ_ML = 1.292 as (the 735 eV kinetic energy would have given the slightly weaker 1.407 as). Using the energy above the ground state (hν) moves the thresholds down and reinforces the conclusion. "Release" must therefore be a lag of an already-formed outgoing wave, not the particle→wave transition itself.
 4. **Dead ends (ruthless):**
    - vortex-reconnection irreversibility: a dimensional coincidence;
    - Anderson–Higgs + analogue gravity + Lorentz-violation (LIV) bounds: excluded by ≥ 10²²;
@@ -51,7 +53,7 @@ Tracks:
 | Pair | Link? | Evidence (numbers) |
 |---|---|---|
 | C–F | **No** | Read as a healing time, τ_c is excluded by ≥ 10²². Read as viscoelastic relaxation, by ≥ 10⁵⁴ (REPO 0eedd10). The two tracks share the word "release" only. |
-| C–K | **No rigid link (tunable)** | Untying hits the window only with r₀ ≈ 2–3×10⁻²¹ m chosen by hand (REPO 20bda62). Untie:retie 9.6:1 is a qualitative hysteresis analogue. With electron parameters, the reconnection time is (a.u. of time)/2π = 3.85 as, and the window needs δ/(A·a₀) = 0.30–0.48, an O(1) choice (§5.1). **Coincidence.** |
+| C–K | **No rigid link (tunable)** | Untying hits the motivating range only with r₀ ≈ 2–3×10⁻²¹ m chosen by hand (REPO 20bda62). Untie:retie 9.6:1 is a qualitative hysteresis analogue. With electron parameters, the reconnection time is (a.u. of time)/2π = 3.85 as, and the motivating range needs δ/(A·a₀) = 0.30–0.48, an O(1) choice (§5.1). **Coincidence.** |
 | C–S | **No** | The chronon identification is relabeling, invisible to gravity tests by 14–25 orders (REPO cdd9855). |
 | C–D | **No** | ħ/τ_c = 731–1881 eV vs ρ_Λ^{1/4} = 2.240 meV, a ratio of 3.3×10⁵–8.4×10⁵. A density of one lock per baryon (ASSUMED; n_b = 0.252 m⁻³) gives 184–473 eV m⁻³, against ρ_Λ = 3.28×10⁹ eV m⁻³, which is 6.9×10⁶–1.8×10⁷ too small (DERIVED). |
 | C–M | **No** | No calculation depends on RH or Navier–Stokes (REPO a47b791). The analyticity used in §3 is classical complex analysis, not RH. |
@@ -97,9 +99,9 @@ That gives a dichotomy, with no free parameter:
 
 | Reading of "finite release" | Energy-dependent delay (the proposal's S(E))? | Cross-section effect | Status |
 |---|---|---|---|
-| **Coherent, positive kernel on the amplitude** (minimum-phase) | yes | suppression 1/(1+x²), x = Eτ_c/ħ | **excluded for the window** (below) |
-| **Incoherent** (a random time shift of each electron, i.e. a rate-level convolution) | **no**: the delay is τ_c at all E, so S(E) = 0 | none | **alive**; visible only to absolute clocks |
-| **Coherent all-pass**, causal Blaschke H = (E−iγ)/(E+iγ) | yes, signed group delay −2τ_a/(1+x²) (an **advance**) | none, since \|H\| = 1 | **alive**. The form first written here, (1−ix)/(1+ix), has the same \|τ_g\| but a pole in the upper half-plane and is not allowed as a factor of D(E). The causal impulse response is no longer a positive "release-time density". Physically it needs a universal complex zero of the amplitude (ASSUMED, with no mechanism). See the [2026-12-01 all-pass spec](all-pass-precision-requirements-2026-12-01.md). |
+| **Coherent, positive kernel on the amplitude** (minimum-phase) | yes | suppression 1/(1+x²), x = Eτ_c/ħ | **excluded for any τ_c above ~21–113 zs**, independently of the motivating range (below) |
+| **Pure delay / clock offset** (H = exp(i E τ_c/ħ), a global time translation; not a distinct “rate-level” mechanism) | **no**: the delay is τ_c at all E, so S(E) = 0 | none | **alive**; visible only to an absolute clock referenced to the field, and only if the offset relative to that zero is nonzero; allowed anywhere under the 10.3 as attoclock ceiling |
+| **Coherent all-pass**, causal Blaschke H = (E−iγ)/(E+iγ), φ = −2 arctan(γ/E) | yes, signed group delay **+**2τ_a/(1+x²) (a **delay**) | none, since \|H\| = 1 | **alive**. A unimodular function analytic in the UHP is an inner function; its phase derivative is non-negative, so a causal all-pass cannot be an advance. The form (1−ix)/(1+ix) has the same \|τ_g\| but a UHP pole and is not allowed. The causal impulse response is no longer a positive "release-time density". Physically it needs a universal complex zero of the amplitude (ASSUMED, with no mechanism). A slow-electron delay falling at high E resembles ordinary Wigner delay; the two-line keV scan is the only discriminant versus the clock offset and versus 1/v. See the [2026-12-01 all-pass spec](all-pass-precision-requirements-2026-12-01.md) (revised the same day). |
 | **Two-population** (prompt fraction 1−p plus an exponential tail) | small | ≈ 2p deficit | **alive but contrived** (§3.4) |
 
 ### 3.3 Numbers (DERIVED; ω from kinetic energy, assumption A4 of c9c509f)
@@ -124,12 +126,12 @@ Using the K-shell kinetic energy is conservative. L-shell electrons are faster a
 | 5 % | τ_c < **47.8 zs** | τ_c < 8.3 zs |
 | 10 % | τ_c < **69.4 zs** | τ_c < 12.1 zs |
 
-The window starts at 350 zs, so the coherent minimum-phase reading is **excluded by a factor of 5–40 in τ_c**.
+The motivating-range lower edge is 350 zs, but the exclusion does not depend on that range: the coherent minimum-phase reading is **excluded for any τ_c above 48–69 zs (attenuation) or 21–113 zs (ionization)**.
 
 **Beyond the exponential.**
 - **Any normalized positive kernel on the amplitude:** to leading order, 1 − |H|² ≈ (ωσ_t)². The release-time *spread* must therefore satisfy σ_t ≲ 47 zs (5 %) or 66 zs (10 %).
-- **Gamma-kernel family** (shape k = 0.02–500, scanned), with the Si 5 keV and He 0–95 eV constraints (3 % tolerance): the maximum allowed keV signature is S(5 keV) = tg(10 eV) − tg(5 keV) ≤ **13.5 zs** (5 %) or **56 zs** (10 %). The proposal's window signature is **307–881 zs**. (The scan optimum is at the k = 0.02 edge, i.e. heavy-tailed kernels.)
-- **Prompt + exponential mixture:** S_max = **264 zs** (p = 1.6 %, τ = 28 as, mean 451 zs) with the He tolerance at 3 %. It is **175 zs** at 2 % and **389 zs** at 5 %. So the two-population loophole can reach the window's lower edge only if He absolute cross sections are allowed to be off by about 5 %, and only by changing the hypothesis to "≈ 2 % of electrons lag by ≈ 28 as".
+- **Gamma-kernel family** (shape k = 0.02–500, scanned), with the Si 5 keV and He 0–95 eV constraints (3 % tolerance): the maximum allowed keV signature is S(5 keV) = tg(10 eV) − tg(5 keV) ≤ **13.5 zs** (5 %) or **56 zs** (10 %). The proposal's motivating-range signature is **307–881 zs**. (The scan optimum is at the k = 0.02 edge, i.e. heavy-tailed kernels.)
+- **Prompt + exponential mixture:** S_max = **264 zs** (p = 1.6 %, τ = 28 as, mean 451 zs) with the He tolerance at 3 %. It is **175 zs** at 2 % and **389 zs** at 5 %. So the two-population loophole can reach the motivating-range lower edge only if He absolute cross sections are allowed to be off by about 5 %, and only by changing the hypothesis to "≈ 2 % of electrons lag by ≈ 28 as".
 
 ### 3.4 Novelty, rigidity, caveats
 
@@ -143,7 +145,7 @@ The window starts at 350 zs, so the coherent minimum-phase reading is **excluded
 
 ## 4. Ranked combination #2: the all-pass branch gives a corrected keV prediction
 
-If the claim is kept as a coherent, energy-dependent delay, causality forces |H| = 1 (all-pass). Matching the low-energy *magnitude* 2τ_a to τ_c (τ_a = τ_c/2) gives a rigid new shape (DERIVED). The form first written here, H = (1−ix)/(1+ix), has a pole in the upper half-plane of E and is not a legal factor of D(E) under the analyticity used in §3. The causality-compatible Blaschke factor H = (E−iγ)/(E+iγ), γ = ħ/τ_a, has the **same |S|** (table below, unchanged at 1.5 and 5 keV) and the **opposite sign**: an advance, largest at low energy. The full precision spec, signature figure, Wigner and sum-rule checks, and facility match are in [all-pass-precision-requirements-2026-12-01.md](all-pass-precision-requirements-2026-12-01.md).
+If the claim is kept as a coherent, energy-dependent delay, causality forces |H| = 1 (all-pass). Matching the low-energy *magnitude* 2τ_a to τ_c (τ_a = τ_c/2) gives a rigid new shape (DERIVED). The form first written here, H = (1−ix)/(1+ix), has a pole in the upper half-plane of E and is not a legal factor of D(E) under the analyticity used in §3. The causality-compatible Blaschke factor H = (E−iγ)/(E+iγ), γ = ħ/τ_a, has the **same |S|** (table below, unchanged at 1.5 and 5 keV) and is a **delay**, largest at low energy (τ_g = +2 τ_a/(1+x²); a unimodular UHP-analytic function is an inner function and cannot produce an advance). The identification of E with kinetic energy is assumed; E_1/2 and the table are conditional on that choice (using hν only strengthens the min-phase exclusion, but shifts all-pass |S|; see the all-pass note). The full precision spec, signature figure, numerical sign check, Wigner and sum-rule checks, and facility match are in [all-pass-precision-requirements-2026-12-01.md](all-pass-precision-requirements-2026-12-01.md) (revised the same day).
 
 | τ_c | τ_a | E_1/2 = 2ħ/τ_c | \|S\|(1.5 keV) | \|S\|(5 keV) | \|S\|(12.8 keV) |
 |---|---|---|---|---|---|
@@ -154,7 +156,7 @@ The **half-saturation energy doubles** compared with the excluded reading (ħ/τ
 - **Testability:** the same LCLS-class same-pulse scheme as c9c509f. A 3σ detection at the lower edge needs σ(S) = 74.5 zs at 5 keV (×134 vs the demonstrated ~10 as) or 107 zs at 12.8 keV (×93). LCLS-II-HE (5–12.8 keV, users mid-to-late 2027) is the best energy match; EuXFEL already has 9 keV, ~200 as pulses, but no demonstrated delay precision at that energy.
 - **Novelty:** follows from #1.
 - **Rigidity:** zero parameters beyond τ_c.
-- **Weakness:** there is no mechanism for a universal amplitude zero, and the "release density" picture is lost. Wigner's bound τ > −2a/v (and even τ > −a_0/v = −28 as at 10 eV) does not exclude a 0.35–0.9 as advance. Optical sum rules are automatically satisfied because |H| = 1.
+- **Weakness:** there is no mechanism for a universal amplitude zero, and the "release density" picture is lost. Wigner's bound τ > −2a/v (and even τ > −a_0/v = −28 as at 10 eV) is a lower limit and does not exclude a 0.35–0.9 as delay. A slow-electron delay falling at high E resembles ordinary Wigner delay, which weakens the all-pass as a distinct new-physics signature; the two-line scan through E_1/2 remains the discriminant. Optical sum rules are automatically satisfied because |H| = 1.
 
 ## 5. Ranked combination #3: quantum speed limit × universality
 
@@ -169,8 +171,8 @@ The **half-saturation energy doubles** compared with the excluded reading (ħ/τ
 | 1 keV | 1.03 as |
 | 5 keV | 0.21 as |
 
-A window value can be a *complete* bound→free orthogonalisation time only if ⟨E − E₀⟩ ≥ **1149–2954 eV**. For every slow line (10–100 eV), and for the 800 eV H₂ experiment that set the window, τ_c is *shorter* than the speed limit.
-- **Consequence.** The "particle-to-wave release" cannot be the quantum transition itself. It can only be an extra lag applied to an outgoing wave that has already formed. This is consistent with the incoherent and all-pass branches of #1, and it removes the literal "the electron becomes a wave over τ_c" picture.
+A motivating-range value can be a *complete* bound→free orthogonalisation time only if ⟨E − E₀⟩ = hν ≥ **1149–2954 eV**. For every slow line (10–100 eV), and for the 800 eV H₂ *photon* energy that motivated the range (kinetic 735 eV would give the slightly weaker τ_ML = 1.407 as), τ_c is *shorter* than the speed limit.
+- **Consequence.** The "particle-to-wave release" cannot be the quantum transition itself. It can only be an extra lag applied to an outgoing wave that has already formed. This is consistent with the clock-offset and all-pass branches of #1, and it removes the literal "the electron becomes a wave over τ_c" picture.
 - **Novelty:** partial. QSLs have been discussed for attosecond response (Zheltikov, Phys. Usp. 2020, "dictating a speed limit"), but not against a universal release time.
 - **Testability:** none directly; this is a consistency constraint.
 - **Rigidity:** full.
@@ -181,16 +183,16 @@ A window value can be a *complete* bound→free orthogonalisation time only if �
 | # | Combination | N | T | R | Score | Key output |
 |---|---|---|---|---|---|---|
 | 1 | Causality/Hilbert × release kernel × XERT absolute attenuation | 2 | 3 (already tested) | 3 | **18** | Coherent minimum-phase reading excluded: τ_c < 48–69 zs. Generic positive kernels: S(5 keV) ≤ 14–56 zs (264 zs for a contrived mixture). |
-| 2 | All-pass corollary → corrected keV signature | 2 | 1 (needs ×93–134) | 3 | **6** | E_1/2 = 2ħ/τ_c = 1.46–3.76 keV; \|S\|(5 keV) = 224–829 zs (advance); 3σ @ 0.35 as = 74.5 zs (×134) |
+| 2 | All-pass corollary → corrected keV signature | 2 | 1 (needs ×93–134) | 3 | **6** | E_1/2 = 2ħ/τ_c = 1.46–3.76 keV; \|S\|(5 keV) = 224–829 zs (delay; E = kinetic energy assumed); 3σ @ 0.35 as = 74.5 zs (×134) |
 | 3 | Margolus–Levitin × universality | 1 | 1 | 3 | **3** | τ_c cannot be a bound→free time below 1.15–2.95 keV |
-| — | (not novel) Incoherent branch × absolute attoclock | 1 | 2 | 3 | 6 | Unchanged PHY-52 spec: σ ≤ 0.213 as. This is the **cheapest real test** of every surviving branch. |
+| — | (not novel) Clock-offset branch × absolute attoclock | 1 | 2 | 3 | 6 | Unchanged PHY-52 magnitude spec: σ ≤ 0.213 as for excl. of τ_c ≥ 0.35 as. This is the **cheapest magnitude test** of every surviving branch; the sign no longer distinguishes them. |
 
 ## 6. Candidates checked and rejected (dead ends)
 
 ### 6.1 Vortex/knot reconnection asymmetry + hysteresis (Kleckner–Irvine, Villois–Proment–Krstulovic)
 
 - **CITED** (Villois et al., PRL 125, 164501 (2020)): "reconnecting vortices tend to separate faster than they approach"; δ(t) = A^±(Γ|t − t_r|)^{1/2}; the matching theory "cannot determine the exact value of the reconnecting angle and thus, the one of A+/A−."
-- **DERIVED.** With Γ = h/m_e and δ = a₀, t = m_e a₀²/h = (atomic unit of time)/2π = **3.85 as**. The window needs δ/(A a₀) = 0.30–0.48. This is dimensional analysis: any electron-mass process at the Bohr scale gives an atomic time.
+- **DERIVED.** With Γ = h/m_e and δ = a₀, t = m_e a₀²/h = (atomic unit of time)/2π = **3.85 as**. The motivating range needs δ/(A a₀) = 0.30–0.48. This is dimensional analysis: any electron-mass process at the Bohr scale gives an atomic time.
 - **Verdict:** coincidence and tunable (A± is not fixed). Dead end for fixing τ_c. The asymmetry is a nice qualitative analogue of lock/unlock hysteresis, and nothing more.
 
 ### 6.2 Anderson–Higgs + analogue gravity (Volovik, acoustic metrics) + Lorentz-violation bounds
@@ -210,7 +212,7 @@ A window value can be a *complete* bound→free orthogonalisation time only if �
 
 - **CITED.** Sainadh et al., Nature 568, 75 (2019): "We put an upper limit of 1.8 attoseconds on any tunnelling delay". Ramos et al., Nature 583, 529 (2020): a Larmor-clock traversal time of "0.61(7) milliseconds" for ⁸⁷Rb through a 1.3 µm barrier.
 - These are standard-QM, barrier-specific times. They are not universal and are already explained by the Schrödinger equation.
-- Sainadh's 1.8 as limit is the authors' own and is tighter than the repo's conservative 10.3 as, which includes a 10 % intensity systematic (REPO ee733ec). Both lie above the window, so the window is untested by them.
+- Sainadh's 1.8 as limit is the authors' own and is tighter than the repo's conservative 10.3 as, which includes a 10 % intensity systematic (REPO ee733ec). Both lie above the motivating range, so that range is untested by them.
 - The EWS delay *is* the phase derivative used in #1, which is the productive use of this literature.
 
 ### 6.5 Lock energy ↔ dark energy (track d) and the Volovik vacuum
@@ -252,10 +254,10 @@ A window value can be a *complete* bound→free orthogonalisation time only if �
 ## 8. What changes in the repo
 
 - [release-delay-experiment-proposal.md](release-delay-experiment-proposal.md) gets a banner: its Table A is the excluded coherent minimum-phase reading. The all-pass replacement is §4 here, with the sign and precision worked out in [all-pass-precision-requirements-2026-12-01.md](all-pass-precision-requirements-2026-12-01.md).
-- [precision-requirements-2026-11-30.md](precision-requirements-2026-11-30.md): the attoclock *magnitude* spec stands for every surviving branch (low-energy |δ| = τ_c). The keV-streaking half is superseded by the 2026-12-01 all-pass note: 3σ at 0.35 as needs 74.5 zs at 5 keV (×134 vs ~10 as) or 107 zs at 12.8 keV (×93). The causal all-pass is an advance; the attoclock sign can distinguish it from an incoherent delay.
-- **Follow-up (2026-12-01).** The keV photoelectron/photoion-yield literature search is done (§9). The missing-flux loophole is closed. A second follow-up the same day redid the keV precision spec for the all-pass and incoherent branches.
+- [precision-requirements-2026-11-30.md](precision-requirements-2026-11-30.md): the attoclock *magnitude* spec stands for every surviving branch (low-energy |δ| = τ_c). The keV-streaking half is superseded by the 2026-12-01 all-pass note: 3σ at 0.35 as needs 74.5 zs at 5 keV (×134 vs ~10 as) or 107 zs at 12.8 keV (×93). The causal all-pass is a delay; the attoclock sign can no longer distinguish it from the clock-offset branch. The two-line keV scan is the only discriminator.
+- **Follow-up (2026-12-01).** The keV photoelectron/photoion-yield literature search is done (§9). The missing-flux loophole is closed. A second follow-up the same day redid the keV precision spec for the all-pass and clock-offset branches; a same-day revision then corrected the all-pass sign (delay, not advance) and restated the 0.35–0.9 as interval as a motivating range.
 - **Next real tests**, in order of cost:
-  1. the attoclock at the PHY-52 spec (all branches; sign distinguishes all-pass from incoherent);
+  1. the attoclock at the PHY-52 spec (all branches; the keV shape scan, not the attoclock sign, distinguishes all-pass from the clock offset);
   2. Frankfurt event-level H₂ data (PHY-37);
   3. LCLS-II-HE (or EuXFEL 9 keV) two-line streaking for the all-pass shape — next-generation, timing gap ×51–134 plus a keV-imaging gap.
 
@@ -263,7 +265,7 @@ A window value can be a *complete* bound→free orthogonalisation time only if �
 
 **Question.** Could total attenuation still match theory, at 5–50 keV, because the 74–99 % of photoelectric flux "missing" from a coherent minimum-phase kernel went into some other, non-photoelectric absorption channel?
 
-**Verdict: no. The loophole is closed.** Attenuation alone cannot close it. Direct ionization yields (photoions, photoelectrons, and electron–hole pairs), compared with cryogenic radiometers that measure absorbed energy as heat, agree with the standard photoelectric picture to 1–4 %. A 74–99 % diversion would have shown up as a collapse of the ionization signal at the same incident power. The coherent minimum-phase reading remains excluded. The bound is **τ_c < 113 zs** in the most conservative gas-phase reading (Ar K at 4.4 keV, 4 %), and **τ_c < 21 zs** from silicon photodiodes at 5 keV (1 %). Both sit well below the 350 zs window edge. Script §C4, ALL PASS.
+**Verdict: no. The loophole is closed.** Attenuation alone cannot close it. Direct ionization yields (photoions, photoelectrons, and electron–hole pairs), compared with cryogenic radiometers that measure absorbed energy as heat, agree with the standard photoelectric picture to 1–4 %. A 74–99 % diversion would have shown up as a collapse of the ionization signal at the same incident power. The coherent minimum-phase reading remains excluded. The bound is **τ_c < 113 zs** in the most conservative gas-phase reading (Ar K at 4.4 keV, 4 %), and **τ_c < 21 zs** from silicon photodiodes at 5 keV (1 %). Both sit well below 350 zs, and the exclusion holds for any τ_c above these bounds, independently of the motivating range. Script §C4, ALL PASS.
 
 ### 9.1 Why attenuation and calorimetry, by themselves, are not enough
 
@@ -301,13 +303,13 @@ This is the measurement that also removes the solid-state universality caveat of
 
 **DERIVED**, using the 4 % XGMD–radiometer agreement at Kato's lower edge, 4.4 keV (the weakest energy in that comparison). Binding energies from the X-ray Data Booklet, Table 1-1 (fetched 2026-12-01):
 
-| Target (ASSUMED candidate XGMD gas / shell) | E_kin at 4.4 keV | Window |H|² (0.90–0.35 as) | τ_c bound at 4 % |
+| Target (ASSUMED candidate XGMD gas / shell) | E_kin at 4.4 keV | Motivating-range |H|² (0.90–0.35 as) | τ_c bound at 4 % |
 |---|---|---|---|
 | Ne K (870.2 eV) | 3530 eV | 0.041–0.221 | **< 38 zs** |
 | Kr L3 (1678.4 eV) | 2722 eV | 0.067–0.323 | **< 49 zs** |
 | Ar K (3205.9 eV), conservative | 1194 eV | 0.273–0.713 | **< 113 zs** |
 
-Even the conservative argon K-shell case predicts a **29 %** ionization deficit at the window's lower edge (0.35 as), against a 4 % agreement. The Kato upper edge (13.8 keV, Ar K, E_kin = 10.6 keV) would be |H|² = 0.005–0.031, a 97–99 % deficit. I did not verify the target gas species in Kato's own text this session (**UNVERIFIED** gas), so the headline gas-phase bound is the conservative argon value, **τ_c < 113 zs**.
+Even the conservative argon K-shell case predicts a **29 %** ionization deficit at the motivating-range lower edge (0.35 as), against a 4 % agreement. The Kato upper edge (13.8 keV, Ar K, E_kin = 10.6 keV) would be |H|² = 0.005–0.031, a 97–99 % deficit. I did not verify the target gas species in Kato's own text this session (**UNVERIFIED** gas), so the headline gas-phase bound is the conservative argon value, **τ_c < 113 zs**.
 
 ### 9.4 Energy accounting
 
@@ -319,7 +321,7 @@ TES and other microcalorimeters were not fetched in enough detail to add a third
 
 - **Loophole: closed.** The coherent, minimum-phase reading cannot hide in a non-photoelectric absorption channel at 1.5–14 keV.
 - **Solid-state caveat of §3.4, point 1: weakened, not wholly removed.** The XGMD comparison is gas-phase (rare-gas atoms). It does not depend on solid-state silicon or gold. Universality (A1) is still used if the bound is applied to every atom and shell, but the target is no longer "only solids."
-- **Headline coherent bound.** Keep the attenuation bound of §3 (τ_c < 48–69 zs) as the model-independent statement about *total* absorption. The ionization tests close the loophole and, if one takes the 1 % silicon photodiode agreement at 5 keV at face value, tighten the coherent min-phase bound to **τ_c < 21 zs**. The conservative, gas-only ionization bound is **τ_c < 113 zs**, still a factor of three below the window.
-- **Surviving branches are unchanged:** incoherent lag (attoclock only), all-pass, and the contrived two-population kernel (the last of these already had to hide most electrons in a prompt component, and an ionization deficit at the percent level still constrains the lagging fraction).
+- **Headline coherent bound.** Keep the attenuation bound of §3 (τ_c < 48–69 zs) as the model-independent statement about *total* absorption. The ionization tests close the loophole and, if one takes the 1 % silicon photodiode agreement at 5 keV at face value, tighten the coherent min-phase bound to **τ_c < 21 zs**. The conservative, gas-only ionization bound is **τ_c < 113 zs**, still a factor of three below 0.35 as, and the exclusion holds for any τ_c above these bounds.
+- **Surviving branches are unchanged:** a clock-offset lag (attoclock only), a causal all-pass delay, and the contrived two-population kernel (the last of these already had to hide most electrons in a prompt component, and an ionization deficit at the percent level still constrains the lagging fraction).
 - **Caveats.** (i) The 4 % figure is an end-to-end pulse-energy agreement, including pressure, volume, and cross-section-table systematics, not a dedicated 4 % measurement of σ_PE/σ_theory; a 29–99 % effect still cannot hide there. (ii) Kato's target gas at each energy was not read from the original paper this session. (iii) The 2 % Suzuki–Saito uncertainty is from a secondary citation. (iv) Photodiode bounds assume the standard loss model (escape, oxide, thickness) used to extract W or s.
 

@@ -11,12 +11,12 @@ Labels used throughout the repo: **DERIVED** (computed from stated inputs by a c
 **Statement (ASSUMED hypothesis).** A bound electron is a locked configuration. When a probe opens the lock, the electron is not released instantly. It is released over a finite, **universal** time τ_c (the same for every atom, shell, and energy), and the gate shows lock/unlock hysteresis. This grew out of Dan's original angle-of-incidence idea.
 
 **Where it stands (2026-12-01).**
-- **Window:** τ_c ≈ **0.35–0.9 as** is still allowed. It is the range left by ceilings, not a measured value (REPO, commits 0b41390 and ee733ec).
+- **Motivating range:** τ_c ≈ **0.35–0.9 as** is a range of H₂ ceilings, not a window and not a lower bound on an isotropic τ_c (the 0.35 as edge is |d| < 350 zs on an angle-dependent term; REPO, commits 0b41390 and ee733ec). The only real ceiling on a universal τ_c is the attoclock, 10.3 as at 95 %.
 - **No anomaly** attributable to a release delay appears in any open data.
-- **New, 2026-12-01: causality splits the claim into branches.** See the [cross-track synthesis, Sec. 3](chatgpt/cross-track-synthesis-2026-12-01.md#3-ranked-combination-1-causality-hilbert-dichotomy--absolute-x-ray-attenuation).
-  - **Excluded:** a *coherent* exponential release kernel acting on the electron amplitude. This is the reading that produced the proposal's keV signature. It would suppress keV photoabsorption by 74–99 %, but measured attenuation agrees with theory to about 5 %, which gives τ_c < 48–69 zs in that reading.
-  - **Alive:** an *incoherent* universal lag, which only absolute clocks (the attoclock) can see.
-  - **Alive:** a unit-modulus ("all-pass") coherent reading, which has a modified keV signature.
+- **New, 2026-12-01: causality splits the claim into branches** (revised the same day for a single sign convention: e^{−iEt/ħ}, UHP analyticity, τ_g = +ħ ∂φ/∂E). See the [cross-track synthesis, Sec. 3](chatgpt/cross-track-synthesis-2026-12-01.md#3-ranked-combination-1-causality-hilbert-dichotomy--absolute-x-ray-attenuation) and the [working paper](paper/release_time_bounds.pdf).
+  - **Excluded:** a *coherent* minimum-phase exponential release kernel acting on the electron amplitude, for *any* τ_c above ~21–113 zs, independently of the motivating range. This is the reading that produced the proposal's keV signature. It would suppress keV photoabsorption by 74–99 % in that range, but measured attenuation agrees with theory to about 5 %, which gives τ_c < 48–69 zs; ionization tests give <113 zs (gas) and <21 zs (Si photodiode).
+  - **Alive:** a *pure time translation* (a global clock offset, H = exp(i E τ_c/ħ)), visible only to an absolute clock referenced to the field, and allowed anywhere under the attoclock ceiling.
+  - **Alive:** a unit-modulus ("all-pass") coherent reading, whose causal form is an energy-dependent *delay* (not an advance). The two-line keV scan is the only discriminant versus the clock offset.
   - **Alive but contrived:** a two-population kernel.
 
 **Status: alive, constrained.**
@@ -27,23 +27,23 @@ Labels used throughout the repo: **DERIVED** (computed from stated inputs by a c
    - [angle-of-incidence.md](chatgpt/angle-of-incidence.md): the original minimum-energy coupling angle idea (**DERIVED**: the angle does not fix α).
    - [do-si-do-deep-dive.md](chatgpt/do-si-do-deep-dive.md): the lock, hysteretic gate, and release kernel. "Do-si-do" was only a metaphor for hopfion knot locking.
    - [do-si-do-prior-work-audit-2026-11-27.md](chatgpt/do-si-do-prior-work-audit-2026-11-27.md).
-2. **The data that set the window**
+2. **The data that set the motivating range**
    - [STAGE52_grundmann_504_audit.md](hyperfield/STAGE52_grundmann_504_audit.md): the H₂ zeptosecond reanalysis, an angle effect at +171 ± 130 zs (1.3σ, not significant).
    - [chronon-release-time-link.md](chatgpt/chronon-release-time-link.md): τ = ħ/E is excluded by helium, the universal τ_c is allowed, and the gravity link is relabeling.
 3. **Evidence and bounds**
    - [published-data-tests-2026-11-30.md](chatgpt/published-data-tests-2026-11-30.md):
-     - attoclock (H): τ_c ≲ 10.3 as (95 %), with the data sitting 2.5σ on the advance side (wrong sign for a delay; the right sign for the causal all-pass, but ~10× the window and read as an intensity systematic, not evidence);
+     - attoclock (H): τ_c ≲ 10.3 as (95 %), with the data sitting 2.5σ on the advance side (wrong sign for *both* surviving branches, which are delays; ~10× 0.9 as and read as an intensity systematic, not evidence);
      - H₂ vs correlated TDSE: |d| < 350 zs;
      - CO, W(110), and HHG are uninformative.
 4. **What a decisive test needs**
    - [precision-requirements-2026-11-30.md](chatgpt/precision-requirements-2026-11-30.md): attoclock total σ ≤ 0.213 as (×30), intensity scale ≤ 0.27 %. The keV half of that note used the excluded minimum-phase kernel and should not be used.
-   - [all-pass-precision-requirements-2026-12-01.md](chatgpt/all-pass-precision-requirements-2026-12-01.md) and [script](chatgpt/physics/allpass_streaking_spec.py): all-pass signature and both-survivor spec. At 5 keV, 3σ at 0.35 as needs 74.5 zs (×134 vs 10 as); at 12.8 keV, 107 zs (×93). The causal all-pass is an *advance*. Attoclock magnitude spec unchanged; sign can distinguish all-pass from incoherent.
+   - [all-pass-precision-requirements-2026-12-01.md](chatgpt/all-pass-precision-requirements-2026-12-01.md) and [script](chatgpt/physics/allpass_streaking_spec.py): all-pass signature and both-survivor spec (revised the same day). At 5 keV, 3σ at 0.35 as needs 74.5 zs (×134 vs 10 as); at 12.8 keV, 107 zs (×93). The causal all-pass is a *delay*. Attoclock magnitude spec unchanged; the attoclock sign no longer distinguishes the branches. The keV shape scan is the only discriminator. The keV-test specification is conditional on identifying E with kinetic energy.
 5. **Proposed experiments**
    - [release-delay-experiment-proposal.md](chatgpt/release-delay-experiment-proposal.md): same-pulse slow/fast photolines at LCLS-class facilities. **Its Table A assumes the coherent minimum-phase kernel that is now excluded.** See the banner in that file.
 6. **Cross-track synthesis (2026-12-01)**
    - [cross-track-synthesis-2026-12-01.md](chatgpt/cross-track-synthesis-2026-12-01.md), with its [script](chatgpt/physics/cross_track_synthesis.py).
 7. **Working paper (PHY-57, 2026-12-01)**
-   - [Causality and absolute photoionization bounds on a universal photoemission release time](paper/release_time_bounds.pdf) ([tex](paper/release_time_bounds.tex), [notes](paper/README.md)). 8-page working paper: kernel definitions, KK + attenuation/ionization exclusion, surviving branches, and experimental requirements. Not submitted.
+   - [Causality and absolute photoionization bounds on a universal photoemission release time](paper/release_time_bounds.pdf) ([tex](paper/release_time_bounds.tex), [notes](paper/README.md)). Working paper (revised the same day for sign convention, motivating-range framing, clock-offset reading, and Margolus–Levitin with hν): kernel definitions, KK + attenuation/ionization exclusion, surviving branches, and experimental requirements. Not submitted.
 8. **Supporting stage results**
    - [hyperfield/HYPERFIELD_RESULTS.md](hyperfield/HYPERFIELD_RESULTS.md)
    - [hyperfield/WRITEUP.md](hyperfield/WRITEUP.md)
@@ -53,9 +53,9 @@ Labels used throughout the repo: **DERIVED** (computed from stated inputs by a c
 **Open items for the core**
 - PHY-37: waiting on Frankfurt event-level H₂ data.
 - The attoclock at the PHY-52 spec (H, 770 nm, 9 intensities): **still open**. Magnitude spec unchanged (σ ≤ 0.213 as, ×30); intensity scale ≤ 0.27 %.
-- All-pass keV prediction and precision spec for LCLS-II-HE-class streaking: **done**, 2026-12-01 ([all-pass-precision-requirements-2026-12-01.md](chatgpt/all-pass-precision-requirements-2026-12-01.md)). Causal (UHP-analytic) all-pass: E_1/2 = 2ħ/τ_c, |S|(5 keV) = 224–829 zs, sign is an advance; 3σ at 0.35 as needs 74.5 zs at 5 keV (×134 vs 10 as) or 107 zs at 12.8 keV (×93). Wigner −a_0/v and sum rules do not exclude the window. The theoretical weakness is a universal amplitude zero with no mechanism. Measurement remains a next-generation target (timing gap plus keV imaging).
+- All-pass keV prediction and precision spec for LCLS-II-HE-class streaking: **done**, 2026-12-01 ([all-pass-precision-requirements-2026-12-01.md](chatgpt/all-pass-precision-requirements-2026-12-01.md)). Causal (UHP-analytic) all-pass: E_1/2 = 2ħ/τ_c, |S|(5 keV) = 224–829 zs, sign is a delay; 3σ at 0.35 as needs 74.5 zs at 5 keV (×134 vs 10 as) or 107 zs at 12.8 keV (×93). Wigner −a_0/v and sum rules do not exclude the motivating range. The attoclock sign no longer distinguishes all-pass from the clock offset. The theoretical weakness is a universal amplitude zero with no mechanism. Measurement remains a next-generation target (timing gap plus keV imaging).
 - Photoelectron quantum-yield data at keV: **done**, 2026-12-01. The redirected-flux loophole is closed ([synthesis §9](chatgpt/cross-track-synthesis-2026-12-01.md)). Conservative gas-phase bound τ_c < 113 zs; Si photodiode bound τ_c < 21 zs.
-- Mechanism search (PHY-58): **done**, 2026-12-01 ([tau-c-mechanism-search-2026-12-01.md](chatgpt/tau-c-mechanism-search-2026-12-01.md), [script](chatgpt/physics/tau_c_mechanisms.py)). Across 21 candidates (Compton/Zitterbewegung, r_e/c, Abraham–Lorentz, vacuum polarization, quantum-clock and time-of-arrival limits, GRW/CSL, Diósi–Penrose, Bohmian, photon light-crossing, electron form factor), **no known mechanism predicts a universal τ_c in the window**. α^p·π^q·t_au numerology: 13 of 275 combinations land in the window by chance (p ≈ 1.00; strict grammar p = 0.86, the only hit being 2a₀/c = 353 zs, flagged as a coincidence).
+- Mechanism search (PHY-58): **done**, 2026-12-01 ([tau-c-mechanism-search-2026-12-01.md](chatgpt/tau-c-mechanism-search-2026-12-01.md), [script](chatgpt/physics/tau_c_mechanisms.py)). Across 21 candidates (Compton/Zitterbewegung, r_e/c, Abraham–Lorentz, vacuum polarization, quantum-clock and time-of-arrival limits, GRW/CSL, Diósi–Penrose, Bohmian, photon light-crossing, electron form factor), **no known mechanism predicts a universal τ_c in the motivating range**. Abraham–Lorentz has the *wrong* sign for a causal all-pass (an acausal advance, not a delay). The 2a₀/c numerological target predicts **+0.0495° for both branches** (a delay); they are distinguished only by the keV all-pass shape at γ* = 3728.9 eV. α^p·π^q·t_au numerology: 13 of 275 combinations land in the range by chance (p ≈ 1.00; strict grammar p = 0.86, the only hit being 2a₀/c = 353 zs, flagged as a coincidence).
 
 ---
 

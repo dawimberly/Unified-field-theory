@@ -173,8 +173,8 @@ def c1():
     print(f"  proposal (c9c509f) window signature S_group(5 keV) = {win_S[0]*1000:.0f} - {win_S[1]*1000:.0f} zs")
     check(max(Smax_all[0.10][0], Smax_all[("mix", 0.10)][0]) < win_S[0],
           "positive coherent kernels allowed by X-ray data give S(5 keV) below the window's prediction")
-    # surviving coherent branch: all-pass (1 - i x)/(1 + i x), unit modulus
-    print("  all-pass branch (unit modulus; impulse response = -delta + (2/tau_a) e^(-t/tau_a)):")
+    # surviving coherent branch: causal Blaschke all-pass, unit modulus, DELAY
+    print("  all-pass branch (UHP-analytic Blaschke; delay +2 tau_a/(1+x^2); |H|=1):")
     for tc in WIN:
         ta = tc / 2                                   # low-energy group delay 2 tau_a = tau_c
         tg = lambda E: 2 * ta / (1 + x_of(E, ta) ** 2)
@@ -182,9 +182,9 @@ def c1():
         print(f"    tau_c={tc:.2f} as: tau_a={ta*1000:.0f} zs, E_1/2 = 2 hbar/tau_c = {Eh:.0f} eV;"
               f" S(1.5 keV)={1000*(tg(E_LO)-tg(1500)):.0f} zs, S(5 keV)={1000*(tg(E_LO)-tg(5000)):.0f} zs, |H|=1 at all E")
     # incoherent branch: random time shift -> delay = <t> = tau_c at every E, S = 0
-    print(f"  incoherent (rate-level) branch: delay = tau_c at all E, S(E)=0; only absolute clocks see it:"
+    print(f"  pure-delay / clock-offset branch (H=exp(i E tau/hbar)): delay = tau_c at all E, S(E)=0; only an absolute clock, referenced to the field, can see it:"
           f" attoclock 95 % bound {ATTOCLOCK_95_AS} as (REPO), Sainadh's own limit {SAINADH_BOUND_AS} as")
-    check(WIN[1] < SAINADH_BOUND_AS, "incoherent-branch window lies below every published absolute bound (alive, untested)")
+    check(WIN[1] < SAINADH_BOUND_AS, "motivating-range upper edge lies below the published absolute attoclock bound (alive, untested)")
     return dict(out=out, bounds=bounds, Smax=Smax_all, win_S=win_S, sig_max=sig_max)
 
 

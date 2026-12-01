@@ -106,7 +106,7 @@ def mechanisms(hbar_mc2):
     # 2.3 r_e / c and Abraham-Lorentz
     row("r_e/c", RE / C, "scale only", "yes", "below window by 4.6 decades", "DERIVED")
     tau0 = 2 * RE / (3 * C)
-    row("Abraham-Lorentz tau_0 = 2 r_e/3c", tau0, "ADVANCE, |H|<1, acausal pole", "yes", "right sign, 5.6e4-1.4e5 too small; pre-acceleration unphysical", "CITED+DERIVED")
+    row("Abraham-Lorentz tau_0 = 2 r_e/3c", tau0, "ADVANCE, |H|<1, acausal pole", "yes", "WRONG sign for a causal all-pass (a delay); also acausal and 5.6e4-1.4e5 too small", "CITED+DERIVED")
     check(abs(tau0 - 6.266e-24) / 6.266e-24 < 1e-3, f"tau_0 = {tau0:.4e} s (Wikipedia: 'approximately 1e-24 sec')")
     # 2.4 vacuum polarization: range lambda_bar_C/2; extra transit-delay upper estimate
     lbar = hbar_mc2 * C
@@ -173,7 +173,7 @@ def radiation_reaction_sign():
     check(abs(tg[0] + tau0) / tau0 < 1e-3, "|advance| -> tau_0 at low frequency")
     pole = 1j / tau0
     check(pole.imag > 0, "pole at w = +i/tau_0 (upper half-plane, e^{-iwt}) -> acausal: pre-acceleration")
-    print("  -> right sign for branch (ii) but |H|<1 (not all-pass), acausal, and 1e5 too small.")
+    print("  -> WRONG sign for a causal all-pass, which is a delay (inner function, d arg/dE >= 0). Also |H|<1, acausal, and 1e5 too small.")
 
 
 def pure_delay_is_branch_i():
@@ -238,7 +238,7 @@ def falsifiable_target():
     print("\n== 5. If one insists on the numerological target tau* = 2 a0/c (NOT a prediction) ==")
     t = 2 * A0 / C
     ang = t / AS / ATTOCLOCK_AS_PER_DEG
-    print(f"  tau* = {t/AS:.4f} as -> attoclock offset {ang:.4f} deg (lag, branch i) or -{ang:.4f} deg (advance, branch ii)")
+    print(f"  tau* = {t/AS:.4f} as -> attoclock offset +{ang:.4f} deg for BOTH branches (a delay). The attoclock sign no longer distinguishes them; the keV all-pass shape does.")
     print(f"  3 sigma on tau* needs sigma <= {t/AS/3:.3f} as (cf. PHY-52 spec 0.213 as for the full window)")
     print(f"  branch (ii) zero energy gamma* = alpha mc^2 = {ALPHA*MEC2:.1f} eV; |S| half-saturation at E = gamma*")
     check(t / AS / 3 < 0.213, "a 3-sigma test of tau* is slightly harder than the existing window spec")

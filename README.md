@@ -4,17 +4,17 @@ An exploratory research notebook, not a demonstrated unified theory. **Start wit
 
 ## Core claim: finite particle-to-wave release time τ_c
 
-**Hypothesis (ASSUMED).** A bound electron is released over a finite, universal time τ_c, with lock/unlock hysteresis, rather than instantly. The idea grew out of the original angle-of-incidence idea. Published data leave a window of **τ_c ≈ 0.35–0.9 as**. No anomaly has been seen.
+**Hypothesis (ASSUMED).** A bound electron is released over a finite, universal time τ_c, with lock/unlock hysteresis, rather than instantly. The idea grew out of the original angle-of-incidence idea. Published H₂ data motivate a range **τ_c ≈ 0.35–0.9 as** (ceilings, not a lower bound on isotropic τ_c). The only real ceiling on a universal τ_c is the attoclock (10.3 as at 95 %). No anomaly has been seen.
 
-As of 2026-12-01, causality (the Hilbert relation between photoionization delay and cross section), combined with absolute keV X-ray attenuation data, **excludes the coherent minimum-phase reading** that the keV proposal assumed: in that reading τ_c < 48–69 zs. The incoherent, all-pass and two-population readings survive. The cheapest real test is the attoclock.
+As of 2026-12-01, causality (the Hilbert relation between photoionization delay and cross section), combined with absolute keV X-ray attenuation and ionization data, **excludes the coherent minimum-phase reading** that the keV proposal assumed, for any τ_c above ~21–113 zs (attenuation: τ_c < 48–69 zs). What survive are a global clock offset (a pure time translation), a causal all-pass *delay*, and a contrived two-population kernel. The cheapest magnitude test is the attoclock; the attoclock sign no longer distinguishes the two principal survivors. The two-line keV scan is the only discriminator.
 
 1. [Roadmap and track status](docs/ROADMAP.md)
 2. [Cross-track synthesis 2026-12-01](docs/chatgpt/cross-track-synthesis-2026-12-01.md) and its [script](docs/chatgpt/physics/cross_track_synthesis.py)
 3. Evidence and bounds:
    - [published-data tests](docs/chatgpt/published-data-tests-2026-11-30.md)
    - [precision requirements (attoclock; keV half superseded)](docs/chatgpt/precision-requirements-2026-11-30.md)
-   - [all-pass / incoherent precision requirements, 2026-12-01](docs/chatgpt/all-pass-precision-requirements-2026-12-01.md)
-4. [Working paper (PHY-57)](docs/paper/release_time_bounds.pdf) ([source](docs/paper/release_time_bounds.tex)): causality and absolute photoionization bounds on $\tau_c$. Not submitted.
+   - [all-pass / clock-offset precision requirements, 2026-12-01](docs/chatgpt/all-pass-precision-requirements-2026-12-01.md) (revised the same day: causal all-pass is a delay)
+4. [Working paper (PHY-57)](docs/paper/release_time_bounds.pdf) ([source](docs/paper/release_time_bounds.tex)): causality and absolute photoionization bounds on $\tau_c$. Revised the same day for sign convention and motivating-range framing. Not submitted.
 5. [Proposed experiment](docs/chatgpt/release-delay-experiment-proposal.md) (see its 2026-12-01 banner; live keV curve is the all-pass note)
 6. Origin:
    - [angle-of-incidence](docs/chatgpt/angle-of-incidence.md)
