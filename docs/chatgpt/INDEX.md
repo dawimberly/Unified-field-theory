@@ -12,6 +12,8 @@
 
 - [Audit of repo assumptions against 2026 settled mathematics](solved-math-2026-audit.md) — **CITED** (sources re-fetched this session). Alpöge's Lean proof of the Riemann hypothesis, including GRH for Dirichlet L-functions, was certified by the Lean FRO and Mathlib on 21 November 2026; Clay still lists it Active, with no prize. OpenAI's 8 September forced Navier–Stokes blowup addresses Clay C and D; Clay called it "apparently been settled" on 11 September, still lists it Active, and has awarded no prize. The 20 November unforced (A/B) claim is **UNVERIFIED** (numerical certificate unreleased). A 2026 Yang–Mills existence construction does not prove the mass gap. **DERIVED** from a full-tree search: no repo calculation assumes RH or NS regularity, so nothing is confirmed or contradicted. ζ(2), ζ(3), ζ(9) and "Riemann" as tensor or quadrature are not RH. "Mass gap" hits are laboratory mass ratios, not Jaffe–Witten. The hypersphere multi-fluid churn is an **ASSUMED** mapping, not Navier–Stokes; if it were a literal smooth continuum fluid, a regulator would be needed, and the repo already has candidate cutoffs (Planck, compactification, chronon, lattices) that are not derived as NS regulators.
 
+- [Daily status 2026-12-01](daily-status-2026-12-01.md) — **UNVERIFIED** No new analytic insight or numerical result on the isolation-suppression / correlated-trial problem. Independent-product trial remains the strongest explicit upper bound. Open next: small-$F$ DMRG / exact inter-edge diagonalisation, local-doubles variational CC, or shallow algebraic quantum-expander circuit trial on $F=4$–$6$.
+
 ## Latest checkpoint — November 30, 2026
 
 - [Precision requirements for the τ_c window](precision-requirements-2026-11-30.md) and [script](physics/precision_requirements.py) — **DERIVED** Testing τ_c = 0.35–0.9 as needs a total σ ≤ 0.213 as for 95% exclusion (0.117 as for 3σ at 0.35 as). Attoclock (H, 770 nm): ×30 overall; intensity scale ≤ 0.27 % (the best demonstrated 1 % leaves a 0.44 as floor), TDSE/Yukawa offsets ≤ 0.017°, ≈650× data. Longer λ shrinks the angular signal. keV streaking: ×54+ at 5 keV. H₂ angle: tests only an angle term; settling the +106 zs residual needs 35 zs (×3.5: 4× events, zero point ±0.006 au). The best target is the attoclock spec.
@@ -56,6 +58,8 @@
 - [Hopfion knot locking tests](hopfion-knot-locking-tests.md)
 - [Superfluid + superconducting spacetime](superfluid-superconducting-spacetime.md)
 - [Audit of repo assumptions against 2026 settled mathematics](solved-math-2026-audit.md)
+
+- [Daily status 2026-12-01](daily-status-2026-12-01.md)
 
 - [Precision requirements for the τ_c window](precision-requirements-2026-11-30.md)
 
