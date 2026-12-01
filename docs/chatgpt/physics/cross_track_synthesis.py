@@ -14,6 +14,7 @@ Sections
      + absolute X-ray attenuation data (XERT, Si 5-20 keV, Au 38-50 keV)
   C2 quantum speed limit (Margolus-Levitin) vs a universal release time
   C3 vortex-reconnection timescale with electron parameters (coincidence check)
+  C4 missing-flux loophole: ionization yield vs calorimetry (2026-12-01 follow-up)
 """
 import numpy as np
 
@@ -32,6 +33,10 @@ OMEGA_B_H2 = 0.0224             # Planck 2018 VI abstract
 E_K_SI = 1839.0                 # X-ray Data Booklet Table 1-1, Si K 1s binding, eV
 E_L3_AU = 11919.0               # X-ray Data Booklet Table 1-1, Au L3 2p3/2, eV
 E_L1_AU = 14353.0               # X-ray Data Booklet Table 1-1, Au L1 2s, eV
+E_K_NE = 870.2                  # X-ray Data Booklet Table 1-1, Ne K 1s, eV
+E_K_AR = 3205.9                 # X-ray Data Booklet Table 1-1, Ar K 1s, eV
+E_L3_KR = 1678.4                # X-ray Data Booklet Table 1-1, Kr L3 2p3/2, eV
+E_L23_SI = 99.42                # X-ray Data Booklet Table 1-1, Si L3 2p3/2, eV
 SAINADH_BOUND_AS = 1.8          # Sainadh et al. Nature 2019 abstract, tunnelling-delay upper limit
 # REPO values
 WIN = (0.35, 0.90)              # as, REPO(ee733ec) remaining tau_c window
@@ -183,6 +188,57 @@ def c1():
     return dict(out=out, bounds=bounds, Smax=Smax_all, win_S=win_S, sig_max=sig_max)
 
 
+
+# ---------------------------------------------------------------- C4: missing-flux loophole
+def tau_max(E_ev, eps):
+    """Coherent min-phase bound: |H|^2 = 1/(1+x^2) >= 1-eps  =>  tau < (hbar/E) sqrt(eps/(1-eps))."""
+    return np.sqrt(eps / (1 - eps)) * HBAR_EVS / E_ev / AS * 1000   # zs
+
+
+def c4():
+    print("\n=== C4. Missing-flux loophole: ionization yield vs calorimetry ===")
+    # predicted suppression for the window, ionization = |H|^2
+    cases = [
+        ("Si K, hv=5 keV (photodiode)", 5000 - E_K_SI),
+        ("Si K, hv=8 keV (photodiode)", 8000 - E_K_SI),
+        ("Si L, hv=1.5 keV (Scholze range)", 1500 - E_L23_SI),
+        ("Ne K, hv=4.4 keV (Kato lower edge)", 4400 - E_K_NE),
+        ("Ar K, hv=4.4 keV (conservative gas)", 4400 - E_K_AR),
+        ("Kr L3, hv=4.4 keV", 4400 - E_L3_KR),
+        ("Ne K, hv=1.3 keV (Suzuki/Saito ion chamber)", 1300 - E_K_NE),
+        ("Ar K, hv=13.8 keV (Kato upper edge)", 13800 - E_K_AR),
+    ]
+    print("  coherent min-phase |H|^2 = ionization yield / theory:")
+    for name, E in cases:
+        r = [1 / (1 + x_of(E, t) ** 2) for t in WIN]
+        print(f"    {name:55s} E_kin={E:7.1f} eV : {r[1]:.4f} (0.90 as) .. {r[0]:.4f} (0.35 as)")
+    # ionization/calorimetry tolerances, fixed in advance from cited agreements
+    print("  tau_c upper bounds from 1-|H|^2 <= eps:")
+    rows = [
+        ("Si photodiode vs ESR, 1 %, hv=5 keV", 5000 - E_K_SI, 0.01),
+        ("Si photodiode vs ESR, 1 %, hv=8 keV", 8000 - E_K_SI, 0.01),
+        ("Scholze W(Si), 1 %, hv=1.5 keV (L-shell)", 1500 - E_L23_SI, 0.01),
+        ("XGMD vs AIST radiometer, 4 %, Ne K at 4.4 keV", 4400 - E_K_NE, 0.04),
+        ("XGMD vs AIST radiometer, 4 %, Ar K at 4.4 keV (conservative)", 4400 - E_K_AR, 0.04),
+        ("XGMD vs AIST radiometer, 4 %, Kr L3 at 4.4 keV", 4400 - E_L3_KR, 0.04),
+        ("Suzuki/Saito Ne ion chamber, 2 %, hv=1.3 keV", 1300 - E_K_NE, 0.02),
+    ]
+    bounds = {}
+    for name, E, eps in rows:
+        tm = tau_max(E, eps)
+        bounds[name] = tm
+        print(f"    {name:62s} -> tau_c < {tm:6.1f} zs")
+    # headline bounds
+    cons = bounds["XGMD vs AIST radiometer, 4 %, Ar K at 4.4 keV (conservative)"]
+    tight = bounds["Si photodiode vs ESR, 1 %, hv=5 keV"]
+    check(cons < 350, f"conservative gas-phase ionization bound {cons:.1f} zs is below the 350 zs window edge")
+    check(tight < 48, f"Si photodiode 1 % bound at 5 keV ({tight:.1f} zs) is tighter than the 48 zs attenuation bound")
+    # window suppression vs 4 % agreement
+    r_ar = 1 / (1 + x_of(4400 - E_K_AR, WIN[0]) ** 2)
+    check(r_ar < 0.80, f"even the conservative Ar 4.4 keV, 0.35 as case predicts {100*(1-r_ar):.0f} % ionization loss, far above 4 %")
+    return dict(bounds=bounds, cons=cons, tight=tight)
+
+
 # ---------------------------------------------------------------- C2: quantum speed limit
 def c2():
     print("\n=== C2. Margolus-Levitin speed limit vs universal tau_c ===")
@@ -208,5 +264,5 @@ def c3():
 
 
 if __name__ == "__main__":
-    P = pairwise(); R1 = c1(); R2 = c2(); R3 = c3()
+    P = pairwise(); R1 = c1(); R2 = c2(); R3 = c3(); R4 = c4()
     print("\nALL PASS" if not FAILS else f"\n{len(FAILS)} FAIL(S)")

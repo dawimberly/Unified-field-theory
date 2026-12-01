@@ -23,6 +23,7 @@ Tolerances (5 %, 10 %, 3 %) were fixed from the cited accuracy statements before
    None of the three touches τ_c.
 2. **The most productive combination is not between our tracks.** It is between the core claim and an established result from outside: **causality, meaning that the photoionization amplitude is analytic, so its phase and log-modulus are Hilbert transforms of each other.** Combined with precision absolute X-ray attenuation data, this gives a rigid, zero-parameter test that has already been run.
    - **It excludes the reading of the core claim that the keV proposal relied on** (coherent, minimum-phase exponential release). In that reading the whole window would suppress keV photoabsorption by 74–99 %. The data agree with theory to about 5 %, which gives **τ_c < 48 zs** (5 % tolerance) or **< 69 zs** (10 %).
+   - **The 'missing flux goes to another absorption channel' loophole is closed** (§9). Photon attenuation alone cannot close it, but photoion/photoelectron yields and silicon-photodiode ionization, compared with cryogenic radiometers, agree with theory to 1–4 % at 1.5–14 keV, in gas and in silicon. A 74–99 % diversion of photoelectric flux would have been seen. Conservative gas-phase bound: **τ_c < 113 zs** (Ar K at 4.4 keV, 4 %). Tighter ionization bound: **τ_c < 21 zs** (Si photodiode at 5 keV, 1 %).
    - **Three readings survive:**
      - an **incoherent** universal lag, visible only to absolute clocks (the attoclock);
      - an **all-pass** coherent reading, with a modified keV signature;
@@ -136,7 +137,7 @@ The window starts at 350 zs, so the coherent minimum-phase reading is **excluded
 - **Rigidity.** For the repo's exponential kernel it has zero free parameters. The only assumptions are the ones already in the proposal: A1 universality, A2 amplitude-level kernel, A4 kinetic energy.
 - **Caveats.**
   1. Si and Au are solids. Universality (A1) is what makes them legitimate targets. A model in which τ_c is atom-specific would escape this test, and the universal claim with it.
-  2. Attenuation counts photons removed. If the missing |H|² flux went into some non-photoelectric absorption channel, attenuation would be unchanged, but the photoelectron and ion yield per absorbed photon would drop by the same 74–99 %. Yield data at keV were not fetched (**UNVERIFIED** loophole).
+  2. Attenuation counts photons removed. If the missing |H|² flux went into some non-photoelectric absorption channel, attenuation would be unchanged, but the photoelectron and ion yield per absorbed photon would drop by the same 74–99 %. **This loophole is now closed: see §9.**
   3. The theory-vs-experiment 5–10 % spread in Si is itself unresolved. That is why both tolerances are reported.
   4. If ω were set by photon energy instead of kinetic energy, the suppression would be stronger.
 
@@ -242,14 +243,83 @@ A window value can be a *complete* bound→free orthogonalisation time only if �
 | Volovik vacuum | "In the empty Universe, the vacuum energy is exactly zero … the energy density of the vacuum becomes proportional to that of matter" | arXiv:gr-qc/0405012 |
 | Attoclock limit | "We put an upper limit of 1.8 attoseconds on any tunnelling delay" | PubMed 30886392 (Nature 568, 75) |
 | Larmor clock | "a value of 0.61(7) milliseconds at the lowest energy for which tunnelling is observable" | PubMed 32699398 (Nature 583, 529) |
+| Ne K = 870.2 eV; Ar K = 3205.9 eV; Kr L3 = 1678.4 eV; Si L3 = 99.42 eV | Table 1-1 rows "10 Ne 870.2* …", "18 Ar 3205.9* …", "36 Kr … 1678.4* …", "14 Si … 99.42" | xdb.lbl.gov X-ray Data Booklet Table 1-1 |
+| XGMD vs radiometer, 4.4–13.8 keV, within 4 % | quoted in §9 | Sorokin et al., J. Synchrotron Rad. 26, 1092 (2019), citing Kato et al., Appl. Phys. Lett. 101, 023503 (2012) |
+| Photodiode vs ESR, W(Si) = 3.66±0.03 eV, responsivity <0.3 % | quoted in §9 | Scholze, Rabus, Ulm, J. Appl. Phys. 84, 2926 (1998); Krumrey, J. Synchrotron Rad. 16, 690 (2009); Gerlach et al. as cited there |
 | e = 1.602176634×10⁻¹⁹ C | "1.602 176 634 x 10 -19 C (exact)" | NIST Value?e |
+
 
 ## 8. What changes in the repo
 
 - [release-delay-experiment-proposal.md](release-delay-experiment-proposal.md) gets a banner: its Table A is the excluded coherent minimum-phase reading. The all-pass replacement is §4 here.
 - [precision-requirements-2026-11-30.md](precision-requirements-2026-11-30.md): the attoclock spec stands for every surviving branch, because the low-energy absolute delay is τ_c in all of them. The keV-streaking spec should be redone for the all-pass shape. At the lower edge that needs about 75 zs at 5 keV (3σ).
+- **Follow-up (2026-12-01).** The keV photoelectron/photoion-yield literature search is done (§9). The missing-flux loophole is closed.
 - **Next real tests**, in order of cost:
   1. the attoclock at the PHY-52 spec (all branches);
-  2. keV photoelectron yield per absorbed photon, to close caveat 2 of §3.4 (literature search, cheap);
-  3. Frankfurt event-level H₂ data (PHY-37);
-  4. LCLS-II-HE keV streaking for the all-pass shape.
+  2. Frankfurt event-level H₂ data (PHY-37);
+  3. LCLS-II-HE keV streaking for the all-pass shape.
+
+## 9. Follow-up: the missing-flux loophole (2026-12-01)
+
+**Question.** Could total attenuation still match theory, at 5–50 keV, because the 74–99 % of photoelectric flux "missing" from a coherent minimum-phase kernel went into some other, non-photoelectric absorption channel?
+
+**Verdict: no. The loophole is closed.** Attenuation alone cannot close it. Direct ionization yields (photoions, photoelectrons, and electron–hole pairs), compared with cryogenic radiometers that measure absorbed energy as heat, agree with the standard photoelectric picture to 1–4 %. A 74–99 % diversion would have shown up as a collapse of the ionization signal at the same incident power. The coherent minimum-phase reading remains excluded. The bound is **τ_c < 113 zs** in the most conservative gas-phase reading (Ar K at 4.4 keV, 4 %), and **τ_c < 21 zs** from silicon photodiodes at 5 keV (1 %). Both sit well below the 350 zs window edge. Script §C4, ALL PASS.
+
+### 9.1 Why attenuation and calorimetry, by themselves, are not enough
+
+**XERT isolates "photoelectric" only by subtraction (CITED).**
+- Tran, Chantler, Barnea, Phys. Rev. A 67, 042716 (2003): "Subtraction of the x-ray scattering contribution enabled us to derive the corresponding x-ray photoelectric absorption coefficients"; accuracy "between 0.27% and 0.5%" in 5–20 keV; "[μ/ρ]_pe = [μ/ρ]_meas − [μ/ρ]_Compton+TDS".
+- In silicon, the subtracted Compton + thermal-diffuse scattering is "0.03% (at 5 keV) to 3% (at 20 keV)" (Compton) and "0.03% … to about 1.5%" (TDS). Photoelectric dominates the remainder.
+- The same subtraction is used for silver (Tran et al., J. Phys. B 38, 89 (2005): "[μ/ρ]_pe = [μ/ρ]_meas − ([μ/ρ]_R + [μ/ρ]_C") and is discussed for copper and gold.
+
+**DERIVED limitation.** That remainder is *all non-scattering absorption*, not a count of photoelectrons. A hypothetical new absorption channel of the same size as the suppressed photoelectric effect would still sit in "[μ/ρ]_pe" and could still match photoelectric theory. So the XERT 5 % theory–experiment discrepancy **does not, by itself, close the loophole.** It remains a strong test of *total* absorption, which is how §3 used it.
+
+**Calorimetry alone is in the same boat.** A cryogenic electrical-substitution radiometer measures incident radiant power by the heat deposited in a metal cavity (Gerlach et al., Metrologia 45, 577 (2008): radiant-power uncertainty "less than 0.2 %" from 50 eV to 60 keV; Krumrey 2009: "relative uncertainties below 1%" from 0.05 keV to 60 keV). If a mystery channel still thermalizes the photon energy, the radiometer reading is unchanged. The test that closes the loophole is **ionization per unit incident (or absorbed) energy**.
+
+### 9.2 Silicon photodiodes: ionization versus heat (CITED)
+
+A photodiode current is the cascade of electron–hole pairs started by the photoelectron (and by Auger and reabsorbed fluorescence). After escape and recombination corrections, the spectral responsivity is s = e/W, with W the mean energy per pair. If photoelectric ionization were suppressed by 74–99 % and the energy went to a non-ionizing channel, s would drop by that factor against a radiometer.
+
+- **Scholze, Rabus, Ulm, J. Appl. Phys. 84, 2926 (1998):** "The spectral responsivity was measured with a relative uncertainty of less than 0.3% using monochromatized synchrotron radiation whose radiant power was measured with a cryogenic electrical substitution radiometer." "In contrast to recent theoretical and experimental results, a constant value W = (3.66±0.03) eV was obtained in the photon energy range from 50 to 1500 eV." W is deduced "with a relative uncertainty of about 1%". "The detection principle is that the absorbed photon energy produces ionization."
+- **Krumrey, J. Synchrotron Rad. 16, 690 (2009):** "A calibration service with relative uncertainties below 1% is available at PTB in the spectral range from 0.05 keV to 60 keV" against "a cryogenic electrical substitution radiometer (Gerlach et al., 2008)."
+- **Bolibruch, Vogt, Igarashi, DIPAC2011 TUPD83:** AXUV100 photodiode versus a CLS electrical-substitution radiometer, 8–30 keV: "Good agreement has been found between the diode calibration obtained from the radiometer and the theoretical calculation of the diode response." Uncertainties in Table 1 are typically 1.3–3.5 % (7 % at 30 keV).
+- In silicon, Compton is only 0.03–3 % of attenuation at 5–20 keV (Tran et al. 2003, §9.1), so almost all of the absorbed energy in a photodiode at 5–8 keV is photoelectric.
+
+**DERIVED.** A 1 % ionization/theory agreement at 5 keV (Si K, E_kin = 3161 eV) gives **τ_c < 20.9 zs**. At 8 keV, **τ_c < 10.7 zs**. Even in Scholze's 50–1500 eV window, Si L-shell electrons at 1.5 keV (E_kin = 1401 eV) give **τ_c < 47.2 zs** at 1 %. The window predicts a 74–95 % loss of ionization at 5 keV, which is incompatible with these calibrations.
+
+### 9.3 Gas-phase photoion and photoelectron yields at keV (CITED)
+
+This is the measurement that also removes the solid-state universality caveat of §3.4.
+
+- **Kato et al., Appl. Phys. Lett. 101, 023503 (2012)**, as quoted by **Sorokin et al., J. Synchrotron Rad. 26, 1092 (2019):** "During its preparatory phase, the XGMD was already successfully tested in the photon energy range from 4.4 to 13.8 keV at the SACLA hard X-ray FEL (Kato et al., 2012). The agreement between data obtained by the XGMD and the AIST cryogenic radiometer (within 4%) is well below their combined relative standard uncertainty, validating their capabilities." The XGMD "is based on the photo-ionization of rare gas atoms at low gas pressures and the detection of the photo-ions and photo-electrons created" (Maltezopoulos et al., J. Synchrotron Rad. 31, 2024, abstract; same device family). Radiometers measure heat; the XGMD counts ionization. Agreement within 4 % means the ionized fraction tracks the incident energy to that level.
+- **PTB, "Metrology for X-ray Lasers" (PTB-Mitteilungen 124, 2014):** "Both at lower photon energies in the range between 20 eV and 25 eV [Saito et al., Metrologia 47, 21 (2010)] and in the X-ray range between 4 keV and 14 keV [Kato et al., Appl. Phys. Lett. 101, 023503 (2012)], radiometric comparisons took place at the Japanese FEL facilities SCSS and SACLA by means of a cryogenic radiometer of the Japanese metrology institute AIST/NMIJ. In these comparisons, a good agreement was achieved within the scope of the combined measurement uncertainties." GMDs "were calibrated traceably in PTB's laboratory at BESSY II — against calibrated photodiodes — to a cryogenic radiometer as a primary detector standard."
+- **Richter et al. (2003 gas-monitor paper):** the detector "is based on the atomic photoionization of a rare gas"; calibration against PTB standards has "overall relative standard uncertainty … 4 %" in the VUV, with the yield "proportional to the total photoionization cross section σ".
+- **Suzuki and Saito, J. Electron Spectrosc. 2003 / NIM A 2001:** absolute photoabsorption of Ne and Xe with a multi-electrode ion chamber from 50 to 1300 eV. A later discussion (OSTI 1393123, of their data) quotes a "total relative uncertainty of at most 2%". This is **CITED** via that secondary statement; I did not fetch the 2 % figure from the original Suzuki–Saito abstract this session, so the 1.3 keV row is used only as a supporting, slightly weaker bound (τ_c < 219 zs at 2 %).
+- **Saito and Suzuki, J. Synchrotron Rad. 5, 869 (1998):** a double ion chamber gives absolute soft-X-ray fluence from the ion current and the rare-gas γ-value (mean number of electrons per absorbed photon) at 72–800 eV, "uncertainty is about 5–20%". Below keV, and too coarse to improve the bound, but it shows that ion yield and absorption are tied through a measured multiplicity, not assumed away.
+- **Azuma et al., Phys. Rev. A 51, 447 (1995);** NIST IR 5893 annotation: helium total attenuation, 3.35–14 keV, "±1% to 2%". "The measured cross sections are close to the combined calculated cross sections for Compton scattering and photoionization; we are able to distinguish the contributions of the two effects." This is transmission, not an ion yield, and Compton already dominates above ~4–6 keV in helium, so it is a weak photoelectric test and is **not** used for the bound.
+- **Samson and Stolte (2002); Samson et al. (1994); Schaefer, Gottwald, Richter (2018):** rare-gas photoionization efficiencies of unity, and sub-percent to 1–3 % absolute cross sections, are established in the VUV/EUV (threshold to ~120 eV, or 25–90 nm). They do not reach keV. They do show that, where the measurement exists, absorbed photons in rare gases become ions.
+
+**DERIVED**, using the 4 % XGMD–radiometer agreement at Kato's lower edge, 4.4 keV (the weakest energy in that comparison). Binding energies from the X-ray Data Booklet, Table 1-1 (fetched 2026-12-01):
+
+| Target (ASSUMED candidate XGMD gas / shell) | E_kin at 4.4 keV | Window |H|² (0.90–0.35 as) | τ_c bound at 4 % |
+|---|---|---|---|
+| Ne K (870.2 eV) | 3530 eV | 0.041–0.221 | **< 38 zs** |
+| Kr L3 (1678.4 eV) | 2722 eV | 0.067–0.323 | **< 49 zs** |
+| Ar K (3205.9 eV), conservative | 1194 eV | 0.273–0.713 | **< 113 zs** |
+
+Even the conservative argon K-shell case predicts a **29 %** ionization deficit at the window's lower edge (0.35 as), against a 4 % agreement. The Kato upper edge (13.8 keV, Ar K, E_kin = 10.6 keV) would be |H|² = 0.005–0.031, a 97–99 % deficit. I did not verify the target gas species in Kato's own text this session (**UNVERIFIED** gas), so the headline gas-phase bound is the conservative argon value, **τ_c < 113 zs**.
+
+### 9.4 Energy accounting
+
+The same comparison is an energy-conservation test. A cryogenic radiometer substitutes electrical power for radiant power in a cavity absorber chosen to have absorptance near unity (Gerlach 2008; PTB SYRES I, gold/copper cavity to 60 keV). A photodiode or a gas monitor counts ionization. Agreement at the 1–4 % level means that, to that accuracy, absorbed photon energy appears as ionization with the standard yield (W in silicon; γ or σ in a rare gas), not as a dark, non-ionizing channel.
+
+TES and other microcalorimeters were not fetched in enough detail to add a third independent number. In principle they measure the same deposited energy as heat in a small absorber, with a photopeak at the full photon energy. They would corroborate the radiometer side, not the ionization side, and are not required once the photodiode and XGMD comparisons exist.
+
+### 9.5 What this does, and does not, change
+
+- **Loophole: closed.** The coherent, minimum-phase reading cannot hide in a non-photoelectric absorption channel at 1.5–14 keV.
+- **Solid-state caveat of §3.4, point 1: weakened, not wholly removed.** The XGMD comparison is gas-phase (rare-gas atoms). It does not depend on solid-state silicon or gold. Universality (A1) is still used if the bound is applied to every atom and shell, but the target is no longer "only solids."
+- **Headline coherent bound.** Keep the attenuation bound of §3 (τ_c < 48–69 zs) as the model-independent statement about *total* absorption. The ionization tests close the loophole and, if one takes the 1 % silicon photodiode agreement at 5 keV at face value, tighten the coherent min-phase bound to **τ_c < 21 zs**. The conservative, gas-only ionization bound is **τ_c < 113 zs**, still a factor of three below the window.
+- **Surviving branches are unchanged:** incoherent lag (attoclock only), all-pass, and the contrived two-population kernel (the last of these already had to hide most electrons in a prompt component, and an ionization deficit at the percent level still constrains the lagging fraction).
+- **Caveats.** (i) The 4 % figure is an end-to-end pulse-energy agreement, including pressure, volume, and cross-section-table systematics, not a dedicated 4 % measurement of σ_PE/σ_theory; a 29–99 % effect still cannot hide there. (ii) Kato's target gas at each energy was not read from the original paper this session. (iii) The 2 % Suzuki–Saito uncertainty is from a secondary citation. (iv) Photodiode bounds assume the standard loss model (escape, oxide, thickness) used to extract W or s.
+

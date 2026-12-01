@@ -54,7 +54,7 @@ Labels used throughout the repo: **DERIVED** (computed from stated inputs by a c
 - PHY-37: waiting on Frankfurt event-level H₂ data.
 - The attoclock at the PHY-52 spec (H, 770 nm, 9 intensities).
 - An all-pass keV prediction for LCLS-II-HE-class streaking.
-- Photoelectron quantum-yield data at keV, to close the "redirected flux" loophole (UNVERIFIED).
+- Photoelectron quantum-yield data at keV: **done**, 2026-12-01. The redirected-flux loophole is closed ([synthesis §9](chatgpt/cross-track-synthesis-2026-12-01.md)). Conservative gas-phase bound τ_c < 113 zs; Si photodiode bound τ_c < 21 zs.
 
 ---
 
