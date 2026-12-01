@@ -56,27 +56,37 @@ def test_attoclock():
     check(abs(as_per_deg - 7.13) < 0.02, "1 deg = 7.13 as reproduced")
     check(abs(0.25 * as_per_deg - 1.8) < 0.05, "paper's 0.25 deg <-> 1.8 as reproduced")
 
-    # DIGITIZED from Fig. 3 (arXiv v-current, p.16, rendered 300 dpi):
-    # axis calibrated from tick marks (20 deg at y=1173 px, 0 deg at y=2192.5 px,
-    # 50.98 px/deg; intensity 0.5 at x=671 px, 392 px per 1e14 W/cm^2).
-    # Experiment = error-bar midpoint, sigma = half bar (1 sigma, ASSUMED from
-    # Methods "standard error").  Theory = nearest Coulomb TDSE marker centroid.
-    #        I(1e14)  exp   sig   theory  source
+    # VECTOR-EXTRACTED (2026-11-30, superseding the 300-dpi pixel read of the
+    # first version): Fig. 3 of the accepted manuscript, NSF PAR
+    # https://par.nsf.gov/servlets/purl/10094702 p.2, is embedded as vector paths.
+    # extract_sainadh_fig3_vector.py -> data/sainadh2019_fig3_vector.csv.
+    # Values land on 0.01-deg steps (e.g. 10.87, err 1.417 vs text 10.87 +- 1.42),
+    # i.e. the plotted numbers themselves.  Bars = standard errors (Methods).
+    #        I(1e14)  exp    sig    theory  sig_th  (theory = Coulomb TDSE at same I;
+    #                                                 at 1.65 the mean of groups 1 and 2)
     data = np.array([
-        [1.65, 13.55, 1.82, 13.59],   # Coulomb 2 (Coulomb 1 hidden, ~13.8)
-        [1.85,  9.05, 2.16, 13.14],   # Coulomb 1
-        [1.95, 10.79, 1.34, 12.37],   # Coulomb 1; text quotes 10.87 +- 1.42
-        [2.65,  8.96, 2.18,  9.74],   # Coulomb 2
-        [3.00,  9.88, 1.94, 10.22],   # Coulomb 1
-        [3.30,  8.28, 1.87,  8.97],   # Coulomb 1
-        [3.40,  8.78, 1.80,  8.62],   # Coulomb 2
-        [3.60,  3.87, 1.67,  8.66],   # Coulomb 2
-        [3.90,  6.58, 1.57,  7.70],   # Coulomb 2
+        [1.65, 13.55, 1.813, 13.71, 0.21],   # C1 13.83(22), C2 13.59(19)
+        [1.85,  9.05, 2.170, 13.14, 0.21],   # C1
+        [1.95, 10.87, 1.417, 12.38, 0.20],   # C1; text: 10.87 +- 1.42
+        [2.65,  8.95, 2.180,  9.74, 0.14],   # C2
+        [3.00,  9.88, 1.937, 10.24, 0.21],   # C1
+        [3.30,  8.28, 1.869,  8.98, 0.18],   # C1
+        [3.40,  8.78, 1.795,  8.63, 0.16],   # C2
+        [3.60,  3.88, 1.682,  8.65, 0.18],   # C2
+        [3.90,  6.58, 1.581,  7.70, 0.14],   # C2
     ])
-    check(abs(data[2, 1] - 10.87) < 0.15 and abs(data[2, 2] - 1.42) < 0.15,
-          "digitization reproduces the quoted 10.87(1.42) deg point within 0.15 deg")
-    I, ex, sx, th = data.T
-    sth = 0.3                          # ASSUMED theory/digitization sigma (deg)
+    # All Coulomb TDSE points (both groups), for the smooth curve used in the
+    # intensity-scale nuisance:  (I, theta)
+    coul = np.array([[1.00, 16.14], [1.20, 15.43], [1.40, 14.07], [1.65, 13.83],
+                     [1.85, 13.14], [1.95, 12.38], [3.00, 10.24], [3.30, 8.98],
+                     [1.65, 13.59], [2.65, 9.74], [3.40, 8.63], [3.60, 8.65],
+                     [3.90, 7.70]])
+    yuk = np.array([0.04, -0.01, -0.06, 0.11, 0.12, 0.13, -0.10, -0.07,
+                    -0.10, 0.02, 0.03, 0.07, 0.02, 0.00, 0.04])   # Yukawa, deg
+    check(abs(data[2, 1] - 10.87) < 0.01 and abs(data[2, 2] - 1.42) < 0.01,
+          "vector extraction reproduces the quoted 10.87(1.42) deg point")
+    check(np.max(np.abs(yuk)) < 0.25, f"Yukawa offsets max |{np.max(np.abs(yuk)):.2f}| deg < 0.25 deg (paper's bound basis)")
+    I, ex, sx, th, sth = data.T
     s = np.sqrt(sx ** 2 + sth ** 2)
     r = ex - th
     wts = 1 / s ** 2
@@ -89,10 +99,36 @@ def test_attoclock():
     print(f"  weighted mean residual = {rbar:+.2f} +- {srbar:.2f} deg "
           f"= {rbar*as_per_deg:+.1f} +- {srbar*as_per_deg:.1f} as")
     print(f"  chi2(no delay) = {chi0:.1f}/{n};  chi2(free offset) = {chifit:.1f}/{n-1}")
-    # Without the 3.60 outlier
     m = I != 3.60
     rb2 = np.sum(wts[m] * r[m]) / np.sum(wts[m]); sb2 = np.sqrt(1 / np.sum(wts[m]))
     print(f"  without the I=3.60 point: {rb2:+.2f} +- {sb2:.2f} deg = {rb2*as_per_deg:+.1f} +- {sb2*as_per_deg:.1f} as")
+
+    # Intensity-scale nuisance (CITED, Sainadh thesis 2018 Sec. 4.7: the in situ
+    # intensity technique "typically suffers from 10% error").  Common scale
+    # I_true = I_nom (1+u), Gaussian prior sigma_u = 0.10 (ASSUMED fully correlated).
+    pc = np.polyfit(np.log(coul[:, 0]), np.log(coul[:, 1]), 2)
+    f = lambda x: np.exp(np.polyval(pc, np.log(x)))
+    us = np.linspace(-0.3, 0.3, 1201)
+    prof = []
+    for u in us:
+        rr = ex - (th + f(I * (1 + u)) - f(I))
+        mu = np.sum(wts * rr) / np.sum(wts)
+        prof.append((np.sum(((rr - mu) / s) ** 2) + (u / 0.10) ** 2, mu, u))
+    prof = np.array(prof)
+    k = np.argmin(prof[:, 0])
+    # profile likelihood in the delay: scan tau_deg, minimise over u
+    tgp = np.linspace(-6, 6, 2401)
+    Rm = ex[None, :] - (th[None, :] + f(I[None, :] * (1 + us[:, None])) - f(I)[None, :])
+    chi = (((Rm[None, :, :] - tgp[:, None, None]) / s) ** 2).sum(-1) + (us[None, :] / 0.10) ** 2
+    pl = chi.min(1); pl -= pl.min()
+    tbest = tgp[np.argmin(pl)]
+    inside = tgp[pl < 1.0]
+    sig_u = (inside.max() - inside.min()) / 2
+    print(f"  with 10% intensity-scale nuisance: best u = {prof[k,2]:+.3f}, delay = {tbest:+.2f} deg"
+          f" (+-{sig_u:.2f}) = {tbest*as_per_deg:+.1f} +- {sig_u*as_per_deg:.1f} as")
+    ul = tgp[(pl < 2.71) & (tgp > 0)]
+    ub_prof = ul.max() * as_per_deg if len(ul) else 0.0
+    print(f"  profile-likelihood one-sided 95% upper limit on a delay: {ub_prof:.1f} as")
 
     # Prediction BEFORE comparison (DERIVED): a delay tau adds +tau/as_per_deg deg.
     for t in WINDOW:
@@ -125,12 +161,12 @@ def test_attoclock():
     # Bounds on a positive extra delay (one-sided 95%)
     sig_as = srbar * as_per_deg
     for t in WINDOW:
-        dchi = ((rbar * as_per_deg - t / AS) ** 2 - (rbar * as_per_deg) ** 2) / sig_as ** 2
-        print(f"  Delta chi2(tau_c={t/AS:.3f} as vs 0) = {dchi:+.2f}  (not excluded if < 3.84)")
-        check(dchi < 3.84, f"tau_c={t/AS:.3f} as not excluded by digitized attoclock data")
+        dchi = float(np.interp(t / AS / as_per_deg, tgp, pl) - np.interp(0.0, tgp, pl))
+        print(f"  profile Delta chi2(tau_c={t/AS:.3f} as vs 0) = {dchi:+.2f}  (not excluded if < 3.84)")
+        check(dchi < 3.84, f"tau_c={t/AS:.3f} as not excluded by the attoclock data")
     infl = max(1.0, np.sqrt(chifit / (n - 1)))
     b_naive = max(0.0, rbar * as_per_deg + 1.645 * sig_as)
-    b_sens = 1.645 * sig_as * infl     # sensitivity bound, mean set to 0 (conservative)
+    b_sens = 1.645 * max(sig_as * infl, sig_u * as_per_deg)   # sensitivity bound, mean set to 0
     print(f"  one-sided 95%: naive {b_naive:.2f} as (mean below zero; over-tight),"
           f" conservative sensitivity bound {b_sens:.1f} as (sigma inflated x{infl:.2f})")
 
@@ -155,7 +191,7 @@ def test_attoclock():
                 print(f"  E={E:5.1f} eV {cn}: excludes nothing")
     win_pred = WINDOW[1] / AS
     check(win_pred < b_sens, f"window (<= {win_pred:.2f} as) lies below the attoclock bound -> ALLOWED")
-    return b_sens, res, rbar * as_per_deg, sig_as
+    return b_sens, res, rbar * as_per_deg, max(sig_as, sig_u * as_per_deg)
 
 
 # ======================================================== T2 CO stereo delay
@@ -218,19 +254,64 @@ def test_hysteresis():
     check(True, "constant asymmetry unobservable in this observable -> NOT TESTABLE with published data")
 
 
+# ======================================================== T5 H2 angle slope vs TDSE
+def test_h2_vs_tdse():
+    print("\n=== T5. H2 birth-delay slope vs correlated TDSE (Grundmann thesis 2022, Fig. 12.4C/12.5C) ===")
+    import csv, os
+    here = os.path.dirname(os.path.abspath(__file__))
+    rows = list(csv.DictReader(open(os.path.join(here, "data", "grundmann2022_fig12_vector.csv"))))
+    A0 = 5.29177210544e-11              # m, CODATA (CITED, l.61)
+    out = {}
+    # (fig, v_ph/c from caption, TDSE series, model series, systematic wedge slopes zs)
+    for fig, vph, red, blk, wedge in (("12.4C", 0.027, "TDSE_red5", "model_black3", (334, 563)),
+                                      ("12.5C", 0.028, "TDSE_red3", "model_black4", (238, 482))):
+        conv = 1.4 * A0 / (vph * C) / 1e-21   # zs per unit cos(alpha0), caption Eq. 6.18
+        E = np.array([[float(r["cos_beta"]), float(r["cos_alpha0"]), float(r["err_cos_alpha0"])]
+                      for r in rows if r["fig"] == fig and r["series"] == "exp"])
+        T = np.array(sorted([[float(r["cos_beta"]), float(r["cos_alpha0"])]
+                             for r in rows if r["fig"] == fig and r["series"] == red]))
+        x, y, sy = E.T
+
+        def wfit(yy):
+            A = np.vstack([np.ones_like(x), x]).T / sy[:, None]
+            cov = np.linalg.inv(A.T @ A)
+            pp = cov @ A.T @ (yy / sy)
+            return pp, np.sqrt(np.diag(cov)), np.sum(((yy - pp[0] - pp[1] * x) / sy) ** 2)
+        p, e, chi = wfit(y)
+        tdse_slope = np.polyfit(T[:, 0], T[:, 1], 1)[0] * conv
+        pr, er, chir = wfit(y - np.interp(x, T[:, 0], T[:, 1]))
+        d, sd_bar = pr[1] * conv, er[1] * conv
+        syst = (wedge[1] - wedge[0]) / 2
+        sd_tot = np.sqrt(36.0 ** 2 + 32.0 ** 2 + syst ** 2)  # Stage 52 stat & fit-model (CITED repo) + wedge
+        print(f"  {fig}: exp slope {p[1]*conv:.0f} +- {e[1]*conv:.0f} zs (chi2 {chi:.1f}/13); TDSE slope {tdse_slope:.0f} zs;"
+              f" R/c model 247 zs")
+        print(f"     PREDICTION (release angle term): residual slope d = 0 if no extra term; repo bound |d| < 425 zs")
+        print(f"     residual vs TDSE: d = {d:+.0f} +- {sd_bar:.0f} zs (thesis bars);  systematic wedge {wedge[0]}-{wedge[1]} zs"
+              f" -> +-{syst:.0f};  total +-{sd_tot:.0f} zs -> {d/sd_tot:.1f} sigma")
+        lo, hi = d - 1.96 * sd_tot, d + 1.96 * sd_tot
+        print(f"     95% interval for d: [{lo:.0f}, {hi:.0f}] zs  ->  |d| < {max(abs(lo), abs(hi)):.0f} zs")
+        check(wedge[0] <= tdse_slope <= wedge[1], f"{fig}: TDSE slope lies inside the systematic wedge")
+        out[fig] = (d, sd_tot, max(abs(lo), abs(hi)))
+    return out
+
+
 def main():
     b, res, mu, sg = test_attoclock()
     test_co_stereo()
     test_absolute_chain()
     test_hysteresis()
+    h2 = test_h2_vs_tdse()
     print("\n=== Combined status of a universal tau_c (ASSUMED transfer A1-A4) ===")
     print("  repo (cdd9855) helium: phase excludes >= 9.3 as; group excludes 6.3-251 as")
     print(f"  T1 attoclock (E~0 at birth): excludes tau_c > {b:.1f} as in BOTH conventions,"
           " including the group-convention gap above 251 as")
-    print("  window 425 zs - 0.9 as: ALLOWED, untested (needs ~20-40x better attoclock precision)")
+    print(f"  T5: H2 angle residual vs correlated TDSE: |d| < {h2['12.4C'][2]:.0f} zs (fast electron), "
+          f"{h2['12.5C'][2]:.0f} zs (two-electron wave), 95%")
+    print("  window lower edge (reading ii) moves from 425 zs to the T5 bound; upper edge 0.9 as unchanged")
+    print("  window: ALLOWED, untested")
     need = WINDOW[0] / AS / 3
     print(f"  3-sigma detection of tau_c=0.425 as needs sigma <= {need:.2f} as = {need/7.13:.3f} deg"
-          f" (now {sg:.1f} as)  -> factor {sg/need:.0f}")
+          f" (now {sg:.1f} as incl. 10% intensity scale)  -> factor {sg/need:.0f}")
     print("\nALL PASS" if not FAILS else f"\n{len(FAILS)} FAIL(S)")
 
 
