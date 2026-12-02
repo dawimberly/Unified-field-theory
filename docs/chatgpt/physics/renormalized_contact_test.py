@@ -311,7 +311,54 @@ print(f"   FITTED: lam that best reproduces the all-pass delay for hydrogen at 1
 print(f"     nearest-level deviations from 1S, 2S, 3S: {s1b:+.2f}, {s2b:+.3f}, {s3b:+.3f} eV")
 check(abs(s1b) > 1.0, "the delay-optimised lam rearranges the spectrum by eV: excluded")
 
-# ================================================================ R5
+
+# ================================================================ R5 (added after the Claude review of the v5.7 draft)
+banner("R5. g_c^2 in eV, the size of lam, and why the tolerance is the e-H vs mu-H r_p consistency")
+for tc in TAUS:
+    g2t = g2_of(tc)
+    print(f"   tau_c = {tc:.2f} as: g_c^2 = {g2t:.2f} E_h^2 a0^3 = {g2t*EH**2:.4g} eV^2 a0^3, FIXED by the free-electron width condition Gamma_w(gamma) = 2 gamma (A.3);"
+          f" eps_R per unit lam = g_c^2 Z/(pi a0^3) = {g2t/math.pi*EH:.1f} eV")
+check(abs(g2_of(0.35) - 52.2) < 0.05 and abs(g2_of(0.90) - 32.6) < 0.05, "g_c^2 = 52.2 and 32.6 E_h^2 a0^3 as printed in A.3: lam is then the only free parameter (Z = 0 check above)")
+def lam_needed(g2v, t):
+    out = []
+    for sg in (1, -1):
+        lo, hi = 1e2, 1e16
+        for _ in range(120):
+            mid = math.sqrt(lo * hi)
+            if max(abs(shift_exact(n, g2v, sg * mid)) for n in (1, 2, 3)) * EH <= t: hi = mid
+            else: lo = mid
+        out.append(hi)
+    return max(out)
+lam_an = EH / tol_rp
+lamA = lam_needed(g2, tol_rp); lamB = lam_needed(g9, tol_rp)
+print(f"   ~10 kHz: analytic |lam| >= V_1S^2/(t g_c^2/pi) = E_h/t = {lam_an:.3e} (independent of tau_c); bisection {lamA:.3e} (0.35 as), {lamB:.3e} (0.90 as)")
+check(abs(lamA / lam_an - 1) < 0.01 and abs(lamB / lam_an - 1) < 0.01, "the required |lam| is E_h/t = 6.5e11 for both tau_c (the R4 scan's 7.9e11 / 7.1e11 are its 0.1-decade grid points)")
+print(f"   renormalization scale mu = exp(-lam)/a0 -> log10(mu a0) = -/+{lam_an/math.log(10):.2e}: mu = 10^(-/+2.8e11)/a0, not a physical scale")
+# contact shift has the finite-size n-dependence
+L = 1e12
+d = [shift_exact(n, g2, L) for n in (1, 2, 3)]
+rat = [d[i] * (i + 1) ** 3 / d[0] for i in range(3)]
+check(all(abs(r - 1) < 1e-9 for r in rat), f"at |lam| = 1e12 the shifts scale exactly as |psi_ns(0)|^2 ~ 1/n^3 (n^3 dE_n/dE_1 - 1 = {rat[1]-1:.1e}, {rat[2]-1:.1e}): the finite-size pattern, s-states only")
+print("   => for electronic hydrogen alone the contact shift is absorbed into r_p^2 (Delta r^2 = dE_1S / [(2/3) alpha^4 m c^2 / lambdabar_C^2]);")
+print("      only a probe that does not couple to the mode (muonic hydrogen; the mode is electron-specific, ASSUMED) separates them.")
+cfs = (2 / 3) * ALPHA ** 4 * MEC2 / LBAR_C_FM ** 2       # eV per fm^2 (1S)
+print(f"   1S finite-size coefficient {cfs:.3e} eV/fm^2; the ~10 kHz tolerance = Delta r^2 of {tol_rp/cfs:.4f} fm^2 = 2 r_p dr_p with dr_p = 0.0038 fm")
+# CITED (PubMed abstracts fetched 2026-12-01): Grinin 2020 r_p = 0.8482(38) fm; Antognini (CREMA) 2013 r_E = 0.84087(39) fm; PRad 2019 0.831(7)(12) fm
+rH, sH, rMu, sMu = 0.8482, 0.0038, 0.84087, 0.00039
+dr2 = rH ** 2 - rMu ** 2; sdr2 = math.hypot(2 * rH * sH, 2 * rMu * sMu)
+lim2 = abs(dr2) + 2 * sdr2
+t_mu = cfs * lim2
+print(f"   e-H (Grinin) vs mu-H (CREMA): r_eH^2 - r_muH^2 = {dr2:+.4f} +- {sdr2:.4f} fm^2 ({dr2/sdr2:.1f} sigma); |Delta r^2| <= {lim2:.4f} fm^2 at 2 sigma")
+rP, sP = 0.831, math.hypot(0.007, 0.012)
+dr2P = rP ** 2 - rMu ** 2; sdr2P = math.hypot(2 * rP * sP, 2 * rMu * sMu)
+print(f"   e-p (PRad) vs mu-H: {dr2P:+.4f} +- {sdr2P:.4f} fm^2 -> |Delta r^2| <= {abs(dr2P)+2*sdr2P:.4f} fm^2 (weaker; in Born approximation a constant contact amplitude also mimics r_p^2 in e-p scattering)")
+lam_mu = lam_needed(g2, t_mu)
+dl = max(abs(tau_model(E, g2, sg * lam_mu) / tau_allpass(E, 0.35)) for E in (1000.0, 5000.0, 13000.0) for sg in (1, -1))
+print(f"   r_p-consistency tolerance t = {t_mu:.2e} eV = {t_mu/HPLANCK/1e3:.0f} kHz -> |lam| >= {lam_mu:.2e} (|eps_R| >= {lam_mu*g2/math.pi*EH:.1e} eV); keV delay <= {dl:.1e} of the all-pass")
+check(dl < 1e-9, "with the looser e-H vs mu-H consistency tolerance the keV delay is still < 1e-9 of the all-pass value: conclusion unchanged")
+check(abs(HPLANCK * 1e4 - 4.1e-11) < 0.05e-11 and abs(V1 / (HPLANCK * 1e4) / 3e14 - 1) < 0.05,
+      f"(review reproduction) 10 kHz = {HPLANCK*1e4:.2e} eV and |D| >~ V_1S^2/t = {V1/(HPLANCK*1e4):.2e} eV")
+
 banner("VERDICT")
 print("""   * Convergence: with the logarithmic counterterm (g^2 Z/pi) ln h the grid levels converge (geometric steps) to the analytic renormalized
      solution; the v5.6 non-convergence was the uncancelled Z ln h divergence, not a numerical artefact.  (DERIVED)

@@ -85,6 +85,38 @@ The v5.6 Table 3 grid numbers (121–263 eV) were the unrenormalized, cutoff-dep
 
 The ε_R thresholds are on a logarithmic λ scan, so they are upper bounds on the true threshold to within a factor 1.26. The analytic threshold V_1S²/tolerance is 3.0×10¹⁴ eV at 10 kHz.
 
+### 3a. Added after the Claude review of the v5.7 draft (script section R5, ALL PASS)
+
+**g_c² is fixed (DERIVED).** It is set by the free-electron width condition Γ_w(γ) = 2γ (A.3):
+- g_c² = 52.2 E_h²a₀³ (3.87×10⁴ eV² a₀³) at 0.35 as;
+- g_c² = 32.6 E_h²a₀³ at 0.90 as.
+
+So λ is the only free parameter (the Z = 0 check shows λ drops out of every free datum). One unit of λ shifts ε_R = λg_c²Z/π by 452 eV (0.35 as) or 282 eV (0.90 as).
+
+**Size of λ (DERIVED).**
+- A 1S shift below t needs |λ| ≥ V_1S²/(t·g_c²/π) = E_h/t, the same for both τ_c.
+- At t = 10.1 kHz this is |λ| ≥ **6.5×10¹¹** (bisection agrees). The R4 scan's 7.9×10¹¹ and 7.1×10¹¹ are just its 0.1-decade grid points.
+- With λ = −ln(μa₀), the renormalization scale is μ = e^(∓6.5×10¹¹)/a₀, i.e. 10^(∓2.8×10¹¹)/a₀.
+- Claude's estimate was "~10¹¹, e^(−10¹¹)/a₀": right order, smaller by a factor of 6.5. At the looser r_p-consistency tolerance below, the requirement is 1.7×10¹¹, close to Claude's figure.
+
+**The contact shift mimics r_p (DERIVED).**
+- For |ε_R| ≫ |E_n| the shift is δE_n = −g_c²|ψ_ns(0)|²/ε_R.
+- At |λ| = 10¹² the ratio n³δE_n/δE_1 is 1 to within 10⁻¹². It acts on s states only. This is exactly the leading finite-size pattern.
+- So for electronic hydrogen alone the shift is absorbed into r_p², with Δr² = δE_1S/(6.48×10⁻⁹ eV fm⁻²).
+- In Born approximation a constant contact amplitude also mimics r_p² in e–p scattering, so e–p scattering is another *electronic* probe, not an independent separator.
+- Only muonic hydrogen separates the two, because the mode is assumed electron-specific (ASSUMED).
+
+**What the tolerance really is.**
+- The 10 kHz tolerance is the Δr² = 0.0064 fm² (2r_p·δr_p) of the Grinin r_p.
+- The actual e-H vs μ-H test uses two CITED values (PubMed abstracts fetched 2026-12-01):
+  - Grinin et al. 2020: r_p = 0.8482(38) fm;
+  - CREMA, Antognini et al., Science 339, 417 (2013): r_E = 0.84087(39) fm.
+- Difference: r_eH² − r_μH² = +0.0124 ± 0.0065 fm² (1.9σ). So |Δr²| ≤ 0.0253 fm² at 2σ, i.e. t = 1.6×10⁻¹⁰ eV ≈ **40 kHz**.
+- That needs |λ| ≥ 1.7×10¹¹. The keV delay is then ≤ 1.7×10⁻¹⁰ of the all-pass value. **The conclusion is unchanged.**
+- PRad (Xiong et al., Nature 575, 147 (2019): 0.831 ± 0.007 ± 0.012 fm) vs μ-H gives a weaker limit, |Δr²| ≤ 0.063 fm².
+
+**Review reproductions (DERIVED).** 10 kHz = 4.14×10⁻¹¹ eV, so |D| ≳ V_1S²/t = 3.0×10¹⁴ eV. Both agree with the review.
+
 ## 4. Honest negatives and remaining uncertainty
 
 * The first-order "37 eV" and the v5.6 grid values were both uncontrolled. Renormalized values (22–349 eV) are controlled but scheme-dependent through λ. Only the exclusion is scheme-independent.

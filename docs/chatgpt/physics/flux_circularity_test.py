@@ -202,5 +202,58 @@ check('F8 bounds reproduce (to 1%) the values quoted in the draft', ok)
 x100 = 1 - H2(100., 163e-21)   # E_kin <= photon energy 100 eV; largest gas bound
 check('F8b XGMD VUV calibration (<=100 eV) is unaffected at every gas bound (1-|H|^2 < 1e-3)', x100 < 1e-3, f'{x100:.1e}')
 
+print('\n=== F9  Mixture of suppression (fraction 1-f of the lost flux) and diversion (fraction f) (DERIVED) ===')
+# Si attenuation (XERT vs ab initio) sees only the suppressed part: d_A = (1-f) L_A.
+# Gas monitor vs radiometer, Henke sigma taken as MEASURED on the real gas (conservative): sigma_meas = sigma0 (1-(1-f)L_G),
+# ions ~ sigma0 (1-L_G)  ->  d_G = 1 - (1-L_G)/(1-(1-f)L_G) = f L_G / (1-(1-f) L_G)   (>= f L_G; f L_G is the small-x form)
+def Lf(E, t): return 1 - H2(E, t)
+def mix_ok(t, eA, EA, eG, EG, exact=True):
+    LA, LG = Lf(EA, t), Lf(EG, t)
+    f = max(0.0, 1 - eA / LA)
+    dG = f * LG / (1 - (1 - f) * LG) if exact else f * LG
+    return dG <= eG, f
+def mix_bound(eA, EA, eG, EG, exact=True):
+    lo, hi = 1e-22, 1e-17
+    for _ in range(200):
+        mid = np.sqrt(lo * hi)
+        if mix_ok(mid, eA, EA, eG, EG, exact)[0]: lo = mid
+        else: hi = mid
+    return lo, mix_ok(lo, eA, EA, eG, EG, exact)[1]
+def closed(eA, EA, eG, EG):   # small-x-free closed form for the f*L_G (linear) gas response
+    return HBAR * np.sqrt((eA / EA**2 + eG / EG**2) / (1 - eA - eG))
+EA, EG = 3161., 4400. - 3205.9
+for eA, eG in ((0.05, 0.04), (0.10, 0.04), (0.05, 0.06), (0.05, 0.08), (0.10, 0.08)):
+    tl, fl = mix_bound(eA, EA, eG, EG, exact=False); te, fe = mix_bound(eA, EA, eG, EG, exact=True)
+    print(f'  eps_A={eA:.0%}, eps_G={eG:.0%}: worst mixture tau < {te*1e21:.1f} zs at f = {fe:.2f} (exact gas response); '
+          f'linear response {tl*1e21:.1f} zs at f = {fl:.2f}; closed form {closed(eA,EA,eG,EG)*1e21:.1f} zs')
+    if (eA, eG) == (0.05, 0.04): T54, F54, T54l = te, fe, tl
+check('F9a linear-response mixture bound equals the closed form hbar*sqrt((eA/EA^2+eG/EG^2)/(1-eA-eG))',
+      abs(T54l / closed(0.05, EA, 0.04, EG) - 1) < 1e-6, f'{T54l*1e21:.2f} zs')
+check('F9b worst mixture (5%/4%) is weaker than either pure bound: 113 zs < tau_mix < 130 zs, worst f in 0.75-0.9',
+      112.5e-21 < T54 < 130e-21 and 0.75 < F54 < 0.9, f'{T54*1e21:.1f} zs at f = {F54:.2f}')
+# brute-force over f to confirm the worst case is the boundary solution
+fs = np.linspace(0, 1, 20001)
+def allowed(t):
+    LA, LG = Lf(EA, t), Lf(EG, t)
+    return np.any(((1 - fs) * LA <= 0.05) & (fs * LG / (1 - (1 - fs) * LG) <= 0.04))
+check('F9c brute-force scan over f agrees (allowed just below, excluded just above the bound)',
+      allowed(T54 * 0.999) and not allowed(T54 * 1.001))
+# if the Henke 4.4 keV value were ab initio, the gas test sees the whole loss L_G for every f -> 112.5 zs for any mixture
+check('F9d if Henke(4.4 keV) is theory-based, the gas test alone bounds every mixture at 112.5 zs',
+      abs(tau_bound(0.04, EG) * 1e21 - 112.5) < 0.1)
+tS, fS = mix_bound(0.05, EA, 0.01, 1401., exact=True)
+print(f'  conditional variant with the Scholze W test (1%, E = 1401 eV) in place of the gas: {tS*1e21:.1f} zs at f = {fS:.2f}')
+
+print('\n=== F10  The minimum-phase kernel can only remove strength (TRK as a second argument) (DERIVED) ===')
+Eg = np.geomspace(1, 1e6, 2000)
+mx = max(np.max(H2(Eg, t)) for _, t in TAUS)
+check('F10a |H_mp|^2 = 1/(1+x^2) <= 1 at every energy and tau: the kernel adds no oscillator strength anywhere', mx <= 1.0)
+for lab, t in (('48 zs', 48e-21), ('113 zs', 113e-21), ('0.35 as', 0.35e-18)):
+    print(f'  x^2 at 200 eV, tau = {lab}: {(200*t/HBAR)**2:.2e}')
+check('F10b dN > 0 for every tau > 0: the compensation the sum rule needs must come from outside the kernel',
+      all(dN[(Z, lab)] > 0 for Z in (14, 18) for lab, _ in TAUS))
+x113 = (100 * 113e-21 / HBAR) ** 2 / (1 + (100 * 113e-21 / HBAR) ** 2)
+check('F10c (review reproduction) 1-|H|^2 at 100 eV and 113 zs = 2.9e-4', abs(x113 - 2.95e-4) < 0.1e-4, f'{x113:.2e}')
+
 print('\nALL PASS' if not FAIL else f'\n{len(FAIL)} FAIL: ' + '; '.join(FAIL))
 sys.exit(1 if FAIL else 0)

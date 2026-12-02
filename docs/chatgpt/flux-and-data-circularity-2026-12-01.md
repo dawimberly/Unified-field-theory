@@ -2,7 +2,7 @@
 
 **Scope.** These are weak points 1 and 2 of the ranked list in [`renormalized-contact-test-2026-12-01.md`](renormalized-contact-test-2026-12-01.md), tested against paper v5.6 (`docs/paper/release_time_bounds.tex`, source `591d69f`, stamp `c23273c`). The paper is **not** edited. The proposed text is in the combined draft [`v5.7-proposed-paper-edits-2026-12-01.md`](v5.7-proposed-paper-edits-2026-12-01.md), edits W1–W10.
 
-**Script.** [`physics/flux_circularity_test.py`](physics/flux_circularity_test.py) uses numpy only and runs in about 2 s. Result: **ALL PASS, 12 checks**. It reads [`physics/data/ffast_Si_Ar.csv`](physics/data/ffast_Si_Ar.csv), the Si and Ar rows extracted from the NIST FFAST database file `https://physics.nist.gov/PhysRefData/FFast/FFAST_data.sqlite`. That file was downloaded 2026-12-01; size 2,961,408 bytes, sha256 `b3daf92362eb7465ce369615849340705fb0860cf76bf034c1a0c390fcee2957`.
+**Script.** [`physics/flux_circularity_test.py`](physics/flux_circularity_test.py) uses numpy only and runs in about 2 s. Result: **ALL PASS, 19 checks** (12 original plus F9 and F10, added after the Claude review). It reads [`physics/data/ffast_Si_Ar.csv`](physics/data/ffast_Si_Ar.csv), the Si and Ar rows extracted from the NIST FFAST database file `https://physics.nist.gov/PhysRefData/FFast/FFAST_data.sqlite`. That file was downloaded 2026-12-01; size 2,961,408 bytes, sha256 `b3daf92362eb7465ce369615849340705fb0860cf76bf034c1a0c390fcee2957`.
 
 **Labels.**
 - DERIVED: computed here.
@@ -126,7 +126,52 @@ Findings:
 - **Both branches together:** τ_c < 113 zs at the assumed tolerances.
 - **The motivating range** (0.35–0.9 as) stays excluded in both branches, by large factors.
 
-## 3. What is still open
+## 3. Added after the Claude review of the v5.7 draft (script checks F9, F10; ALL PASS)
+
+### 3.1 Mixtures of suppression and diversion (DERIVED, F9)
+
+**Model.**
+- A fraction f of the lost flux L = x²/(1+x²) is diverted, and 1 − f is suppressed.
+- Si attenuation (XERT vs ab initio) sees d_A = (1 − f)L_A at E_A = 3161 eV.
+- For the gas monitor, take the Henke σ as *measured* on the real gas (the conservative case). It then contains the suppressed part, while the ions miss both parts. The gas deficit is d_G = fL_G/[1 − (1 − f)L_G] at E_G = 1194 eV.
+- Its small-x / linear form fL_G gives the closed form τ* = ħ[(ε_A/E_A² + ε_G/E_G²)/(1 − ε_A − ε_G)]^½, with no small-x approximation in L.
+
+**Worst case over f.**
+
+| ε_A / ε_G | worst-case τ (exact gas response) | worst f | linear / closed form |
+|---|---|---|---|
+| 5% / 4% | **124.9 zs** | 0.81 | 125.5 zs |
+| 10% / 4% | 137.4 zs | 0.67 | 138.5 zs |
+| 5% / 6% | 150.7 zs | 0.85 | 151.4 zs |
+| 5% / 8% | 173.5 zs | 0.88 | 174.4 zs |
+| 10% / 8% | 184.9 zs | 0.77 | 186.9 zs |
+
+- A brute-force scan over f confirms the boundary solution.
+- If Henke's 4.4 keV value is ab initio, the gas test sees all of L_G for every f. It then gives 112.5 zs for any mixture.
+- Conditional variant, with the Scholze W test (1%, 1401 eV) in place of the gas: 68 zs at f = 0.48.
+- Claude's estimate was f ≈ 0.85, τ ≲ 120 zs. Our exact worst case is **125 zs at f = 0.81** (5%/4%).
+
+### 3.2 TRK as a second argument (DERIVED, F10)
+
+- |H_mp|² = 1/(1 + x²) ≤ 1 at every energy and every τ_c, so the kernel adds oscillator strength nowhere. ΔN > 0 for every τ_c > 0.
+- The compensation TRK requires must therefore come from a mechanism *outside* the kernel. On its own, the minimum-phase kernel is inconsistent with the sum rule, independently of any data.
+- x² at 200 eV:
+  - 2.1×10⁻⁴ at 48 zs (the "≈2×10⁻⁴" in the review refers to this τ);
+  - 1.2×10⁻³ at 113 zs;
+  - 1.1×10⁻² at 0.35 as.
+- 1 − |H|² at 100 eV and 113 zs is 2.95×10⁻⁴, which reproduces the review's 2.9×10⁻⁴. The 6.1×10⁻⁴ in F8b is the 163 zs case.
+
+### 3.3 Energies
+
+- The review's 3161 eV and 1194 eV are the photoelectron kinetic energies for 5 keV photons on Si K and 4.4 keV photons on Ar K.
+- The "5 keV" and "4.4 keV" in our documents are the photon energies of the same tests. The two agree; there is nothing to reconcile.
+
+### 3.4 f₁ cross-check
+
+- In v5.7 the f₁ cross-check (§1.5) is in this note only.
+- The paper keeps one sentence, citing Deutsch & Hart 1984. The Wang & Chia citation was removed from the paper.
+
+## 4. What is still open
 
 - **UNVERIFIED:**
   - the measurements behind the Henke Ar/Xe value at 4.4 keV;
