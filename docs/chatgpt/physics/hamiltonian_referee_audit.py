@@ -215,10 +215,11 @@ for tc in TAUS:
     l1 = [grid[(tc, h)][3][0] for h in (0.04, 0.02, 0.01)]
     l2 = [grid[(tc, h)][3][1] for h in (0.04, 0.02, 0.01)]
     check(all(abs(grid[(tc, h)][1]) < 0.01 * abs(grid[(tc, h)][0]) for h in (0.04, 0.02, 0.01)), f"tau_c = {tc}: free-space calibration Sigma_free = C + a sqrt(-E) holds to < 1% (constant C varies < 1% across E = -0.1...-0.6 E_h)")
-    check(l1[0] > l1[1] > l1[2] and abs(l1[2] - l1[1]) > 0.1 * abs(l1[1]), f"tau_c = {tc}: lowest level does NOT converge with h ({l1[0]:.0f}, {l1[1]:.0f}, {l1[2]:.0f} eV): UV-sensitive (Coulomb-log counterterm needed)")
+    check(l1[0] > l1[1] > l1[2] and abs(l1[2] - l1[1]) > 0.1 * abs(l1[1]), f"tau_c = {tc}: lowest level does NOT converge with h ({l1[0]:.0f}, {l1[1]:.0f}, {l1[2]:.0f} eV): UV-sensitive: the contact model is not controlled as it stands")
     check(all(x > -14.0 + 0.0 and x < -3.5 for x in l2), f"tau_c = {tc}: the next level moves from -3.40 eV (2S) to {l2[0]:.1f}, {l2[1]:.1f}, {l2[2]:.1f} eV: shift of order 4-5 eV, not of order 10 Hz")
 print("   => non-perturbatively the s-wave spectrum is rearranged by O(10-100+) eV for this normalisation, and the 1S result is cutoff-dependent (not converged as h -> 0): the model with one")
-print("      universal normalisation is not predictive in hydrogen; renormalisation (a Coulomb-log counterterm and/or an atom-specific eps0') would be needed, which makes the vertex atom-dependent.")
+print("      universal normalisation is not predictive in hydrogen as it stands. A renormalised version would need an extra counterterm; a UNIVERSAL counterterm fixed by one common")
+print("      renormalisation condition need not break universality, an atom-specific one (or atom-specific eps0') would. Not computed: whether any renormalised version survives.")
 print("      Robust: the shifts are not small compared to E_n and the 1S-2S interval at ANY of the three cutoffs; not robust: the number 37 eV (first order) and the 1S value (cutoff-dependent).")
 
 # ------------------------------------------------------------------------------------------------ RD
@@ -336,6 +337,70 @@ print(f"   Predicted suppression at the motivating-range edges (Ar K, 4.4 keV): 
 print(f"   In units of the 5-8% XGM uncertainty that is {sup[0]*100/8:.1f}-{sup[0]*100/5:.1f} sigma (the radiometer adds 1.1% at 4.4 keV; ASSUMED independent, quadrature).")
 check(0.28 < sup[0] < 0.30, "0.35 as is excluded for any suppression tolerance below 28.7% (a statement independent of the 3.3/4/6% choice)")
 
+# ------------------------------------------------------------------------------------------------ RX
+banner("RX. Checks of the GPT review of the v5.6 draft (Dan's message t273u)")
+# RX1 delay formula with energy-dependent width; convention e^{-iEt/hbar}, tau = +hbar d arg S/dE
+try:
+    import sympy as sy
+    Es_ = sy.symbols('E', real=True)
+    Af = sy.Function('A', real=True)(Es_); Gf = sy.Function('G', real=True)(Es_)
+    phi = -2 * sy.atan(Gf / (2 * Af))                 # arg[(A - iG/2)/(A + iG/2)] on the branch A > 0 (derivative branch-independent)
+    tau_sym = sy.diff(phi, Es_)
+    target = (Gf * sy.diff(Af, Es_) - Af * sy.diff(Gf, Es_)) / (Af ** 2 + Gf ** 2 / 4)
+    check(sy.simplify(tau_sym - target) == 0, "SymPy: d arg S/dE = [Gamma_w (1 - Delta') - A Gamma_w'] / (A^2 + Gamma_w^2/4), A = E - eps0 - Delta (GPT correction 1 holds)")
+    g, Ee_ = sy.symbols('gamma E', positive=True)
+    tau_ap = sy.diff(-2 * sy.atan(g / Ee_), Ee_)
+    check(sy.simplify(tau_ap - 2 * g / (Ee_ ** 2 + g ** 2)) == 0, "SymPy sign check: A = E, Gamma_w = 2 gamma gives +2 gamma/(E^2 + gamma^2) > 0 (causal, matches tg_allpass)")
+    Asym, Gsym = sy.symbols('A G', real=True)
+    sol = sy.solve(sy.expand((Asym - sy.I * Gsym / 2) * (Ee_ + sy.I * g) - (Ee_ - sy.I * g) * (Asym + sy.I * Gsym / 2)), Asym)
+    check(len(sol) == 1 and sy.simplify(sol[0] - Ee_ * Gsym / (2 * g)) == 0, "SymPy: S = H  <=>  A gamma = E Gamma_w / 2 (GPT correction 2 holds; constant width + eps0 + Delta = 0 is one solution)")
+    SYMPY = True
+except ImportError:
+    SYMPY = False
+    print("   (sympy not installed in this interpreter: symbolic RX1/RX2 skipped, numeric versions below)")
+# numeric versions, with arbitrary smooth A(E), Gamma(E)
+Ex = np.linspace(1.0, 3.0, 2001)
+Afn = lambda E: E - 0.3 * np.sin(2 * E) + 0.4
+Gfn = lambda E: 1.0 + 0.5 * E ** 2
+ph = np.unwrap(np.angle((Afn(Ex) - 0.5j * Gfn(Ex)) / (Afn(Ex) + 0.5j * Gfn(Ex))))
+tau_num = np.gradient(ph, Ex)
+dA = np.gradient(Afn(Ex), Ex); dG = np.gradient(Gfn(Ex), Ex)
+tau_full = (Gfn(Ex) * dA - Afn(Ex) * dG) / (Afn(Ex) ** 2 + Gfn(Ex) ** 2 / 4)
+tau_old = Gfn(Ex) * dA / (Afn(Ex) ** 2 + Gfn(Ex) ** 2 / 4)
+check(np.max(np.abs(tau_num - tau_full)[5:-5]) < 1e-5, f"numeric: full formula matches d arg S/dE (max dev {np.max(np.abs(tau_num - tau_full)[5:-5]):.1e}); v5.6-draft formula off by up to {np.max(np.abs(tau_num - tau_old)):.2f}")
+# On the A.2 Omnes solution (units gamma = 1): A = E e^L cos(theta), Gamma = 2 E e^L sin(theta)
+xo = np.geomspace(0.05, 20.0, 25); dx = 1e-4
+def omn(x):
+    L = Lfun_general(th1, x); th = np.arctan(1.0 / x)
+    return x * np.exp(L) * np.cos(th), 2 * x * np.exp(L) * np.sin(th)
+A0, G0 = omn(xo); Ap, Gp = omn(xo * (1 + dx)); Am, Gm = omn(xo * (1 - dx))
+dA = (Ap - Am) / (2 * dx * xo); dG = (Gp - Gm) / (2 * dx * xo)
+t_full = (G0 * dA - A0 * dG) / (A0 ** 2 + G0 ** 2 / 4); t_old = G0 * dA / (A0 ** 2 + G0 ** 2 / 4); t_H = 2 / (1 + xo ** 2)
+check(np.max(np.abs(t_full / t_H - 1)) < 2e-3, f"Omnes solution of A.2: full formula reproduces the all-pass delay (max rel dev {np.max(np.abs(t_full/t_H-1)):.1e})")
+print(f"   ... while dropping the Gamma_w' term errs by up to {np.max(np.abs(t_old/t_H-1))*100:.0f}% on the same solution (so correction 1 matters exactly where A.2 needs it)")
+check(np.max(np.abs(A0 * 1.0 - xo * G0 / 2)) < 1e-9 * np.max(xo * G0), "Omnes solution satisfies A gamma = E Gamma_w/2 identically (A/(Gamma/2) = cot theta = E/gamma)")
+check(np.max(np.abs(G0 - 2.0)) > 0.3 and np.max(np.abs(A0 - xo)) > 0.1, f"... with NON-constant width (Gamma_w/gamma from {G0.min():.2f} to {G0.max():.2f}) and eps0 + Delta != 0: the constant-width conditions are sufficient, not necessary")
+# RX3 R2 'if and only if': a factor on BOTH D and the cc amplitudes, not a consistent rephasing, is still observable
+C4 = {E: Hap(E, 2 * g_) * Cc[E] for E in Cc}
+phi4 = rabbit_phase(D2, C4)
+check(abs(np.angle(np.exp(1j * (phi4 - phi0)))) > 1e-6, f"H on D plus an unrelated phase on the cc amplitudes still shifts the sideband phase ({np.angle(np.exp(1j*(phi4-phi0))):+.2e} rad): 'only if' is false, GPT correction 3 holds")
+# RX5 hydrogen-shift provenance
+print("   Hydrogen 1S/2S grid shifts (eV; shift = coupled level - hydrogen grid level at the same h), spacing h = 0.04/0.02/0.01 a0, R = 40 a0:")
+for tc in TAUS:
+    s1 = [grid[(tc, h)][3][0] - grid[(tc, h)][2][0] for h in (0.04, 0.02, 0.01)]
+    s2 = [grid[(tc, h)][3][1] - grid[(tc, h)][2][1] for h in (0.04, 0.02, 0.01)]
+    si = [a - b for a, b in zip(s1, s2)]
+    print(f"     tau_c = {tc} as: 1S {', '.join(f'{v:.1f}' for v in s1)};  2S {', '.join(f'{v:.1f}' for v in s2)};  1S-2S interval {', '.join(f'{v:.1f}' for v in si)}")
+s035 = [grid[(0.35, h)][3][0] - grid[(0.35, h)][2][0] for h in (0.04, 0.02, 0.01)]
+s090 = [grid[(0.9, h)][3][0] - grid[(0.9, h)][2][0] for h in (0.04, 0.02, 0.01)]
+check(all(abs(a - b) < 0.1 for a, b in zip(s035, (-134.6, -192.4, -262.5))), "draft Table 3 numbers (-134.6/-192.4/-262.5) = 1S shifts for tau_c = 0.35 as")
+check(all(abs(a - b) < 0.1 for a, b in zip(s090, (-120.8, -169.5, -227.3))), "summary numbers (121/170/227) = 1S shifts for tau_c = 0.90 as, SAME three grid spacings (not different cutoffs)")
+# RX6 the break-even tolerance does not remove the bound on larger tau_c
+eps_be = sup[0]
+check(abs(tau_bound(eps_be, Eg) - 350.0) < 1.0, f"at the break-even tolerance {eps_be*100:.1f}% the bound equals 0.35 as ({tau_bound(eps_be, Eg):.1f} zs)")
+bnds = [tau_bound(e, Eg) for e in (0.3, 0.5, 0.9)]
+check(all(np.isfinite(bnds)) and bnds[0] < bnds[1] < bnds[2], f"above it the bound is weaker but finite: 30/50/90% -> {bnds[0]:.0f}/{bnds[1]:.0f}/{bnds[2]:.0f} zs (GPT correction 6 holds)")
+
 print("\n" + "=" * 100 + "\nVERDICT\n" + "=" * 100)
 print("   R0 referee's table: agrees (all 10 rows); drift 1.978 gamma confirmed.")
 print("   RA  observability criterion derived and checked: consistent rephasing invisible; H on D only = group delay; H on D and cc probe cancels.")
@@ -343,5 +408,6 @@ print("   RB  neutral scalar: free-electron real emission kinematically forbidde
 print("   RC  37 eV: normalisation stated; first order invalid (shift/binding 3.7-3.8, mixing 0.3-0.6); grid diagonalisation: spectrum rearranged by >= 4-5 eV (2S) and >= 120 eV (1S) but cutoff-dependent.")
 print("   RD  H -> -H does not remove the half-integer winding in the H = S reading; zero-energy resonance is reading-dependent; negative Levinson sign + non-analytic threshold survive.")
 print("   RE  wording fixed.  RN k a0 verified for PHOTON energies; paper's energies are kinetic.  RG 139 zs at 6% verified; 6% as Kato's own number NOT verified.")
+print("   RX  GPT review of the v5.6 draft: corrections 1, 2, 3, 6 verified; 5 = tau_c 0.35 vs 0.90 (same cutoffs); 4 is a scope (wording) point.")
 print("\nALL PASS" if not FAILS else "\nFAILURES: " + "; ".join(FAILS))
 sys.exit(1 if FAILS else 0)

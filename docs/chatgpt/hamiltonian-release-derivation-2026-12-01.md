@@ -182,3 +182,14 @@ None is a successful microscopic realization of a universal H(E); the sentence "
 3. k_γ a₀ at "5 and 12.8 keV": right for photon energies, but the paper's scan energies are kinetic.
 4. "No documented viable local universal all-pass" is fine; the suggestion that the F_μν route "might leave stationary hydrogen spectroscopy largely unchanged while becoming active during ionization" overlooks two things: a linear-in-field coupling has no weak-field limit, and the nuclear Coulomb field is itself an F_μν.
 5. He says the unreferenced photon phase can be observable in interferometers: right, and now checked; no error there.
+
+### GPT review of the v5.6 draft (Dan's message t273u) — verified before applying v5.6
+
+Script section RX of [`physics/hamiltonian_referee_audit.py`](physics/hamiltonian_referee_audit.py) (ALL PASS; the SymPy checks run when SymPy is installed, otherwise numeric equivalents run).
+
+* **Delay formula (holds, DERIVED).** With A = E − ε₀ − Δ(E), arg S = −2 arctan(Γ_w/2A) and τ = +ħ d arg S/dE = ħ[Γ_w(1 − Δ′) − AΓ_w′]/(A² + Γ_w²/4) in the convention e^{−iEt/ħ}. A = E, Γ_w = 2γ gives +2ħγ/(E² + γ²). Omitting Γ_w′ errs by up to 45 % on the Omnès solution.
+* **S = H condition (holds, DERIVED).** Aγ = EΓ_w/2. Constant width with ε₀ + Δ = 0 is sufficient only; the Omnès solution meets it with Γ_w/γ = 0.42–1.88.
+* **Observability (holds).** "If and only if" was too strong: a factor on D plus an unrelated cc phase is also observable (toy: 1.85×10⁻³ rad). The criterion is a sufficient mechanism in the simplified model.
+* **Renormalization (holds, scope).** A universal counterterm need not break universality; the grid shows the contact model is uncontrolled as it stands, not that every renormalized version fails.
+* **Hydrogen numbers (reconciled).** Same grid (h = 0.04/0.02/0.01 a₀, R = 40 a₀). 1S shifts: τ_c = 0.35 as −134.6/−192.4/−262.5 eV; τ_c = 0.90 as −120.8/−169.6/−227.3 eV. 2S −4.3/−4.9/−5.4 eV for both. 1S–2S interval: −130.3/−187.4/−257.1 (0.35 as), −116.5/−164.6/−221.9 eV (0.90 as). Earlier "121/170/227" was the 0.90 as row, not a different cutoff. The draft table's 2S value −5.5 at h = 0.01 is −5.4 (rounding). The significant result is the large, non-converging shift.
+* **28.7 % (holds).** Above it 0.35 as is no longer excluded, but the bound stays finite: 361/551/1654 zs at 30/50/90 %.
