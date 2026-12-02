@@ -3,9 +3,9 @@
 Date: 1 December 2026 (America/Chicago).
 
 Paper: Dan Wimberly, *Causality and absolute photoionization bounds on a
-universal photoemission release time*, working paper v5.7 (1 December
+universal photoemission release time*, working paper v5.8 (1 December
 2026; not peer reviewed). Source: `docs/paper/release_time_bounds.tex`,
-commit `e8dc48fd73435b54ae32886fac2a729a0691fda0`.
+commit `d0e1639a53ebc849a135d83610f54cd154d690b6`.
 
 This guide is for explaining the paper to a physicist in your own words.
 It is written at a precalculus level. Every number is taken from the
@@ -80,8 +80,9 @@ with first-principles (*ab initio*) calculations rather than a table
 that might already have been fitted to the same data, agrees at the
 \(5\)--\(10\%\) level, not at \(74\)--\(99\%\). That excludes any
 minimum-phase \(\tau_c\) above about \(48\,\mathrm{zs}\) at a \(5\%\)
-tolerance, or \(69\,\mathrm{zs}\) at \(10\%\). These are *assumed
-tolerances*, not confidence limits.
+tolerance, or \(69\,\mathrm{zs}\) at \(10\%\). These zeptosecond
+bounds hold only within this kernel class (minimum-phase,
+\(|H|\le 1\)). They are *assumed tolerances*, not confidence limits.
 
 If the missing X-rays were still absorbed but diverted into a
 non-ionizing channel, attenuation could look normal while the ion yield
@@ -93,9 +94,10 @@ the few-percent level, excluding a diverted delay above about
 \(0.35\,\mathrm{as}\) edge would produce a \(28.7\%\) deficit at that
 energy, so it is excluded for any tolerance below \(29\%\). The worst
 mix of deletion and diversion is excluded above \(125\,\mathrm{zs}\).
-Headline: \(48\)--\(69\,\mathrm{zs}\) if the flux is deleted,
-\(113\,\mathrm{zs}\) if it is diverted, and \(125\,\mathrm{zs}\) for any
-mix of the two. All sit well below \(350\,\mathrm{zs}\).
+Headline, within that same kernel class: \(48\)--\(69\,\mathrm{zs}\)
+if the flux is deleted, \(113\,\mathrm{zs}\) if it is diverted, and
+\(125\,\mathrm{zs}\) for any mix of the two. All sit well below
+\(350\,\mathrm{zs}\).
 
 **The sum rule: the total is conserved.** An atom's total absorption
 budget, added up over all energies, is fixed (the Thomas–Reiche–Kuhn
@@ -150,12 +152,18 @@ test. Neither is a claim that a universal release time has been seen.
 
 - Motivating range: \(0.35\)--\(0.9\,\mathrm{as}\) (\(350\)--\(900\,\mathrm{zs}\)). Motivation only; not a lower bound on a universal delay.
 - Time-domain ceiling: \(\tau_c\lesssim 10.3\,\mathrm{as}\) (attoclock, \(95\%\) sensitivity, under an assumed transfer).
+- These zeptosecond bounds hold only within the minimum-phase, \(|H|\le 1\) kernel class.
 - If the flux is deleted (silicon attenuation vs first-principles theory): \(\tau_c < 48\,\mathrm{zs}\) at \(5\%\), \(< 69\,\mathrm{zs}\) at \(10\%\).
 - If the flux is diverted (gas monitor vs radiometer): \(\tau_c < 113\,\mathrm{zs}\) at \(4\%\) (\(139\)--\(163\,\mathrm{zs}\) at \(6\)--\(8\%\)).
 - Worst mixture of the two: \(\tau_c < 125\,\mathrm{zs}\).
 - The \(0.35\,\mathrm{as}\) edge is excluded for any tolerance below \(29\%\) on the argon \(K\)-line gas test (a \(28.7\%\) predicted deficit).
 - At that motivating range, keV photoabsorption would be suppressed by \(74\)--\(99\%\).
 - Contact-model fine-tuning: \(|\lambda|\gtrsim 6.5\times 10^{11}\) at \(10\,\mathrm{kHz}\), with under one part in \(10^{10}\) of the delay left.
+- Ossiander helium comparison: a constant offset is not constrained.
+  The all-pass is excluded at \(95\%\) only for
+  \(8.9\,\mathrm{as}<\tau_c<1.2\,\mathrm{fs}\) (theory uncertainty
+  neglected), which does not reach the motivating range (where the
+  predicted signal is \(0.1\)--\(2.3\,\mathrm{zs}\)).
 
 ## 2. Ten questions a professor is likely to ask
 
@@ -187,23 +195,31 @@ the part I would stand on.
 
 ### 2. Isn't this already ruled out by Ossiander?
 
-The paper treats Ossiander 2017 as a relative measurement: helium direct
-ionization versus shake-up, two lines at similar energies. A delay that
-is the same for both lines cancels in the difference, so that comparison
-does not test a universal \(\tau_c\). More generally, attosecond
-metrology measures delays relative to a reference — another photoline, a
-reconstructed pulse, or a laser field — and a universal term drops out
-of any comparison of two similar-energy channels.
+No. A constant universal delay is invisible to that experiment, because
+the "absolute zero" is set by a calculation that has no such term.
 
-A professor may say that some readings of Ossiander treat it as setting
-an absolute zero of time by comparing to a calculation. I would answer:
-then the question is what that calculation assumes. If the theory does
-not include a universal delay, the delay can hide in the
-theory-versus-experiment comparison, and it still cancels in the
-two-line difference. I am not claiming Ossiander is wrong. I am claiming
-it does not, by itself, close a channel-independent offset. That is a
-fair referee point, and the present draft should say so more explicitly
-than it does.
+Ossiander 2017 measured the delay between direct and shake-up
+photoemission in helium at photon energies of \(93.9\)--\(113.0\,\mathrm{eV}\),
+found agreement with a two-electron Schrödinger calculation within the
+sub-attosecond standard error, and then used that calculation to turn
+the relative measurement into an absolute timing. The quoted "absolute
+zero of time" is therefore a theory-anchored zero. It assumes the
+calculation is complete — it has no release term — and that agreement
+on a difference validates the absolute value. A constant offset cancels
+in the difference and is not constrained. The paper now says this
+explicitly.
+
+An energy-dependent all-pass does not cancel completely, because the
+shake-up electron is slower by \(40.8\,\mathrm{eV}\). The published
+experiment-minus-theory differences are \(+0.1\), \(+0.4\), \(+0.9\)
+and \(+0.9\,\mathrm{as}\), with standard errors \(0.85\)--\(1.60\,\mathrm{as}\)
+(weighted mean \(0.50\pm 0.52\,\mathrm{as}\)). Neglecting the theory
+uncertainty, which is not quoted, that excludes the all-pass at
+\(95\%\) only in a window \(8.9\,\mathrm{as}<\tau_c<1.2\,\mathrm{fs}\),
+not the motivating range, where the predicted signal is only
+\(0.1\)--\(2.3\,\mathrm{zs}\). Ossiander 2018's "atomic chronoscope"
+was read at abstract level only; if it is anchored the same way,
+"instantaneous" still means no delay beyond a theory-referenced zero.
 
 ### 3. What did you assume?
 
@@ -397,7 +413,9 @@ delay, and must not be quoted as evidence for this reading. It is
 consistent with an intensity systematic.
 
 A phenomenological causal all-pass is also still allowed, because it
-does not dim the cross section. It would have an energy-dependent delay
+does not dim the cross section. The helium comparison excludes it
+only in a window from \(8.9\,\mathrm{as}\) to \(1.2\,\mathrm{fs}\), not
+in the motivating range. It would have an energy-dependent delay
 that falls at high energy, which unfortunately looks a lot like ordinary
 Wigner delay. Distinguishing it requires a same-pulse two-line keV scan
 through the half-magnitude energy, after a calibrated subtraction of a
@@ -535,8 +553,9 @@ time has been observed, and it does not derive one from a deeper theory.
 It tests a phenomenological hypothesis against causality and existing
 absolute X-ray data. It finds that the most natural causal reading — a
 simple, positive waiting-time pattern (minimum-phase) — would dim keV
-photoabsorption far more than those data allow, and is excluded above
-about \(48\)--\(69\,\mathrm{zs}\) if the missing flux is simply deleted,
+photoabsorption far more than those data allow, and, within that kernel
+class (minimum-phase, \(|H|\le 1\)), is excluded above about
+\(48\)--\(69\,\mathrm{zs}\) if the missing flux is simply deleted,
 above about \(113\,\mathrm{zs}\) if it is diverted, and above about
 \(125\,\mathrm{zs}\) for any mixture, at stated assumed tolerances, not
 confidence limits. A standard sum rule independently argues against that
@@ -545,10 +564,14 @@ the motivating \(0.35\)--\(0.9\,\mathrm{as}\) range that missing strength
 would also show up in refractive-index data. The simplest microscopic
 model of an extra mode at the nucleus is excluded by hydrogen
 spectroscopy for every value of its one free parameter, once it is
-properly renormalized, within clearly stated assumptions. Two narrower
-readings remain consistent with the tests: a global clock offset under a
-\(10.3\,\mathrm{as}\) attoclock ceiling, and a phenomenological all-pass
-shape with no known mechanism. The original \(0.35\)--\(0.9\,\mathrm{as}\)
-interval is a motivation from a statistically weak \(\mathrm{H}_2\)
-leftover, not evidence for a delay and not a lower bound on a universal
-\(\tau_c\).
+properly renormalized, within clearly stated assumptions. Published
+"absolute" photoemission timings are anchored to theory that contains no
+universal release term, so they cannot see a constant offset; a
+reanalysis of the helium comparison excludes the all-pass only for
+\(8.9\,\mathrm{as}\lesssim\tau_c\lesssim 1.2\,\mathrm{fs}\), not the
+motivating range. Two narrower readings remain consistent with the
+tests: a global clock offset under a \(10.3\,\mathrm{as}\) attoclock
+ceiling, and a phenomenological all-pass shape with no known mechanism.
+The original \(0.35\)--\(0.9\,\mathrm{as}\) interval is a motivation
+from a statistically weak \(\mathrm{H}_2\) leftover, not evidence for a
+delay and not a lower bound on a universal \(\tau_c\).
