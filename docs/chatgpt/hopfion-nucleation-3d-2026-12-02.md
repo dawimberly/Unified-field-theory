@@ -1,12 +1,12 @@
 # 3D hopfion nucleation from fluctuation pile-ups (2026-12-02)
 
-Script: [physics/hopfion_nucleation_3d.py](physics/hopfion_nucleation_3d.py) (numpy only, fixed seeds). Labels: **DERIVED**, **ASSUMED**, **CITED** (fetched this session from arXiv and from Sutcliffe 0705.1468), **FITTED**, **UNVERIFIED**. Grid sizes, spectra, amplitudes and seeds were fixed before the production runs. Nothing was tuned to make a hopfion appear. The cone-gate stage was still running at the first write-up and is marked pending below.
+Script: [physics/hopfion_nucleation_3d.py](physics/hopfion_nucleation_3d.py) (numpy only, fixed seeds). Labels: **DERIVED**, **ASSUMED**, **CITED** (fetched this session from arXiv and from Sutcliffe 0705.1468), **FITTED**, **UNVERIFIED**. Grid sizes, spectra, amplitudes and seeds were fixed before the production runs. Nothing was tuned to make a hopfion appear. The cone-gate stage finished after the first commit and is included below.
 
 Context: Dan's picture (Tasks 1–2) is that a rogue pile-up of fluctuations in a separate 4th-dimensional fluid layer can be captured by a knot lock into a particle. Task 2 showed that a 1D φ⁴ lock does exactly that (identical kinks at E = 0.6663 vs M = 2/3). This test asks the 3D question: do random pile-ups in the Faddeev–Skyrme model lock into hopfions with Hopf charge Q_H ≠ 0, and does Dan's angle-cone gate change the rate?
 
 ## Plain summary
 
-We built a small 3D computer version of the standard Faddeev–Skyrme “knot” model and first checked that it can hold a known one-twist hopfion. That check passed: after a gentle relaxation the knot kept charge exactly 1 and its energy came out within about one percent of the published value. Then we started from empty space plus random ripples, at several strengths and two kinds of ripple spectrum, and let the same relaxation run. In 96 trials, not a single lasting knot formed. The initial twist sometimes looked sizable, but it always unwound before the first checkpoint, leaving either empty space or a few un-twisted lumps whose energy is not a hopfion. As a control, we planted a real hopfion into the same ripples: even a modest ripple was enough for that planted knot to unwind too. So this run does not show random pile-ups tying themselves into hopfions, and it also shows that the hopfion’s “basin” under this cooling is small — a nucleated knot would not automatically have been kept. A different protocol, a genuine Kibble-style quench in which the field is first randomized over the whole sphere and then cooled, is the fairer comparison to published texture rates and is the natural next test. The angle-cone sweep was still running when this note was first written.
+We built a small 3D computer version of the standard Faddeev–Skyrme “knot” model and first checked that it can hold a known one-twist hopfion. That check passed: after a gentle relaxation the knot kept charge exactly 1 and its energy came out within about one percent of the published value. Then we started from empty space plus random ripples, at several strengths and two kinds of ripple spectrum, and let the same relaxation run. In 96 trials, not a single lasting knot formed. The initial twist sometimes looked sizable, but it always unwound before the first checkpoint, leaving either empty space or a few un-twisted lumps whose energy is not a hopfion. As a control, we planted a real hopfion into the same ripples: even a modest ripple was enough for that planted knot to unwind too. So this run does not show random pile-ups tying themselves into hopfions, and it also shows that the hopfion’s “basin” under this cooling is small — a nucleated knot would not automatically have been kept. A different protocol, a genuine Kibble-style quench in which the field is first randomized over the whole sphere and then cooled, is the fairer comparison to published texture rates and is the natural next test. The angle-cone sweep finished after the first write-up: a narrow cone does cut the *initial* twist when it also removes power, in the same direction as the earlier exp(−A²/(2fσ²)) gate, but no lasting knot formed at any angle — including the wide-open 90° cone — so the gate could not be tested as a change in nucleation *rate*.
 
 ## Sources (fetched this session)
 
@@ -87,19 +87,27 @@ The validated Q=1 hopfion was added to the same noise and relaxed with the same 
 
 12/12 lost the hopfion. Already at σ = 0.5 the planted charge is pulled down from 1 to 0.32–0.77 before any flow, and the flow finishes the unwind, usually by step 100. Two runs left a Q ≈ 0 residual at E ≈ 0.56–0.68, the same kind of leftover seen in nucleation. This control fails as a “would we have kept a nucleated knot?” test: the basin of the Q=1 soliton under this arrested-Newton flow, starting from ansatz-plus-noise, is small. The nucleation null still means that nothing in this 96-member vacuum-noise ensemble relaxed to a hopfion. It does *not* mean “a hopfion that had formed would have been counted.”
 
-### 3. Angle-cone gate — pending (running at first write-up)
+### 3. Angle-cone gate (DERIVED)
 
-The script stage `cone` was still running in the background (`python3 docs/chatgpt/physics/hopfion_nucleation_3d.py cone`, logging to `/tmp/hopf/cone.log`, writing `/tmp/hopf/cone.json`). It was not restarted.
+Finished after the first commit (64 runs, Gaussian k₀ = 2, σ = 2, 1064 s). Same 48³ grid and flow as nucleation. Two readings: `renorm=False` cuts power (rms² = f, the Task-2 gate); `renorm=True` rescales to unit rms after the cone (geometry only). The double-cone power fractions on this grid are f = 0.0367, 0.141, 0.501, 1.000 at 15°, 30°, 60°, 90°, close to the geometric 1 − cos θ.
 
-Intended sweep (already coded, not yet reported): Gaussian spectrum, k₀ = 2, σ = 2, half-angles 15°, 30°, 60°, 90°, eight seeds, two readings of the gate — `renorm=True` (noise rescaled to unit rms after the cone: a pure geometry test) and `renorm=False` (the cone removes power, rms² = f, the Task-2 “gate” reading). Compare initial ⟨b²⟩, |Q| spread, final Q, E and lumps with the Task-2 law exp(−A²/(2fσ²)). The question is whether a narrow cone suppresses twisting / Hopf charge.
+| gate | θ | f | ⟨E₀⟩ | ⟨b²⟩ | south | ⟨|Q₀|⟩ | std Q₀ | survivors | leftovers |
+|---|---|---|---|---|---|---|---|---|---|
+| geometry (renorm=True) | 15° | 0.0367 | 47.75 | 3.52 | 0.0149 | 0.134 | 0.200 | 0/8 | E = 0.653, 0.680 (Q=0) |
+| geometry | 30° | 0.141 | 85.91 | 8.67 | 0.0110 | 0.240 | 0.318 | 0/8 | one E = 1.152 (Q=0) |
+| geometry | 60° | 0.501 | 162.44 | 18.73 | 0.0122 | 0.364 | 0.470 | 0/8 | none |
+| geometry | 90° | 1 | 181.96 | 20.61 | 0.0128 | 0.290 | 0.373 | 0/8 | none |
+| power cut (renorm=False) | 15° | 0.0367 | 5.02 | 0.208 | 0.000005 | 0.0098 | 0.015 | 0/8 | none |
+| power cut | 30° | 0.141 | 33.50 | 3.38 | 0.0016 | 0.047 | 0.056 | 0/8 | one E = 0.581 (Q=0) |
+| power cut | 60° | 0.501 | 131.20 | 15.45 | 0.0076 | 0.308 | 0.315 | 0/8 | none |
+| power cut | 90° | 1 | 181.96 | 20.61 | 0.0128 | 0.290 | 0.373 | 0/8 | none |
 
-To re-run after a leftover process has finished or been dropped:
+- **Final charge:** 0/64 survivors. Every mid-run log already has |Q| ≲ 0.04. A narrow cone cannot be shown to change the nucleation *rate*, because the isotropic rate is already zero.
+- **Initial twist, power cut (the Task-2 reading):** a narrow cone does suppress twisting. Relative to 90°, ⟨b²⟩ falls to 0.749, 0.164, 0.010 at 60°, 30°, 15°, and ⟨|Q₀|⟩ falls to 0.308, 0.047, 0.010. The south-pole fraction drops from 1.3% to essentially 0 at 15°. That is the same *direction* as the Task-2 law exp(−A²/(2fσ²)), whose 3σ rate ratios vs 90° would be 1.1×10⁻², 1.1×10⁻¹², 5.4×10⁻⁵². Those ratios describe rare threshold crossings, not a second-moment such as ⟨b²⟩, so a point-by-point match is not expected and is not claimed. ⟨b²⟩/⟨b²⟩₉₀ tracks f more nearly than it tracks the exponential.
+- **Initial twist, geometry only:** restoring the rms undoes most of the suppression. At 15°, ⟨b²⟩ is still 3.52 vs 20.61 (a factor 5.9, not 10⁵²), ⟨|Q₀|⟩ is 0.134 vs 0.290, and the south-pole fraction stays ~1.5%. Anisotropy alone, at fixed amplitude, is a mild effect.
+- Leftovers are again Q=0 energy blobs, including one at E = 1.152 (geometry, 30°), and are not hopfions.
 
-```
-OUTDIR=/tmp/hopf python3 docs/chatgpt/physics/hopfion_nucleation_3d.py cone
-```
-
-Then fold `/tmp/hopf/cone.json` into this note.
+Raw JSON: `/tmp/hopf/cone.json` (not in the repo).
 
 ### 4. Kibble–Zurek / texture comparison (CITED vs DERIVED)
 
@@ -116,15 +124,14 @@ Hietarinta and Salo *did* find new hopfion ground states by minimizing a large s
 
 ## Verdict
 
-**Validation passed. Spontaneous hopfion lock from vacuum fluctuations is not seen in this ensemble (0/96), and the same flow unwinds a planted Q=1 hopfion once modest noise is added (12/12). The test does not support “random pile-ups tie into hopfion knots” under this protocol. The hopfion basin is small; a Kibble-style quench with a flow that preserves planted knots is the next test. The angle-cone stage was still running at first write-up.**
+**Validation passed. Spontaneous hopfion lock from vacuum fluctuations is not seen in this ensemble (0/96), and the same flow unwinds a planted Q=1 hopfion once modest noise is added (12/12). The test does not support “random pile-ups tie into hopfion knots” under this protocol. The hopfion basin is small; a Kibble-style quench with a flow that preserves planted knots is the next test. A narrow cone suppresses initial twist when it also cuts power, but no Q_H survivor appeared at any opening angle.**
 
 ## Next tests
 
-1. Finish the cone sweep (`python3 docs/chatgpt/physics/hopfion_nucleation_3d.py cone`) and compare ⟨b²⟩ and |Q| with exp(−A²/(2fσ²)).
-2. Show a flow (or a smaller noise amplitude, or a two-stage cool) that *keeps* a planted Q=1 hopfion in a noisy neighbourhood, then repeat nucleation.
-3. Kibble-style quench: random maps S³ → S², or an O(3) linear sigma model through T_c, then cool and count Q_H per correlation volume against Åminneborg / Spergel–Turok / Borrill.
-4. Longer relaxation of the Q=0 leftovers at Gaussian k₀ = 1, σ = 4, to see whether they drain to vacuum or hide a slow, uncharged metastable lump.
-5. A larger box at the validated resolution (dx ≲ 0.15) only after (2) works — more volume is wasted until the detector keeps planted knots.
+1. Show a flow (or a smaller noise amplitude, or a two-stage cool) that *keeps* a planted Q=1 hopfion in a noisy neighbourhood, then repeat nucleation.
+2. Kibble-style quench: random maps S³ → S², or an O(3) linear sigma model through T_c, then cool and count Q_H per correlation volume against Åminneborg / Spergel–Turok / Borrill.
+3. Longer relaxation of the Q=0 leftovers at Gaussian k₀ = 1, σ = 4, to see whether they drain to vacuum or hide a slow, uncharged metastable lump.
+4. A larger box at the validated resolution (dx ≲ 0.15) only after (1) works — more volume is wasted until the detector keeps planted knots.
 
 ## Reproducibility
 
