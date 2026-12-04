@@ -148,7 +148,19 @@ are 0 by construction; for them only the mass-flux map is meaningful.
 
 ## Convergence (h = 0.25 vs h = 0.125)
 
-PENDING — three fine runs (uniform ℓ1 b0.02, monopole ℓ1 b0.5, drag ℓ0 V1 p2) are running; this section will be updated.
+DERIVED, last-20 averages at r = 8 (coarse → fine, relative change):
+
+| run | Q8 | polar/eq | P_rot8 | caps rot | per-sr rot pol / eq | P_adv8 | r_h (eq) | Ω_H |
+|---|---|---|---|---|---|---|---|---|
+| uniform ℓ1 b0.02 | 18.545 → 18.612 (+0.36 %) | 0.7756 → 0.7758 | 3.048 → 3.057 (+0.30 %) | 0.6889 → 0.6887 | 0.409/0.112 → 0.409/0.113 | −12.58 → −12.62 (+0.34 %) | 1.879 → 1.963 | 0.274 → 0.256 (−6.6 %) |
+| monopole ℓ1 b0.5 | 20.366 → 20.456 (+0.44 %) | 0.7719 → 0.7722 | 0.1308 → 0.1315 (+0.52 %) | 0.01351 → 0.01351 | 0.00802/0.01033 → 0.00803/0.01040 | ~1e-8 (noise, both) | 1.879 → 1.963 | 0.152 → 0.137 (−9.4 %) |
+| drag ℓ0 V1 p2 | 26.592 → 26.697 (+0.39 %) | 1.0061 → 1.0059 | — | — | — | — | 1.879 → 1.963 | 0.207 → 0.193 (−6.6 %) |
+
+Fluxes, flux ratios and Poynting terms are converged to ≲ 0.5 %; max outward j_r stays negative at h = 0.125
+(−2e-5, −2e-5, −1.15e-2), so the no-outflow result is grid-robust. **Not converged:** the horizon radius (it moves by
+one coarse cell, 1.879 → 1.963) and therefore Ω_H (v_φ/ρ evaluated there) shifts by 7–9 %. The Ω_H-based spin
+exponent (≈ 0.74) inherits that uncertainty (spin ratios use Ω_H at the same grid, so the bias partly cancels;
+UNVERIFIED at h = 0.125 for ℓ = 2). The BZ comparison is not sensitive to it: even a 10 % shift cannot turn ×0.60 into ×4.
 
 ## Limitations (ASSUMED / honest caveats)
 
