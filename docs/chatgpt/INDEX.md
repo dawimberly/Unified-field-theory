@@ -6,6 +6,24 @@
 
 ## Latest checkpoint — December 1, 2026
 
+- [Emergent EM from the superfluid's own motion? (PHY-68, 2026-12-04)](emergent-em-test-2026-12-04.md) and [script](physics/emergent_em_test.py) / [report](physics/emergent_em_report.py)
+  - **Model:** defocusing GP, no field added by hand.
+  - **CITED:** Senthil–Son–Wang–Xu 1810.05174 (e² = 4π²K); Beekman et al. 1603.04254; Franz cond-mat/0607310 (Kalb–Ramond strings); Levin–Wen cond-mat/0407140 (string-net photons); Baym cond-mat/0305294 (Tkachenko); Roberts–Grant / Zuccher–Caliari (U = κ/4πR [ln 8R/ξ − 0.615]); NIST α⁻¹ (reference only). All fetched 2026-12-04.
+  - **DERIVED, 2D:**
+    - The pair energy is log (2D Coulomb). Local slopes reach ±2π s₁s₂ to 2–6 % at d = 16–24, giving e² = 38.5 vs 39.48. The charge ∝ circulation ratio is 2.014.
+    - The E×B drift is exact: Δv/v_b = 1.0000.
+    - The dynamics are first-order (Magnus, massless lowest-Landau-level charges): there is no Coulomb acceleration.
+    - Close pairs annihilate, with 89–95 % of the vortex energy going into sound.
+  - **DERIVED, 3D:**
+    - Rings follow Roberts–Grant to 0.95–0.995 (grids within 0.6 %).
+    - The on-axis field is Biot–Savart to about 10 %.
+    - Leapfrog agrees early but diverges once a ring shrinks to a few ξ.
+    - There are no point charges and no 1/r².
+  - **DERIVED, photon test:** Bogoliubov is matched to below resolution, with 1 longitudinal polarization. The transverse current scales ε² (×99.6), so there is no transverse mode and no photon.
+  - **DERIVED, coupling:** charge quantization is exact, but the coupling is a free dial: α_v = 2π/g̃ (2D) or 0.0997 (n₀a³)^−½ (3D). It is strongly coupled in the GP regime; 1/137 would need g̃ ≈ 861.
+  - **Verdict: partly.** 2D electrostatics-like vortex physics and 3D magnetostatics-like loop kinematics, but no Maxwell EM. That needs transverse rigidity or a string-net condensate.
+  - **Next:** a Levin–Wen-type compact U(1) Coulomb-phase model (count transverse modes, string-end potential, coupling).
+
 - [Cross-track synthesis and repo map (PHY-56)](cross-track-synthesis-2026-12-01.md), [script](physics/cross_track_synthesis.py), [Roadmap](../ROADMAP.md).
   - **Map:** the release time τ_c is the one core claim. The superfluid, hopfion, spin-2, dark-energy and solved-math tracks are separate optional side tracks, each with a status.
   - **DERIVED pairwise map:** none of the 15 pairs links the core to a side track. Three side-track links are real: superfluid↔hopfion (Babaev–Faddeev–Niemi exact σ-model map), superfluid↔dark energy (Volovik, qualitative), spin-2↔dark energy (a shared, unsolved tadpole).

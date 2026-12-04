@@ -139,10 +139,10 @@ def ring_summary():
              "U_meas": U, "U_RG": URG(Rm), "ratio_RG": abs(U) / URG(Rm), "v0_counterflow": v0,
              "ratio_RG_minus_v0": abs(U) / (URG(Rm) - v0)}
         # axis far field at t=4
-        ax = [r for r in d["rec"] if "axis_vz" in r]
+        ax = [r for r in d["rec"] if "axis_jTz" in r]
         if ax:
             r = ax[min(1, len(ax) - 1)]
-            x = np.array(d["x"]); vz = np.array(r["axis_vz"]) * np.sign(U)
+            x = np.array(d["x"]); vz = np.array(r["axis_jTz"]) * np.sign(U)
             iz = np.argmin(np.abs(z - np.interp(r["t"], t, z))) if False else None
             zc = float(np.interp(r["t"], t, z)); zc = (zc + L / 2) % L - L / 2
             dz = (x - zc + L / 2) % L - L / 2
@@ -151,7 +151,10 @@ def ring_summary():
             sel = (np.abs(dz) >= 6) & (np.abs(dz) <= 20)
             pos = sel & (vz > 0)
             slope = fit(np.log(np.abs(dz[pos])), np.log(vz[pos]))[0] if pos.sum() > 4 else None
-            o["axis"] = {"t": r["t"], "dz": dz[sel].tolist(), "vz_meas": vz[sel].tolist(), "vz_BS": pred[sel].tolist(),
+            sbs = fit(np.log(np.abs(dz[pos])), np.log(pred[pos]))[0] if pos.sum() > 4 else None
+            far = (np.abs(dz) >= 12) & (np.abs(dz) <= 20)
+            o["axis_far_rel_err_median_12_20"] = float(np.median(np.abs(vz[far] - pred[far]) / np.abs(pred[far])))
+            o["axis"] = {"t": r["t"], "loglog_slope_BS_same_points": sbs, "dz": dz[sel].tolist(), "vz_meas": vz[sel].tolist(), "vz_BS": pred[sel].tolist(),
                          "loglog_slope_6_20": slope,
                          "rel_err_median": float(np.median(np.abs(vz[sel] - pred[sel]) / np.abs(pred[sel])))}
         out[os.path.basename(f)[:-5]] = o
@@ -202,19 +205,26 @@ def leap_summary():
                 p1, p2 = p2, p1
             lab = [p1.copy(), p2.copy()]; traj.append([row[0], *p1, *p2])
         tr = np.array(traj)
+        for c in (2, 4):
+            tr[:, c] = np.unwrap(tr[:, c] * TP / L) * L / TP
         sgn = np.sign(np.mean(np.diff(tr[:, 2] + tr[:, 4])))
         ts, ys = filament(tr[0, 1:], tr[-1, 0], sgn)
-        Rg = np.interp(tr[:, 0], ts, ys[:, 0]); Rg2 = np.interp(tr[:, 0], ts, ys[:, 2])
-        def cross_times(t, zA, zB):
-            dz = zA - zB; return [float(t[i]) for i in range(1, len(t)) if np.sign(dz[i]) != np.sign(dz[i - 1])]
+        Yi = np.array([np.interp(tr[:, 0], ts, ys[:, c]) for c in range(4)]).T
+        early = tr[:, 0] <= 5.0
+        # leading ring = the one further along the direction of motion; a "pass" = order change
+        lead_gp = np.sign((tr[:, 2] - tr[:, 4]) * sgn); lead_bs = np.sign((ys[:, 1] - ys[:, 3]) * sgn)
+        gp_flip = [(float(tr[i - 1, 0]), float(tr[i, 0])) for i in range(1, len(tr)) if lead_gp[i] != lead_gp[i - 1]]
+        bs_flip = [float(ts[i]) for i in range(1, len(ts)) if lead_bs[i] != lead_bs[i - 1]]
+        gaps = [(float(tr[i - 1, 0]), float(tr[i, 0])) for i in range(1, len(tr)) if tr[i, 0] - tr[i - 1, 0] > 1.01 * (rec[1]["t"] - rec[0]["t"])]
         out[os.path.basename(f)[:-5]] = {
-            "done": d.get("done", False), "t_end": float(tr[-1, 0]),
-            "GP_R1_range": [float(tr[:, 1].min()), float(tr[:, 1].max())],
-            "BS_R1_range": [float(ys[:, 0].min()), float(ys[:, 0].max())],
-            "GP_pass_times": cross_times(tr[:, 0], tr[:, 2], tr[:, 4]),
-            "BS_pass_times": cross_times(ts, ys[:, 1], ys[:, 3]),
-            "rms_R_diff": float(np.sqrt(np.mean((tr[:, 1] - Rg) ** 2 + (tr[:, 3] - Rg2) ** 2) / 2)),
-            "GP_traj_every5": tr[::5].tolist()}
+            "done": d.get("done", False), "t_end": float(tr[-1, 0]), "frames_tracked": int(len(tr)), "frames_total": len(rec),
+            "tracking_gaps": gaps,
+            "early_t_le_5_max_abs_dR": float(np.max(np.abs(tr[early][:, [1, 3]] - Yi[early][:, [0, 2]]))),
+            "early_t_le_5_max_abs_dz": float(np.max(np.abs(tr[early][:, [2, 4]] - Yi[early][:, [1, 3]]))),
+            "GP_R_trailing_min": float(min(tr[:, 1].min(), tr[:, 3].min())), "BS_R_min": float(min(ys[:, 0].min(), ys[:, 2].min())),
+            "GP_R_max": float(max(tr[:, 1].max(), tr[:, 3].max())), "BS_R_max": float(max(ys[:, 0].max(), ys[:, 2].max())),
+            "GP_pass_brackets": gp_flip, "BS_pass_times": bs_flip,
+            "GP_traj_every5": tr[::5].tolist(), "BS_at_GP_times_every5": Yi[::5].tolist()}
     return out
 
 

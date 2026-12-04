@@ -219,6 +219,8 @@ def stage_dyn2d(h):
         "dipole_d8_vb_perp": dict(vort=[(1, 0.0, -4.0), (-1, 0.0, 4.0)], vb=(0.0, vb)),
         "dipole_d12": dict(vort=[(1, 0.0, -6.0), (-1, 0.0, 6.0)]),
         "like_d8": dict(vort=[(1, -4.0, 0.0), (1, 4.0, 0.0), (-1, -4.0, L / 2), (-1, 4.0, L / 2)], T=60.0),
+        "like_d12": dict(vort=[(1, -6.0, 0.0), (1, 6.0, 0.0), (-1, -6.0, L / 2), (-1, 6.0, L / 2)], T=80.0),
+        "like_d16": dict(vort=[(1, -8.0, 0.0), (1, 8.0, 0.0), (-1, -8.0, L / 2), (-1, 8.0, L / 2)], T=100.0),
         "annih_d1.6": dict(vort=[(1, 0.0, -0.8), (-1, 0.0, 0.8)], T=60.0),
         "annih_d2.4": dict(vort=[(1, 0.0, -1.2), (-1, 0.0, 1.2)], T=60.0),
         "control_novortex": dict(vort=[], T=20.0),
@@ -305,12 +307,28 @@ def run3d(name, h, L, rings, T, dt=0.025, every=0.5, axis_profile=False):
             sl = psi[:, j0, :].astype(np.complex128)
             vs = find_vortices(sl, x.astype(float), h)
             r = {"t": it * dt, "vort": vs}
-            if axis_profile and (it * dt) in (2.0, 4.0, 6.0):
-                # superfluid velocity v_z on the axis x=y=0 (DERIVED)
+            if axis_profile and abs((it * dt) / 4.0 - round((it * dt) / 4.0)) < 1e-9 and it > 0:
+                # transverse (divergence-free) part of the current j = Im(psi* grad psi) on the axis
+                # x=y=0: sound is longitudinal, so this removes the imprint's sound (DERIVED)
+                pk = np.fft.fftn(psi)
+                kk = [k[:, None, None], k[None, :, None], k[None, None, :]]
+                jk = []
+                for KK in kk:
+                    dd = np.fft.ifftn(1j * KK * pk).astype(np.complex64)
+                    jk.append(np.fft.fftn(np.imag(np.conj(psi) * dd).astype(np.float32)).astype(np.complex64))
+                    del dd
+                K2 = (kk[0] ** 2 + kk[1] ** 2 + kk[2] ** 2); K2[0, 0, 0] = 1.0
+                div = (kk[0] * jk[0] + kk[1] * jk[1] + kk[2] * jk[2]) / K2
+                jTz = jk[2] - kk[2] * div
+                jLz = kk[2] * div
+                del jk, div, K2
+                # grid index N/2 is x = y = 0, so the inverse transform there carries (-1)^(mx+my)
+                sg = ((-1.0) ** np.arange(N)).astype(np.float32)
+                sgxy = sg[:, None, None] * sg[None, :, None]
+                colT = np.fft.ifft((jTz * sgxy).sum(axis=(0, 1))) / (N * N)
+                colL = np.fft.ifft((jLz * sgxy).sum(axis=(0, 1))) / (N * N)
                 col = psi[N // 2, N // 2, :].astype(np.complex128)
-                ck = np.fft.fft(col)
-                dcol = np.fft.ifft(1j * kgrid(N, h) * ck)
-                r["axis_vz"] = (np.imag(np.conj(col) * dcol) / np.abs(col) ** 2).tolist()
+                r["axis_jTz"] = np.real(colT).tolist(); r["axis_jLz"] = np.real(colL).tolist()
                 r["axis_n"] = (np.abs(col) ** 2).tolist()
             rec.append(r)
             if len(rec) % 8 == 0:
