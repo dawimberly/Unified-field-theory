@@ -66,6 +66,15 @@ def mc_summary(f):
                 return lsq(X, pot(m), w)[0]
             _, perr = jack(W, pf)
             fits[nm] = {"params": cpar.tolist(), "errs": perr.tolist(), "chi2": chi2, "dof": len(R) - X.shape[1]}
+    # free-exponent test: V = A - c R^-p (R >= 2), scan p (DERIVED). Coulomb in 3+1D: p = 1 (force 1/R^2)
+    sel = R >= 2
+    if sel.sum() >= 3:
+        best = None
+        for p in np.arange(0.2, 3.01, 0.01):
+            X = np.vstack([np.ones(sel.sum()), -R[sel] ** -p]).T
+            cpar, chi2 = lsq(X, V[sel], w[sel])
+            if best is None or chi2 < best[1]: best = (float(p), chi2, cpar.tolist())
+        out["power_fit"] = {"p_best": best[0], "chi2": best[1], "params": best[2]}
     out["fits"] = fits
     out["alpha_bare"] = 1 / (4 * np.pi * beta)
     out["phase_expected"] = "coulomb" if beta > BETA_C else "confined"

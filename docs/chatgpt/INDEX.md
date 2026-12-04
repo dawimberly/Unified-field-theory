@@ -6,6 +6,15 @@
 
 ## Latest checkpoint — December 1, 2026
 
+- [Stage 2: compact U(1) "condensed strings" — photon, Coulomb, coupling, monopoles (PHY-69, 2026-12-04)](string-net-photon-test-2026-12-04.md) and [script](physics/string_net_photon_test.py) / [report](physics/string_net_photon_report.py)
+  - **Model:** 4D Wilson-action Monte Carlo at L = 8 and 12, plus a real-time classical lattice simulation at N = 16 and 24.
+  - **CITED:** Levin–Wen cond-mat/0407140; Hermele–Fisher–Balents cond-mat/0305401; Arnold et al. hep-lat/0210010 (β_T = 1.0111331(21), α_T = 0.19(1)); Crean et al. 2403.07739; Jersák et al. hep-lat/9903034; Franz cond-mat/0607310.
+  - **DERIVED, photon:** exactly 2 degenerate transverse modes with ω² = Σ 4 sin²(k/2) (53/53 k, error 3×10⁻¹⁵), confirmed in real time within resolution on both sizes. The Gauss law holds to 10⁻¹⁵. A hot monopole plasma (0.11 per cube) kills the photon.
+  - **DERIVED, force:** in the Coulomb phase, lattice-Coulomb fits give α_R = 0.114, 0.082, 0.067 and 0.046 at β = 1.1, 1.3, 1.5 and 2.0; linear fits fail by χ² ~ 10⁴. The confined control is linear, with σ = 0.87, 0.67 and 0.53 at β = 0.8, 0.9 and 0.95. L = 8 and 12 agree to 1–2.5 %.
+  - **DERIVED, coupling and monopoles:** α_R is a free, smooth function of β (bounded by α_T ≈ 0.19), and 1/137 is a choice. Monopoles are emergent: 0.16–0.24 per cube when confined, dropping ×12 at the transition to ≤ 0.013.
+  - **Verdict:** a string-net / compact U(1) vacuum gives real Maxwell EM with 2 polarizations and Coulomb charges, but no fixed α. Plain superfluid vortex condensation would instead Higgs (Franz). Hopfions are neutral, since charges are string ends.
+  - **Next:** a combined condensate + ice-rule flux model (photon cone vs sound cone; flux-terminating defects).
+
 - [Emergent EM from the superfluid's own motion? (PHY-68, 2026-12-04)](emergent-em-test-2026-12-04.md) and [script](physics/emergent_em_test.py) / [report](physics/emergent_em_report.py)
   - **Model:** defocusing GP, no field added by hand.
   - **CITED:** Senthil–Son–Wang–Xu 1810.05174 (e² = 4π²K); Beekman et al. 1603.04254; Franz cond-mat/0607310 (Kalb–Ramond strings); Levin–Wen cond-mat/0407140 (string-net photons); Baym cond-mat/0305294 (Tkachenko); Roberts–Grant / Zuccher–Caliari (U = κ/4πR [ln 8R/ξ − 0.615]); NIST α⁻¹ (reference only). All fetched 2026-12-04.
