@@ -6,6 +6,20 @@
 
 ## Latest checkpoint — December 1, 2026
 
+- [Stage 3: one combined medium — condensate + compact U(1) flux strings (PHY-70, 2026-12-04)](combined-medium-test-2026-12-04.md) and [script](physics/combined_medium_test.py) / [report](physics/combined_medium_report.py) / [tables](physics/combined_medium_results.txt)
+  - **Model (ASSUMED):** a GP condensate ψ coupled locally to a compact U(1) Coulomb-phase gauge sector. Stiffness κ0 n^p; q = 0 neutral, q ≠ 0 the charged Higgs control. Real time at N = 32/48 and quasi-1D Nx = 256–768; statics at N = 16/24.
+  - **CITED:** GW170817 1710.05834 (−3×10⁻¹⁵ ≤ Δv/v ≤ 7×10⁻¹⁶); Visser gr-qc/9712010 and Living Rev. (the acoustic metric includes the flow v); Liberati–Visser–Weinfurtner gr-qc/0510125 and gr-qc/0605121 (mono-metricity needs tuning).
+  - **DERIVED, Q1:** both cones match theory to ≤ 0.31 %, but c_γ/c_s = √(κ0/(ε0 g)) is free (measured 0.996, 0.706, 1.41). GW170817 needs κ0/(ε0 g) = 1 within ~10⁻¹⁵: tuning. Hand-matched cones still split by 6.9 % at k = 0.785.
+  - **DERIVED, Q2:** flow Doppler-splits sound by 0.760/k (pred 0.7605) and the photon by 0.0000, so light is not dragged. With p = 1 the photon's delay through a density dip equals WKB to 0.1–2 %, and is 0 with p = 0. The photon sees density only: bi-metric, not one metric.
+  - **DERIVED/FITTED, Q3:**
+    - Compact monopoles are finite-energy (≈ 4.5 κ0 each) and Coulombic: κ_eff = 1.019 / 1.014 at N = 16 / 24, rms 0.0024.
+    - They pin to vortex cores (binding 3.9 / 4.3) as beads, not endpoints (vortices can't end).
+    - Electric (ice-rule) charges are static.
+    - The charged condensate gaps the photon (0.6143 vs pred 0.6141) and the phonon, and confines monopoles (σ = 0.85, 2.46, 5.02 at q = 0.3, 0.6, 1.0, size-independent). Compact pairs annihilate.
+    - The hedgehog energy is ∝ R (slope 12.38 vs 4π). Hopfions are neutral.
+  - **Verdict:** photon and phonon coexist and light refracts on density, but the cones coincide only by tuning and light ignores flow. The only finite-energy charges are monopoles; dynamical electric charge needs added matter, and its condensation Higgses everything.
+  - **Next:** build the photon from the condensate's own vortex-string network so a single stiffness fixes both cones; test c_γ/c_s and flow drag.
+
 - [Stage 2: compact U(1) "condensed strings" — photon, Coulomb, coupling, monopoles (PHY-69, 2026-12-04)](string-net-photon-test-2026-12-04.md) and [script](physics/string_net_photon_test.py) / [report](physics/string_net_photon_report.py)
   - **Model:** 4D Wilson-action Monte Carlo at L = 8 and 12, plus a real-time classical lattice simulation at N = 16 and 24.
   - **CITED:** Levin–Wen cond-mat/0407140; Hermele–Fisher–Balents cond-mat/0305401; Arnold et al. hep-lat/0210010 (β_T = 1.0111331(21), α_T = 0.19(1)); Crean et al. 2403.07739; Jersák et al. hep-lat/9903034; Franz cond-mat/0607310.

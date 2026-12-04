@@ -84,7 +84,7 @@ class Medium:
 
     def gauss(s, E, psi):
         div = sum(e - S(e, i, -1) for i, e in enumerate(E))
-        return div - (s.q * (np.abs(psi) ** 2) if s.q != 0 else 0)
+        return div + (s.q * (np.abs(psi) ** 2) if s.q != 0 else 0)   # Noether: d/dt (div E + q n) = 0
 
 
 def transverse_noise(shape, rng, amp):
@@ -154,17 +154,18 @@ def stage_cones(N, g, kappa0, eps0, p, q, flow_m, T=240.0, dt=0.05, seed=5, tag=
 
 
 # ------------------------------------------------------------------ slab (density dip, quasi-1D)
-def _slab_run(Nx, g, kappa0, eps0, p, V0, pulse, T, dt=0.05):
+def _slab_run(Nx, g, kappa0, eps0, p, V0, pulse, T, dt=0.05, wd=12.0):
     shape = (Nx, 2, 2); x = np.arange(Nx) - Nx / 2
-    V = (V0 * np.exp(-(x / 12.0) ** 2))[:, None, None] * np.ones(shape)
+    V = (V0 * np.exp(-(x / wd) ** 2))[:, None, None] * np.ones(shape)
     M = Medium(shape, g, kappa0, eps0, p, 0.0, V=V)
     psi = np.ones(shape, complex); A0 = [np.zeros(shape) for _ in range(3)]
     for it in range(8000):                      # imaginary-time ground state at fixed chemical potential g*n0
         psi = np.abs(psi - 0.05 * (1j * M.dpsi(psi, A0))) + 0j
     nbg = np.abs(psi[:, 0, 0]) ** 2
-    x0 = -Nx / 4; w0 = 4.0; prof = pulse * np.exp(-((x - x0) / w0) ** 2)
+    x0 = -Nx / 4; w0 = wd / 2; prof = pulse * np.exp(-((x - x0) / w0) ** 2)
     cs0 = np.sqrt(g); cg0 = np.sqrt(kappa0 / eps0)
     dn = 0.01 * prof; phase = np.cumsum(cs0 * dn)            # right-moving long-wave phonon (delta v = c dn / n0)
+    phase = phase - phase[-1] * (np.arange(Nx) + 1) / Nx    # remove the 2 pi-periodic seam (uniform drift ~1e-4, cancels in delays)
     psi = np.sqrt(nbg + dn)[:, None, None] * np.exp(1j * phase)[:, None, None] * np.ones(shape)
     A = [np.zeros(shape) for _ in range(3)]; Ay = 0.01 * prof; A[1] = Ay[:, None, None] * np.ones(shape)
     E = [np.zeros(shape) for _ in range(3)]; E[1] = (-eps0 * cg0 * np.gradient(Ay))[:, None, None] * np.ones(shape)
@@ -184,24 +185,24 @@ def _tpeak(ts, y, tmin=0.0):
     return float(ts[j])
 
 
-def stage_slab(Nx, g, kappa0, eps0, p, V0, dt=0.05):
+def stage_slab(Nx, g, kappa0, eps0, p, V0, dt=0.05, wd=12.0):
     cs0 = np.sqrt(g); cg0 = np.sqrt(kappa0 / eps0); L = Nx / 2
     T = 1.35 * L / min(cs0, cg0)
     res = {}
     for lab, VV in (("dip", V0), ("flat", 0.0)):
-        ts, sn1, sA1, nbg = _slab_run(Nx, g, kappa0, eps0, p, VV, 1.0, T, dt)
-        _, sn0, sA0, _ = _slab_run(Nx, g, kappa0, eps0, p, VV, 0.0, T, dt)
+        ts, sn1, sA1, nbg = _slab_run(Nx, g, kappa0, eps0, p, VV, 1.0, T, dt, wd)
+        _, sn0, sA0, _ = _slab_run(Nx, g, kappa0, eps0, p, VV, 0.0, T, dt, wd)
         # gate: ignore signals earlier than 0.75 L / c (the 2 pi-periodic phase seam at the box edge launches a
         # disturbance that reaches the detector at ~ 0.5 L / c_s)
         res[lab] = {"t_sound": _tpeak(ts, sn1 - sn0, 0.75 * L / cs0), "t_photon": _tpeak(ts, sA1 - sA0, 0.75 * L / cg0), "nbg": nbg}
     x = np.arange(Nx) - Nx / 2; sel = (x >= -Nx / 4) & (x < Nx / 4); nb = res["dip"]["nbg"]
     wkb_s = float(np.sum(1 / np.sqrt(g * nb[sel])) - np.sum(sel) / cs0)
     wkb_g = float(np.sum(1 / np.sqrt(kappa0 * nb[sel] ** p / eps0)) - np.sum(sel) / cg0)
-    out = {"Nx": Nx, "g": g, "kappa0": kappa0, "eps0": eps0, "p": p, "V0": V0, "n_min": float(nb.min()),
+    out = {"Nx": Nx, "g": g, "kappa0": kappa0, "eps0": eps0, "p": p, "V0": V0, "wd": wd, "n_min": float(nb.min()),
            "delay_sound": res["dip"]["t_sound"] - res["flat"]["t_sound"], "delay_photon": res["dip"]["t_photon"] - res["flat"]["t_photon"],
            "wkb_delay_sound": wkb_s, "wkb_delay_photon": wkb_g,
            "t_flat_sound": res["flat"]["t_sound"], "t_flat_photon": res["flat"]["t_photon"], "L": L}
-    save(f"slab_Nx{Nx}_p{p}_V{V0}_g{g}_k{kappa0}.json", out)
+    save(f"slab_Nx{Nx}_p{p}_V{V0}_g{g}_k{kappa0}_w{wd:g}.json", out)
 
 
 # ------------------------------------------------------------------ defects (statics)
@@ -362,8 +363,8 @@ if __name__ == "__main__":
     ap.add_argument("--kappa0", type=float, default=1.0); ap.add_argument("--eps0", type=float, default=1.0)
     ap.add_argument("--p", type=int, default=1); ap.add_argument("--q", type=float, default=0.0)
     ap.add_argument("--flow", type=int, default=0); ap.add_argument("--V0", type=float, default=0.5)
-    ap.add_argument("--tag", default="")
+    ap.add_argument("--tag", default=""); ap.add_argument("--wd", type=float, default=12.0)
     a = ap.parse_args()
     if a.stage == "cones": stage_cones(a.N, a.g, a.kappa0, a.eps0, a.p, a.q, a.flow, tag=a.tag)
-    elif a.stage == "slab": stage_slab(a.N, a.g, a.kappa0, a.eps0, a.p, a.V0)
+    elif a.stage == "slab": stage_slab(a.N, a.g, a.kappa0, a.eps0, a.p, a.V0, wd=a.wd)
     elif a.stage == "defects": stage_defects(a.N)
