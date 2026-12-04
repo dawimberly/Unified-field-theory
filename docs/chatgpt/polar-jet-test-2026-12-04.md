@@ -4,9 +4,9 @@
 
 **Verdict (honest negative):** in this model, no. A spinning drain produces only *inward* flow at every angle. The polar caps carry *less* inflow per steradian than the equator (ratio 0.774 for a single vortex, 0.510 for a double vortex), because the vortex core is under-dense, not because a jet is launching. The maximum outward radial current away from the sink is consistent with zero or is negative (still inward). A pure superfluid has no electromagnetic field; the Blandford–Znajek process, which is what actually powers polar jets around spinning holes, needs a magnetic field threading the hole and an external current-carrying disc. That ingredient is absent here, and hydrodynamics alone does not replace it.
 
-Phonons scattered off the same spinning drain are absorbed at most angles and frequencies. One co-rotating, low-frequency channel (ℓ=1, G₀=1, m=+1, k₀=0.3) returns a reflection ratio R = 1.019, versus R = 0.860 for the same wave with no rotation. That is consistent with weak acoustic superradiance, but it is a 1.9% effect on one point, and it is not claimed as a detection until the stronger-drain and finer-grid runs finish.
+Phonons scattered off the same spinning drain are absorbed at most angles and frequencies. One co-rotating, low-frequency channel on the weaker drain (ℓ=1, G₀=1, m=+1, k₀=0.3) returns R = 1.019, versus R = 0.860 without rotation. On the stronger drain (G₀=4), which has a clear equatorial acoustic horizon, that same channel is absorbed (R = 0.857), and no channel in the completed G₀=4, ℓ=1 series has R>1 (largest R = 0.962). The 1.9% excess is therefore not claimed as a detection of superradiance.
 
-Grid convergence (h=0.125) and phonon scattering on the ℓ=1, G₀=4 and ℓ=2, G₀=4 backgrounds are **pending** (jobs still running). No parameter was tuned to produce or avoid a jet.
+Grid convergence of the four main draining backgrounds (ℓ,G₀) = (0,1), (0,4), (1,1), (1,4) at h=0.125 is in; flux ratios and the no-jet conclusion hold. Polar horizon *radii* are not well converged and are not relied on. The ℓ=2, G₀=4 phonon series and the no-sink fine-grid runs (killed early) remain unfinished. No parameter was tuned to produce or avoid a jet.
 
 Labels: **DERIVED** (computed in this session from the script below), **ASSUMED** (model choices), **CITED** (fetched this session), **FITTED** (none), **UNVERIFIED** (extensions not run).
 
@@ -89,7 +89,16 @@ Closed-system checks (`polar_jet_test.py checks --h 0.25`), no sink and no spong
 
 In the open (sink + sponge) background runs, the mass budget \(N(T)-N(0)+\int(\mathrm{drain}+\mathrm{sponge})\,dt\) leaves a residual between \(-0.020\) and \(0\) on \(N\sim4\times10^5\) (relative \(\sim5\times10^{-8}\)). Sphere-to-sphere inflow at late time agrees with the instantaneous drain rate to a few tenths of a percent (the residual oscillation is a weak acoustic ringing of the cavity, visible as the std of Q in the table below). Phonon-norm residuals are \(\sim10^{-10}\).
 
-Two-grid convergence (h=0.125 vs 0.25) is **pending**. Two of the fine-grid draining backgrounds (`ℓ=0, G₀=1` and `ℓ=0, G₀=4`) finished while this note was written; the spinning fine-grid runs had not. They will be folded in when complete. No number below is taken from the incomplete fine grid.
+Two-grid comparison, h=0.125 vs h=0.25, for the four main draining backgrounds that were run to T=200 on both grids (the no-sink and ℓ=2 fine-grid runs were stopped early and are not used). All numbers **DERIVED**.
+
+| (ℓ, G₀) | Q(r=8), h=0.25 | Q(r=8), h=0.125 | rel. diff. | polar/eq, coarse | polar/eq, fine | r_h pole, coarse / fine | r_h eq., coarse / fine | max outward j_z, both grids |
+|---|---|---|---|---|---|---|---|---|
+| (0, 1) | 22.101 ± 0.109 | 22.080 ± 0.105 | 0.10% | 1.00019 | 1.00009 | 0 / 0 | 0 / 0 | inward (−8.81×10^{-3}, −8.70×10^{-3}) |
+| (0, 4) | 27.482 ± 0.129 | 27.568 ± 0.124 | 0.31% | 1.00023 | 1.00010 | 1.88 / 1.94 | 1.88 / 1.96 | inward (−1.10×10^{-2}, −1.09×10^{-2}) |
+| (1, 1) | 9.673 ± 0.064 | 9.668 ± 0.064 | 0.06% | 0.77446 | 0.77477 | 2.88 / 3.81 | 0 / 0 | inward (−4.07×10^{-5}, −1.03×10^{-5}) |
+| (1, 4) | 18.086 ± 0.097 | 18.165 ± 0.097 | 0.44% | 0.77174 | 0.77200 | 3.63 / 5.06 | 1.88 / 1.96 | inward (−7.56×10^{-5}, −1.92×10^{-5}) |
+
+Inflow rates and the polar/eq ratio — the jet diagnostics — agree to a few tenths of a percent or better. The no-jet sign (strictly inward current) is the same on both grids. Equatorial horizon and ergo radii, when present, move by about 4%, which is a fraction of one coarse cell (h=0.25). Polar horizon radii along the vortex core are **not** converged (they move by 30–40%); c_s=√n is small and steep in the core, so the |v|>c_s surface there is a poor observable. Those polar r_h values are reported above for completeness and are not used in the verdict. A fine-grid phonon scattering run was not performed.
 
 ---
 
@@ -133,7 +142,7 @@ Background energy flux through r=8 is small (E_out ~ 10^{-3}–10^{-2}) and, for
 
 ## 5. Phonon scattering and superradiance
 
-Sixty pulses on the h=0.25 backgrounds, with (ℓ, G₀) in {(0,0), (0,1), (0,4), (1,0), (1,1)}. The ℓ=1, G₀=4 and ℓ=2, G₀=4 series are **pending**. R is outgoing Bogoliubov norm over incoming norm at r=7. A number R>1 is amplification. All R values below are **DERIVED**. The no-sink series is the numerical floor.
+Seventy-five pulses on the h=0.25 backgrounds, with (ℓ, G₀) in {(0,0), (0,1), (0,4), (1,0), (1,1), (1,4)}. The ℓ=2, G₀=4 series is still running and is not used. R is outgoing Bogoliubov norm over incoming norm at r=7. A number R>1 is amplification. All R values below are **DERIVED**. The no-sink series is the numerical floor.
 
 Bogoliubov frequency: ω=k√(k²/4+1) = 0.303, 0.626, 1.118 for k₀=0.3, 0.6, 1.0 (DERIVED). For a unit-density vortex, Ω(ρ)=ℓ/ρ², so the Torres condition ω<mΩ holds near the core when ρ<√(mℓ/ω). For ℓ=1, m=+1, k₀=0.3 that radius is ≈1.82, which overlaps the sink (R_s=1.5) and the polar horizon (2.88). For k₀=0.6 it shrinks to ≈1.26, mostly inside the core.
 
@@ -158,22 +167,24 @@ The integrated ratio stays within about 1.5% of 1 (0.9855 to 1.0025). The polar-
 
 With G₀=1 or 4 and ℓ=0, every channel has R<1. The sink is a dump, not an amplifier. Polar and equatorial ratios agree to a few parts in 10^3 for m=0 (isotropic packet). Higher |m| is absorbed less (centrifugal barrier). Examples: (G₀,m,k₀,R) = (1,0,0.3,0.484), (1,0,1.0,0.050), (1,+1,0.3,0.860), (1,+2,0.3,0.974), (4,0,0.6,0.276), (4,+1,0.3,0.610). No R>1.
 
-### 5.3 Spinning sink (ℓ=1, G₀=1): one weak candidate, otherwise absorption
+### 5.3 Spinning sink: the weak G₀=1 excess does not survive a stronger drain
 
-| m | k₀ | R (ℓ=1, G₀=1) | R (ℓ=0, G₀=1), same m,k | R (ℓ=1, G₀=0) | in the ω<mΩ core? |
-|---|---|---|---|---|---|
-| +1 | 0.3 | **1.0192** | 0.8595 | 0.9912 | yes, ρ≲1.82 |
-| +1 | 0.6 | 0.9518 | 0.7378 | 1.0018 | only ρ≲1.26 |
-| +1 | 1.0 | 0.7309 | 0.4313 | 0.9975 | no |
-| +2 | 0.3 | 0.9729 | 0.9740 | 0.9727 | yes, but little flux reaches the core (in-polar/eq=0.011) |
-| +2 | 0.6 | 0.9823 | 0.9642 | 0.9877 | marginal |
-| 0 | 0.3 | 0.5858 | 0.4837 | 1.0009 | no (m=0 never is) |
-| −1 | 0.3 | 0.7444 | 0.8595 (ℓ=0, m=+1; same |m|) | 0.9884 | no (counter-rotating) |
-| −2 | 0.3 | 0.6051 | — | 0.9845 | no |
+| m | k₀ | R (ℓ=1, G₀=1) | R (ℓ=1, G₀=4) | R (ℓ=0, G₀=1) | R (ℓ=1, G₀=0) | in the ω<mΩ core? |
+|---|---|---|---|---|---|---|
+| +1 | 0.3 | 1.0192 | 0.8573 | 0.8595 | 0.9912 | yes, ρ≲1.82 |
+| +1 | 0.6 | 0.9518 | 0.7059 | 0.7378 | 1.0018 | only ρ≲1.26 |
+| +1 | 1.0 | 0.7309 | 0.3433 | 0.4313 | 0.9975 | no |
+| +2 | 0.3 | 0.9729 | 0.9619 | 0.9740 | 0.9727 | yes, but little flux reaches the core |
+| +2 | 0.6 | 0.9823 | 0.9493 | 0.9642 | 0.9877 | marginal |
+| +2 | 1.0 | 0.9669 | 0.8193 | 0.8613 | 1.0010 | no |
+| 0 | 0.3 | 0.5858 | 0.4884 | 0.4837 | 1.0009 | no (m=0 never is) |
+| 0 | 0.6 | 0.3955 | 0.3174 | 0.2824 | 0.9993 | no |
+| −1 | 0.3 | 0.7444 | 0.5790 | 0.8595 (ℓ=0, |m|=1) | 0.9884 | no (counter-rotating) |
+| −2 | 0.3 | 0.6051 | 0.4846 | — | 0.9845 | no |
 
-The single integrated R above 1 is ℓ=1, G₀=1, m=+1, k₀=0.3: R=1.0192 (R_polar=1.015, R_eq=1.024). The same wave is *absorbed* without rotation (R=0.860) and is neutrally scattered with rotation but no sink (R=0.991). That pattern — rotation plus a drain turns absorption into slight amplification, for a co-rotating low-frequency wave that satisfies ω<mΩ in the core — is exactly the Torres / Zel’dovich / Misner picture.
+The only integrated R above 1 in the whole set is ℓ=1, G₀=1, m=+1, k₀=0.3: R=1.0192 (R_polar=1.015, R_eq=1.024). The same wave is absorbed without rotation (R=0.860) and is neutrally scattered with rotation but no sink (R=0.991). On the stronger drain G₀=4, which has an equatorial acoustic horizon at r_h≈1.88–1.96, that channel is absorbed (R=0.8573), and every one of the 15 completed (ℓ=1, G₀=4) channels has R<1 (largest: R=0.9619 at m=+2, k₀=0.3, still below the no-sink floor of ~1). Counter-rotating waves are absorbed more strongly than co-rotating ones, which is the expected trend, but the reflected norm never exceeds the incident norm once a clear horizon is present.
 
-It is a 1.9% effect, compared with a no-sink integrated floor of 0.25% excess, and it is one point. The G₀=4 spinning series (clearer horizon) and the h=0.125 rerun are not in yet. This note therefore records a **candidate**, not a detection. Even if it holds, the amplified phonon flux is not a polar jet: in that channel the incoming packet itself is equatorially weighted (in-polar/eq=0.097), and the outgoing ratio is similar (0.082).
+A 1.9% excess on a single weak-drain point, which disappears when the drain (and the horizon) is strengthened, is not a detection of superradiance. It may be a collection-split artifact, or a throat-dissipation effect of the kind Torres notes can stand in for a horizon, that does not grow into amplification here. Either way, the phonon field is not a polar jet: even in that one channel the packet is equatorially weighted (in-polar/eq=0.097 incoming, 0.082 outgoing).
 
 ---
 
@@ -197,13 +208,14 @@ Those are **UNVERIFIED** extensions. The honest statement of this run is narrowe
 - Phonon pulses are linear (ε=10^{-3}); no back-reaction on the vortex, no stimulated cloud.
 - Outer sponge can reflect a little; the no-sink R≈1 check bounds that.
 - Equatorial radii undersampled at θ=90° by the staggered z-grid.
-- Convergence on a second grid, and scattering on the stronger spinning drains, are still running.
+- Polar horizon radii along the vortex core are not converged (see §3). Flux ratios are.
+- Fine-grid phonon scattering was not run. The ℓ=2, G₀=4 scattering series and the no-sink fine-grid backgrounds were not completed.
 
 ---
 
 ## 8. Suggested next test
 
-Do not enlarge the box or raise G₀ in the hope of “finding a jet” in pure GP — the inflow pattern is already settled, and it is inward. The useful next step is to add the missing BZ ingredient in a controlled way: couple the same rotating sink to a poloidal vector potential (or a charged two-component GP / Gross–Pitaevskii–Maxwell system) and ask whether an axial Poynting or mass flux appears. A cheaper, still-honest variant is to replace the vortex line by a Kerr-like dragging profile \(v_\phi\propto\sin^2\theta/r^2\) and repeat the flux map; that tests the geometric limitation without yet adding electromagnetism. The pending G₀=4, ℓ=1 scattering series is the right place to finish the superradiance question first.
+Do not enlarge the box or raise G₀ in the hope of “finding a jet” in pure GP — the inflow pattern is already settled on two grids, and it is inward. The useful next step is to add the missing BZ ingredient in a controlled way: couple the same rotating sink to a poloidal vector potential (or a charged two-component GP / Gross–Pitaevskii–Maxwell system) and ask whether an axial Poynting or mass flux appears. A cheaper, still-honest variant is to replace the vortex line by a Kerr-like dragging profile \(v_\phi\propto\sin^2\theta/r^2\) and repeat the flux map; that tests the geometric limitation without yet adding electromagnetism. If the 1.9% G₀=1 excess is to be chased at all, it needs a controlled inner-boundary / no-split-time study, not a larger box; the G₀=4 series already argues against a growing superradiant signal.
 
 ---
 
