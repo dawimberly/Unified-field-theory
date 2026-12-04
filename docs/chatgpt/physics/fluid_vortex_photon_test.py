@@ -93,8 +93,8 @@ class VL:
         return np.rint(w / TP)
 
 
-def stage_vlattice(nc, a, T, dt=0.1, seed=3, prep=30000):
-    s = VL(nc, a); tag = f"nc{nc}_a{a}"
+def stage_vlattice(nc, a, T, dt=0.1, seed=3, prep=30000, g=1.0):
+    s = VL(nc, a, g); tag = f"nc{nc}_a{a}" + (f"_g{g:g}" if g != 1.0 else "")
     rng = np.random.default_rng(seed)
     ck = os.path.join(OUT, f"vl_{tag}_ground.npy")
     if os.path.exists(ck):
@@ -146,6 +146,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("stage"); ap.add_argument("--N", type=int, default=16)
     ap.add_argument("--nc", type=int, default=16); ap.add_argument("--a", type=int, default=6)
     ap.add_argument("--T", type=float, default=16000.0); ap.add_argument("--prep", type=int, default=30000)
+    ap.add_argument("--g", type=float, default=1.0); ap.add_argument("--dt", type=float, default=0.1)
     a = ap.parse_args()
     if a.stage == "stueckelberg": stage_stueckelberg(a.N)
-    elif a.stage == "vlattice": stage_vlattice(a.nc, a.a, a.T, prep=a.prep)
+    elif a.stage == "vlattice": stage_vlattice(a.nc, a.a, a.T, dt=a.dt, prep=a.prep, g=a.g)

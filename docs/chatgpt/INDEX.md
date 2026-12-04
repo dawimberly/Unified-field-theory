@@ -6,6 +6,18 @@
 
 ## Latest checkpoint — December 1, 2026
 
+- [Stage 4: keep the fluid vs drop the fluid — head-to-head (PHY-71, 2026-12-04)](fluid-vs-stringnet-test-2026-12-04.md); scripts: [route A](physics/fluid_vortex_photon_test.py), [route B](physics/stringnet_gravity_test.py), [report](physics/fluid_vs_stringnet_report.py), [tables](physics/fluid_vs_stringnet_results.txt)
+  - **CITED:** Weinberg–Witten (PLB 96, 59; via Wikipedia and Loebbert 2008); Gu–Wen 0907.1203 (helicity ±2, ω ∝ k³); Xu cond-mat/0602443 (ω ∼ k²); Pretko 1606.08857 (rank-2 table) and 1702.07613 (fracton gravity, WW evasion); Rasmussen–You–Xu 1601.08235; Franz cond-mat/0607310; Baym cond-mat/0305294 (Tkachenko/inertial).
+  - **DERIVED, A1 (exact dual spectra, N = 16/24):** condensing the superfluid's own vortex strings gives 3 massive modes. The photon gap is √α·M = c_s·M/√β, so the photon is gapless only when the superfluid is gone (α = 0). Speeds √(UM²) vs √(αβ) are free.
+  - **FITTED, A2 (2D GP vortex lattice, 2 sizes):** sound is gapped at 0.0498 vs 2Ω = 0.0503/0.0505. The only soft mode is Tkachenko (0.96–1.02 of Baym at the lowest k, sub-linear). There is no photon.
+  - **DERIVED, B1:** rank-2 U(1) spectra reproduce Pretko's 5/4/3/2 modes (linear, linear, k², k³). Exactly helicity ±2 only with ω ∝ k³; linear options bring ±1 modes at 0.71 or 0.5 of the speed.
+  - **DERIVED, B2–B4:**
+    - B-field energy slows one polarization (0.940 vs pred 0.939/0.942); E-field energy of equal density does nothing (1.0000).
+    - Charges feel only ε, monopoles only 1/κ (shifts −0.22 vs −0.28 for a 30 % profile); universality only if ε = 1/κ by hand.
+    - Monopole self-lensing ∝ r^−4.3, not 1/r.
+  - **Verdict:** dropping the fluid gets closer (it keeps a 2-polarization photon and Coulomb's law; spin-2 is possible only as an added rank-2 field). Keeping the fluid kills the photon (Higgs). Neither gives universal gravity.
+  - **Next:** a rank-1 + rank-2 lattice model whose rank-2 Gauss charge is the EM energy density; test speed ratio and equivalence.
+
 - [Stage 3: one combined medium — condensate + compact U(1) flux strings (PHY-70, 2026-12-04)](combined-medium-test-2026-12-04.md) and [script](physics/combined_medium_test.py) / [report](physics/combined_medium_report.py) / [tables](physics/combined_medium_results.txt)
   - **Model (ASSUMED):** a GP condensate ψ coupled locally to a compact U(1) Coulomb-phase gauge sector. Stiffness κ0 n^p; q = 0 neutral, q ≠ 0 the charged Higgs control. Real time at N = 32/48 and quasi-1D Nx = 256–768; statics at N = 16/24.
   - **CITED:** GW170817 1710.05834 (−3×10⁻¹⁵ ≤ Δv/v ≤ 7×10⁻¹⁶); Visser gr-qc/9712010 and Living Rev. (the acoustic metric includes the flow v); Liberati–Visser–Weinfurtner gr-qc/0510125 and gr-qc/0605121 (mono-metricity needs tuning).
