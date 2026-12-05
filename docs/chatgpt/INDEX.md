@@ -8,6 +8,8 @@
 
 - [Compact U(1), rank-2 energy sourcing and equivalence-principle test (2026-12-04)](stringnet-rank2-ep-test-2026-12-04.md); scripts: [audit reruns](physics/stringnet_rank2_audit_checks.py), [lattice test](physics/stringnet_rank2_ep_test.py)
   - **DERIVED:** the local scalar-charge constraint fails for ordinary Maxwell energy. The neutralized reduced model has independent speeds, extra helicities and coupling-dependent probe response.
+  - **Status (after 5eaa969):** the two compact-U(1) bugs this audit flagged were already fixed in that erratum, with no change to reported conclusions.
+  - **DERIVED verification:** the lattice-test headline numbers reproduce on this box, including $N=64$ shared $\eta=+2.3319\%$ and mismatched $\eta=-48.8340\%$. Those percentages come from a reduced model that already failed its local consistency checks.
 
 - [DAN'S HYPOTHESIS: collapse of the wave function may cause gravity (2026-12-04)](collapse-sources-gravity-2026-12-04.md); script: [estimates](physics/collapse_gravity_estimates.py), [output](physics/collapse_gravity_results.txt)
   - **CITED prior art:** Tilloy–Diósi 1509.08705 (collapse signal sources Newtonian gravity; no self-interaction) and 1706.01856 (least decoherence reproduces the Diósi–Penrose model, so the "gravity → collapse" and "collapse → gravity" arrows give the same master equation); Kafri–Taylor–Milburn 1401.0946; Oppenheim 1811.03116 / 2203.01982.
