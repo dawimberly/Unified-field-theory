@@ -1,0 +1,73 @@
+=== Inputs (all CITED, see header) ===
+G=6.6743e-11 HBAR=1.054571817e-34 m0=1.66053906892e-27
+
+=== E1  Tilloy-Diosi least-decoherence relation vs CSL upper bounds (DERIVED from CITED eqs) ===
+CITED 1706.01856 Eq.(19) as printed: lambda ~ G m0^2 /(pi hbar r_C)
+CITED same paper: gamma_CSL ~ 8 pi G m0^2 sigma^2 (hbar=1) and lambda = gamma_CSL/(4 pi sigma^2)^(3/2)
+  DERIVED: lambda printed-form   = 5.55e-24 s^-1
+  DERIVED: lambda re-derived     = 9.85e-24 s^-1  (= G m0^2/(sqrt(pi) hbar r_C); differs from printed Eq.19 by factor sqrt(pi)=1.772: a small inconsistency in the printed equation, harmless at order-of-magnitude level)
+  bound  5.2e-13 s^-1 [X-ray emission, Gran Sasso Ge (Donadi+ 2107.11237)] -> bound / lambda_PLD = 5.28e+10
+  bound  6.6e-11 s^-1 [Heating of Neptune (review Table 1)] -> bound / lambda_PLD = 6.7e+12
+  bound    2e-10 s^-1 [Cantilever, tailored setup (review text)] -> bound / lambda_PLD = 2.03e+13
+  bound  3.8e-09 s^-1 [LISA Pathfinder (review text; Carlesso+ 1606.04581)] -> bound / lambda_PLD = 3.86e+14
+  bound    1e-08 s^-1 [Heating of intergalactic medium (review Table 1)] -> bound / lambda_PLD = 1.02e+15
+  GRW value / lambda_PLD = 1.02e+07 (paper says ~7 orders)
+
+=== E2  Diosi-Penrose cutoff R0 vs the Gran Sasso lower bound (DERIVED ratios of CITED numbers) ===
+  R0=5e-12 m : bound/R0 = 10.8  -> EXCLUDED by R0 >= 5.4e-11 m
+  R0=1e-14 m : bound/R0 = 5.4e+03  -> EXCLUDED by R0 >= 5.4e-11 m
+  R0=1e-15 m : bound/R0 = 5.4e+04  -> EXCLUDED by R0 >= 5.4e-11 m
+
+=== E3  Minimum collapse rate for a steadily gravitating solid, CSL-type kernel ===
+Model (CITED): gravity sourced by signal rho_t = <rho_sigma> + noise; CSL kernel noise <d rho d rho> = m0^2/(4 gamma_CSL) delta^3 delta(t)
+  [1706.01856 Eq.17 + ME(9): gamma(x,y)=4 gamma_CSL/m0^2 delta(x-y)], lambda = gamma_CSL/(4 pi sigma^2)^(3/2).
+DERIVED: noise of the signal averaged over one cell V=(4 pi sigma^2)^(3/2) for time T has relative size
+         eps = 1/(2 N_cell sqrt(lambda T)),  N_cell = rho V / m0  (i.e. steady iff N_cell^2 lambda T >> 1: the cell's own collapse rate x T)
+  rho = 3m/(4 pi r^3) from Bose's m,r = 2.39e+03 kg/m^3 ;  V = 4.45e-20 m^3 ;  N_cell = 6.4e+10 nucleons
+  T=0.001 s, eps=0.1: lambda_min(single r_C cell) = 6.1e-18 s^-1
+  T=1 s, eps=0.1: lambda_min(single r_C cell) = 6.1e-21 s^-1
+  T=1000 s, eps=0.1: lambda_min(single r_C cell) = 6.1e-24 s^-1
+  lambda_PLD (E1) = 9.85e-24 s^-1 is below the single-cell steady threshold 6.1e-21 (T=1 s, 10 %)
+  -> with lambda_PLD a single 100-nm cell's density signal fluctuates by eps = 2.49 per second (>=100 % means: not steady on the cell scale)
+  ASSUMED 1/sqrt(N) averaging: body M=1e-14 kg has 94 cells -> eps_body ~ 0.257 (T=1 s, lambda_PLD)
+  ASSUMED 1/sqrt(N) averaging: body M=1e-06 kg has 9.4e+09 cells -> eps_body ~ 2.57e-05 (T=1 s, lambda_PLD)
+  ASSUMED 1/sqrt(N) averaging: body M=0.001 kg has 9.4e+12 cells -> eps_body ~ 8.11e-07 (T=1 s, lambda_PLD)
+  ASSUMED 1/sqrt(N) averaging: body M=1 kg has 9.4e+15 cells -> eps_body ~ 2.57e-08 (T=1 s, lambda_PLD)
+  Window for 'steady at 10 %/1 s on one cell': lambda in [6.1e-21, 5.2e-13] s^-1 = 7.9 decades wide (upper edge: Gran Sasso X-ray bound at r_C=1e-7 m)
+  Same upper edge vs Adler value 4e-08: Adler is 7.69e+04x above the X-ray bound (excluded, as the review states)
+
+=== E4  BMV benchmark and what Diosi-Penrose-type collapse-sourced gravity does to it ===
+  DERIVED: Newtonian phases G m^2 tau/(hbar r): r=200 um 0.791 rad ; 450 um 0.352 ; 700 um 0.226
+  DERIVED: simple differences (200-450) = 0.440, (700-450) = -0.126 rad. Bose et al. quote 0.7 and -0.2 (CITED, W~1.16); my naive differencing does not reproduce those two numbers (UNVERIFIED why: their d, dx, tau are rounded '~' values). Order of magnitude (~0.1-1 rad) agrees.
+  DERIVED (CITED kernel D=G/r from 1706.01856 Eq.14, ME Eq.10; standard sphere identity): decoherence rate between branches > 2R apart
+      Gamma = (6/5) G M^2/(hbar R) = 75.9 s^-1 -> tau_deco = 0.0132 s
+      coherence factor after tau=2.5 s: exp(-Gamma tau) = exp(-190)
+      valid when the smearing sigma << R (all of sigma >= R0_MIN up to ~R satisfy this); lattice 'lumpiness' adds a small extra term, not included.
+  ASSUMED scaling for sigma >= R: Gamma ~ G M^2/(hbar sigma) (c=1, unverified)
+      sigma=R (1 um)                    : Gamma =      63.3 s^-1 ; Gamma*tau =       158 ; exp(-Gamma tau) = 1.93e-69
+      sigma=Lee Yukawa limit 38.6 um    : Gamma =      1.64 s^-1 ; Gamma*tau =       4.1 ; exp(-Gamma tau) = 0.0166
+      sigma=Lee min separation 52 um    : Gamma =      1.22 s^-1 ; Gamma*tau =      3.04 ; exp(-Gamma tau) = 0.0477
+      sigma=100 um                      : Gamma =     0.633 s^-1 ; Gamma*tau =      1.58 ; exp(-Gamma tau) = 0.206
+      sigma=1 mm                        : Gamma =    0.0633 s^-1 ; Gamma*tau =     0.158 ; exp(-Gamma tau) = 0.854
+  ASSUMED: Gamma*tau < 1 would need sigma > ~0.000158 m = 158 um, i.e. beyond the 52 um length where the 1/r^2 law is verified (Lee et al.).
+  => any DP/PLD-type version consistent with the 1/r^2 tests (sigma <~ tens of um) predicts the Bose-scale masses lose coherence within tau (E4), so a 'no entanglement' null is expected for TWO reasons (classical channel AND collapse), and cannot discriminate Dan's idea from classical-gravity models by itself.
+  DERIVED: largest cited matter-wave mass ~4.15e-23 kg (25 kDa) vs Bose 1e-14 kg: ratio 2.41e+08
+
+=== E5  Gravitational-potential noise of the PLD kernel and a 'steady field' check ===
+DERIVED: delta Phi = V * delta rho, cov = V gamma^-1 V^T = -V/2 = G/(2 r) (hbar restored: hbar G/(2 r) delta(t-t')), using CITED gamma = -2V (1706.01856 Eq.13).
+ASSUMED (O(1) prefactor not derived): a probe resolving scale L averaged over T feels acceleration noise a_rms ~ sqrt(hbar G /(L^3 T)).
+  illustration source: 1 kg at 0.1 m -> a_mean = G M/r^2 = 6.67e-09 m/s^2
+      L= 5.4e-11 m, T=1 s: a_rms ~  2.11e-07 m/s^2   (noise > signal)
+      L=   1e-09 m, T=1 s: a_rms ~  2.65e-09 m/s^2   (signal > noise)
+      L=   1e-07 m, T=1 s: a_rms ~  2.65e-12 m/s^2   (signal > noise)
+      L=   1e-06 m, T=1 s: a_rms ~  8.39e-14 m/s^2   (signal > noise)
+      L=  0.0001 m, T=1 s: a_rms ~  8.39e-17 m/s^2   (signal > noise)
+      L=    0.01 m, T=1 s: a_rms ~  8.39e-20 m/s^2   (signal > noise)
+  This is a scale-dependence statement only; the actual bounds on this noise are the Gran Sasso / LISA Pathfinder / Neptune limits in E2.
+
+=== E6  DP collapse heating scaling (DERIVED from the CITED R0^-3 law and CITED reference value) ===
+CITED 2111.13490 main text: dT/dt = 4 pi m0 G hbar/(3 kB R0^3) ~ 1e-4 K/s for R0 ~ 1e-15 m, 'in contradiction with experiment'
+  R0=1e-15 m -> dT/dt ~ 0.0001 K/s  (free non-interacting gas; the paper notes dissipation could change the steady state)
+  R0=1e-14 m -> dT/dt ~ 1e-07 K/s  (free non-interacting gas; the paper notes dissipation could change the steady state)
+  R0=5e-12 m -> dT/dt ~ 8e-16 K/s  (free non-interacting gas; the paper notes dissipation could change the steady state)
+  R0=5.4e-11 m -> dT/dt ~ 6.35e-19 K/s  (free non-interacting gas; the paper notes dissipation could change the steady state)

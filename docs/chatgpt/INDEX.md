@@ -6,6 +6,13 @@
 
 ## Latest checkpoint — December 1, 2026
 
+- [DAN'S HYPOTHESIS: collapse of the wave function may cause gravity (2026-12-04)](collapse-sources-gravity-2026-12-04.md); script: [estimates](physics/collapse_gravity_estimates.py), [output](physics/collapse_gravity_results.txt)
+  - **CITED prior art:** Tilloy–Diósi 1509.08705 (collapse signal sources Newtonian gravity; no self-interaction) and 1706.01856 (least decoherence reproduces the Diósi–Penrose model, so the "gravity → collapse" and "collapse → gravity" arrows give the same master equation); Kafri–Taylor–Milburn 1401.0946; Oppenheim 1811.03116 / 2203.01982.
+  - **CITED limits:** Gran Sasso R0 ≥ 0.54×10⁻¹⁰ m (2111.13490) and λ < 5.2×10⁻¹³ s⁻¹ at r_C = 10⁻⁷ m (2107.11237); LISA Pathfinder 3.8×10⁻⁹, Neptune 6.6×10⁻¹¹, cantilever 2.0×10⁻¹⁰ (2203.04231).
+  - **DERIVED:** minimal-decoherence λ ≈ 10⁻²³ s⁻¹ (unconstrained); steady-gravity window ~7.9 decades below the X-ray bound; Bose-scale masses decohere in ~13 ms under a DP/PLD-type kernel.
+  - **BMV:** a collapse-only (classical-field) source predicts no gravity-mediated entanglement; a null cannot discriminate it from other classical-gravity models, and entanglement would falsify it.
+  - **Distinctive vs Tilloy–Diósi:** only the lock/release mechanism and the strong event-only ontology (not yet formalized). Open: relativistic extension, heating, what sets the collapse rate, τ_c link (UNVERIFIED).
+
 - [Stage 4: keep the fluid vs drop the fluid — head-to-head (PHY-71, 2026-12-04)](fluid-vs-stringnet-test-2026-12-04.md); scripts: [route A](physics/fluid_vortex_photon_test.py), [route B](physics/stringnet_gravity_test.py), [report](physics/fluid_vs_stringnet_report.py), [tables](physics/fluid_vs_stringnet_results.txt)
   - **CITED:** Weinberg–Witten (PLB 96, 59; via Wikipedia and Loebbert 2008); Gu–Wen 0907.1203 (helicity ±2, ω ∝ k³); Xu cond-mat/0602443 (ω ∼ k²); Pretko 1606.08857 (rank-2 table) and 1702.07613 (fracton gravity, WW evasion); Rasmussen–You–Xu 1601.08235; Franz cond-mat/0607310; Baym cond-mat/0305294 (Tkachenko/inertial).
   - **DERIVED, A1 (exact dual spectra, N = 16/24):** condensing the superfluid's own vortex strings gives 3 massive modes. The photon gap is √α·M = c_s·M/√β, so the photon is gapless only when the superfluid is gone (α = 0). Speeds √(UM²) vs √(αβ) are free.
