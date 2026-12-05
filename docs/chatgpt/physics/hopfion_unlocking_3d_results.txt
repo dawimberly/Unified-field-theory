@@ -77,19 +77,59 @@ y* (first Airy zero, scipy, DERIVED) = 2.338107410460
   E_F at F=0.50: untilted 502.653, tilted 499.428, tilted - untilted = -3.226
   E_F at F=0.55: untilted 499.837, tilted 495.168, tilted - untilted = -4.669
   E_F at F=0.60: untilted 496.830, tilted 490.517, tilted - untilted = -6.314
-[tilt-sector rate A] (gradient flow metric G; >0 stable)
-    F=0.34244 rate=0.021882 Xdrift=5.1e-07
-    F=0.43854 rate=0.014885 Xdrift=5.0e-07
-    F=0.51320 rate=0.009507 Xdrift=-2.1e-07
-    F=0.56273 rate=0.005988 Xdrift=1.2e-07
-    F=0.58714 rate=0.004323 Xdrift=6.8e-07
-    F=0.61121 rate=0.003020 Xdrift=-1.1e-07
-  linear fit (last 3): F_p=0.6596; sqrt-form fit (rate^2 linear, last 3): F_p=0.6255
-  free power fit rate = c (F_p - F)^beta: F_p=0.6613+-0.0051, beta=1.094+-0.037 (fold: beta=1/2; symmetric pitchfork: beta=1)
-tilt threshold used for delays: F_p(A) = 0.6613 (FITTED extrapolation of the tilt rate to zero)
-[tilt ramp ud, grid A, F0=0.5627, v=0.2/T_r, cap F=0.8, sigma=0.0001]
-    T_r=30 level |z|>0.05: t=53.7 F_hit=0.8000 D=t-t(F_p)=39.0 Q_end=1.0000 X_end=1.636
-  level 0.05: some D <= 0 or < 3 points; D=[39.0] (no power-law fit)
-    T_r=30 level |z|>0.2: t=60.0 F_hit=0.8000 D=t-t(F_p)=45.2 Q_end=1.0000 X_end=1.636
-  level 0.2: some D <= 0 or < 3 points; D=[45.2] (no power-law fit)
+[SUPERSEDED tiltrate A] first-order decay of a seeded z-shift (misses the unstable tilt mode): F=0.3424:+0.02188, F=0.4385:+0.01488, F=0.5132:+0.00951, F=0.5627:+0.00599, F=0.5871:+0.00432, F=0.6112:+0.00302
+[SUPERSEDED tiltrate Bu] first-order decay of a seeded z-shift (misses the unstable tilt mode): F=0.5132:+0.00493, F=0.5627:+0.00126, F=0.6112:-0.00092
+[tilt-sector stability A] inertial growth test; lambda = -(s^2 + eta s) (identity metric)
+    F=0.29744 unstable=False s=None lambda=None zmax=9.63e-07
+    F=0.31963 unstable=False s=None lambda=None zmax=2.47e-06
+    F=0.34244 unstable=False s=None lambda=None zmax=6.08e-04
+    F=0.36581 unstable=True s=0.08029027300072036 lambda=-0.007249430668537409 zmax=2.03e-02
+    F=0.43854 unstable=True s=0.13178425770256025 lambda=-0.018684933155240415 zmax=5.12e-02
+    F=0.51320 unstable=True s=0.17480480851099764 lambda=-0.03230476916367653 zmax=5.06e-02
+    F=0.56273 unstable=True s=0.19591276135189695 lambda=-0.04034093767404429 zmax=5.40e-02
+  linear fit lambda(F) on 4 unstable points: slope -0.1697, F_p = 0.3249 (FITTED); stable points: [0.2974, 0.3196, 0.3424]
+  free power fit lambda = -c (F - F_p)^beta: F_p=0.3164+-0.0149 beta=1.080+-0.130 (linear rms residual 3.80e-04)
+[tilt-sector stability Bu] inertial growth test; lambda = -(s^2 + eta s) (identity metric)
+    F=0.51320 unstable=True s=0.19856310945445418 lambda=-0.041412939530766094 zmax=5.27e-02
+    F=0.56273 unstable=True s=0.21671469375425373 lambda=-0.04913240542654252 zmax=5.12e-02
+  linear fit lambda(F) on 2 unstable points: slope -0.1559, F_p = 0.2475 (FITTED); stable points: []
+[grid B static] F=0.51320: X_B=1.3538 vs X_A=1.3589; M_B=44.541 vs M_A=42.751; Q=1.0000 z=9.0e-12 res=9.9e-05
+[grid B static] F=0.56273: X_B=1.4084 vs X_A=1.4148; M_B=45.694 vs M_A=43.937; Q=1.0000 z=5.4e-09 res=9.7e-05
+[grid B static] F=0.61121: X_B=1.4580 vs X_A=1.4652; M_B=46.928 vs M_A=45.206; Q=1.0000 z=7.1e-06 res=9.8e-05
+tilt threshold bracket (DERIVED from growth >100x of a 1e-6 seed in 150 time units): F_p(A) in [0.3196, 0.3424]; linear extrapolation of lambda(F) F_p = 0.3249 (FITTED) lies inside and is used for delays
+[tilt ramp od, grid A, F0=0.2551, v=0.2/T_r, cap F=1.0, sigma=0.0001]
+    T_r=300 |z|>0.05: t_hit=646.0 F_hit=0.6858 D=541.4 Q_end=1.0000 X_end=1.578
+  level 0.05: D=[541.4] (no power-law fit: <3 points or D<=0)
+    T_r=300 |z|>0.2: t_hit=688.0 F_hit=0.7138 D=583.4 Q_end=1.0000 X_end=1.578
+  level 0.2: D=[583.4] (no power-law fit: <3 points or D<=0)
+[tilt ramp ud, grid A, F0=0.2551, v=0.2/T_r, cap F=1.0, sigma=0.0001]
+    T_r=30 |z|>0.05: t_hit=73.7 F_hit=0.7466 D=63.3 Q_end=1.0000 X_end=1.623
+    T_r=100 |z|>0.05: t_hit=122.5 F_hit=0.5001 D=87.6 Q_end=1.0000 X_end=1.380
+    T_r=300 |z|>0.05: t_hit=219.4 F_hit=0.4014 D=114.8 Q_end=1.0000 X_end=1.240
+    T_r=1000 |z|>0.05: t_hit=504.4 F_hit=0.3560 D=155.8 Q_end=1.0000 X_end=1.164
+    with F_p=0.3196: D=[64.1, 90.3, 122.6, 181.9] p=0.296+-0.008
+    with F_p=0.3424: D=[60.7, 78.9, 88.4, 67.9] p=0.039+-0.073
+  level 0.05: p = 0.256 +- 0.004 (T_r 30-1000, F_p fixed); local slopes [0.27, 0.246, 0.254]
+    free-threshold fit t_hit = a T_r + A T_r^p: p=0.261+-0.012, implied F_p=0.3242+-0.0011
+    T_r=30 |z|>0.2: t_hit=79.4 F_hit=0.7841 D=68.9 Q_end=1.0000 X_end=1.623
+    T_r=100 |z|>0.2: t_hit=131.3 F_hit=0.5176 D=96.4 Q_end=1.0000 X_end=1.380
+    T_r=300 |z|>0.2: t_hit=232.5 F_hit=0.4101 D=127.9 Q_end=1.0000 X_end=1.240
+    T_r=1000 |z|>0.2: t_hit=523.7 F_hit=0.3599 D=175.2 Q_end=1.0000 X_end=1.164
+    with F_p=0.3196: D=[69.7, 99.0, 135.8, 201.3] p=0.301+-0.007
+    with F_p=0.3424: D=[66.3, 87.6, 101.6, 87.3] p=0.083+-0.060
+  level 0.2: p = 0.265 +- 0.003 (T_r 30-1000, F_p fixed); local slopes [0.279, 0.258, 0.261]
+    free-threshold fit t_hit = a T_r + A T_r^p: p=0.272+-0.009, implied F_p=0.3239+-0.0010
+[tilt ramp ud, grid A, F0=0.2551, v=0.2/T_r, cap F=1.0, sigma=1e-06]
+    T_r=100 |z|>0.05: t_hit=148.8 F_hit=0.5526 D=113.9 Q_end=1.0000 X_end=1.438
+    T_r=300 |z|>0.05: t_hit=259.4 F_hit=0.4280 D=154.8 Q_end=1.0000 X_end=1.275
+    T_r=1000 |z|>0.05: t_hit=565.0 F_hit=0.3681 D=216.4 Q_end=1.0000 X_end=1.182
+    with F_p=0.3196: D=[116.5, 162.6, 242.6] p=0.319+-0.008
+    with F_p=0.3424: D=[105.1, 128.4, 128.5] p=0.086+-0.052
+  level 0.05: p = 0.279 +- 0.000 (T_r 100-1000, F_p fixed); local slopes [0.279, 0.278]
+    T_r=100 |z|>0.2: t_hit=156.9 F_hit=0.5688 D=122.0 Q_end=1.0000 X_end=1.438
+    T_r=300 |z|>0.2: t_hit=270.6 F_hit=0.4355 D=166.1 Q_end=1.0000 X_end=1.275
+    T_r=1000 |z|>0.2: t_hit=581.9 F_hit=0.3715 D=233.3 Q_end=1.0000 X_end=1.182
+    with F_p=0.3196: D=[124.6, 173.9, 259.4] p=0.319+-0.008
+    with F_p=0.3424: D=[113.2, 139.7, 145.4] p=0.107+-0.045
+  level 0.2: p = 0.282 +- 0.001 (T_r 100-1000, F_p fixed); local slopes [0.28, 0.282]
 figures: hopfion_unlocking_3d_delay.png hopfion_unlocking_3d_statics.png

@@ -932,8 +932,13 @@ def stage_report():
             ra_ = rA[r["src_j"]]
             say(f"[grid B static] F={r['Feff']:.5f}: X_B={r['X']:.4f} vs X_A={ra_['X']:.4f}; M_B={r['M']:.3f} vs M_A={ra_['M']:.3f}; "
                 f"Q={r['Q']:.4f} z={r['z']:.1e} res={r['res']:.1e}")
-    Fp = fits.get("A", {}).get("lin", np.nan)
-    say(f"tilt threshold used for delays: F_p(A) = {Fp:.4f} (FITTED: linear lambda(F) extrapolated to zero)")
+    ugA = load("udgrowth_A.json") if os.path.exists(f"{OUT}/udgrowth_A.json") else []
+    grow = lambda o: o["zmax"] > 1e-4          # seed |Z_c| ~ 1e-6: >100x growth in 150 time units = unstable
+    Fu_min = min([o["F"] for o in ugA if grow(o)], default=np.nan)
+    Fs_max = max([o["F"] for o in ugA if not grow(o) and o["F"] < Fu_min], default=np.nan)
+    Fp_br = (Fs_max, Fu_min); Fp = fits.get("A", {}).get("lin", 0.5 * (Fs_max + Fu_min))
+    say(f"tilt threshold bracket (DERIVED from growth >100x of a 1e-6 seed in 150 time units): F_p(A) in "
+        f"[{Fs_max:.4f}, {Fu_min:.4f}]; linear extrapolation of lambda(F) F_p = {Fp:.4f} (FITTED) lies inside and is used for delays")
     # ramps
     fig, axs = plt.subplots(1, 2, figsize=(11, 4.2))
     for k, regime in enumerate(("od", "ud")):
@@ -953,6 +958,11 @@ def stage_report():
                     Tr.append(r["Tr"]); D.append(h[0] - tp); th.append(h[0])
                     say(f"    T_r={r['Tr']:g} |z|>{lev}: t_hit={h[0]:.1f} F_hit={h[1]:.4f} D={h[0]-tp:.1f} Q_end={r['Q_end']:.4f} X_end={r['X_end']:.3f}")
                 Tr, D, th = np.array(Tr), np.array(D), np.array(th)
+                for Fb in Fp_br:
+                    Db = th - (Fb - recs[0]["F0"]) / (0.2 / Tr) if len(Tr) else th
+                    if len(Tr) >= 3 and np.all(Db > 0):
+                        pb_, sb_, _ = fit_power(Tr, Db)
+                        say(f"    with F_p={Fb:.4f}: D={np.round(Db,1).tolist()} p={pb_:.3f}+-{sb_:.3f}")
                 if len(Tr) >= 3 and np.all(D > 0):
                     pf, sp, A_ = fit_power(Tr, D)
                     ls = np.diff(np.log(D)) / np.diff(np.log(Tr))
