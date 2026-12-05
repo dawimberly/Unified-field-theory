@@ -6,6 +6,10 @@
 
 ## Latest checkpoint — December 1, 2026
 
+- [Lock/release as a local phase switch: does the flip time predict τ_c? (PHY-71, 2026-12-04)](phase-switch-tau-c-2026-12-04.md); script: [phase switch](physics/phase_switch_tau_c.py), [tables](physics/phase_switch_results.txt)
+  - **DERIVED:** a damped GP/TDGL local quench gives τ = F·ħ/μ (= F·ξ/c_s), with uniform-mode unlock τ½ = (ħ/μ)·ln[(1+2ε_d)/(1+ε_d)]/(2γε_d) and first-order critical slowing ∝ δ^(−1/2). F = 0.12 to above 20 depends on drive, damping, size, ramp and noise. Re-lock is 1.6–30× slower than unlock with damping, and a partial reset leaves the region released (memory).
+  - **FITTED, not predicted:** hitting 0.35–0.9 as needs μ/F = 0.73–1.88 keV (or R ≈ 1.5–3.9 a₀ with c_s = c), and nothing fixes these. Ne–Si K edges and 2a₀/c land in the window as coincidences. Fork A's upper edge is ħ/E_e by construction. The switch is not universal: it predicts drive, ramp and angle-threshold dependence (falsifiers). Note that vortex condensation *gaps* the dual photon (CITED 1810.05174), so the "released = wave-like" mapping is reversed.
+
 - [Compact U(1), rank-2 energy sourcing and equivalence-principle test (2026-12-04)](stringnet-rank2-ep-test-2026-12-04.md); scripts: [audit reruns](physics/stringnet_rank2_audit_checks.py), [lattice test](physics/stringnet_rank2_ep_test.py)
   - **DERIVED:** the local scalar-charge constraint fails for ordinary Maxwell energy. The neutralized reduced model has independent speeds, extra helicities and coupling-dependent probe response.
   - **Status (after 5eaa969):** the two compact-U(1) bugs this audit flagged were already fixed in that erratum, with no change to reported conclusions.
