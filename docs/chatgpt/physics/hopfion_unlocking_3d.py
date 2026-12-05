@@ -338,7 +338,73 @@ def relax_constrained(n, lat, Pstar, K, tol=3e-5, maxit=60000, dt=0.02):
     return n, dict(it=it, res=res, P=P, Feff=Feff, E0=E0, E2n=E2, E4n=E4)
 
 
-def stage_barrier(grid, Pmax=80.0, dP=2.0, K=0.2):
+def resample(n_src, grid_src, grid_dst):
+    """Trilinear resample of a field between grids (same physical box centre), then renormalise."""
+    from scipy.ndimage import map_coordinates
+    Ns, hs = GRIDS[grid_src]; Nd, hd = GRIDS[grid_dst]
+    xd = (np.arange(Nd) - (Nd - 1) / 2) * hd
+    idx = xd / hs + (Ns - 1) / 2
+    I, J, K = np.meshgrid(idx, idx, idx, indexing="ij")
+    out = np.stack([map_coordinates(n_src[c], [I, J, K], order=1, mode="nearest") for c in range(3)])
+    lat = make(grid_dst)
+    return normalize(out, lat)
+
+
+def stage_barrier_window(grid, src="A", half=14.0, dP=3.0, K=0.2):
+    """Fine-grid check: constrained path only in a window around the coarse-grid P_c, starting from the
+    resampled coarse-grid state (cost). Path rows written to barrier_<grid>.json (E0 offset is arbitrary,
+    only differences inside the window are used)."""
+    pa = path_analysis(src)
+    rows_s = load(f"barrier_{src}.json")["rows"]
+    Ps = np.array([r["P"] for r in rows_s])
+    lat = make(grid)
+    Pstart = pa["Pc"] - half
+    js = int(np.argmin(np.abs(Ps - Pstart)))
+    n = resample(np.load(f"{OUT}/cpath_{src}_{js:03d}.npy"), src, grid)
+    rows = []; Pstar = Pstart
+    while Pstar <= pa["Pc"] + half + 1e-9:
+        t = time.time()
+        n, info = relax_constrained(n, lat, Pstar, K, dt=DT_OD[grid])
+        X, M = centroid(n, lat)
+        info.update(Pstar=Pstar, X=X, M=M, Q=hopf_charge(n, lat.h), wall=time.time() - t)
+        rows.append(info)
+        np.save(f"{OUT}/cpath_{grid}_{len(rows)-1:03d}.npy", n)
+        print(f"  [{grid}] P*={Pstar:6.2f} P={info['P']:.3f} Feff={info['Feff']:.5f} E0={info['E0']:.5f} X={X:.4f} "
+              f"M={M:.3f} Q={info['Q']:.3f} it={info['it']} res={info['res']:.1e} {info['wall']:.0f}s", flush=True)
+        save(f"barrier_{grid}.json", dict(K=K, rows=rows, window=True, src=src))
+        Pstar += dP
+
+
+def stage_branch(label, start_npy, Pstart, dP, Pend, K=0.2, tol=5e-5, stop_past_max=True):
+    """Continue a constrained branch (label like 'At' = grid A, tilted branch) from a saved state."""
+    grid = label[0]
+    lat = make(grid)
+    fn = f"barrier_{label}.json"
+    rows = load(fn)["rows"] if os.path.exists(fn) else []
+    if rows:
+        n = np.load(f"{OUT}/cpath_{label}_{len(rows)-1:03d}.npy"); Pstar = rows[-1]["Pstar"] + dP
+    else:
+        n = np.load(start_npy); Pstar = Pstart
+    while (Pstar <= Pend + 1e-9) if dP > 0 else (Pstar >= Pend - 1e-9):
+        if stop_past_max and len(rows) > 5:
+            Fs = [r["Feff"] for r in rows]
+            if Fs[-1] < 0.85 * max(Fs) and int(np.argmax(Fs)) < len(Fs) - 4:
+                break
+        t = time.time()
+        n, info = relax_constrained(n, lat, Pstar, K, tol=tol, dt=DT_OD[grid])
+        X, M = centroid(n, lat)
+        info.update(Pstar=Pstar, X=X, M=M, Q=hopf_charge(n, lat.h), wall=time.time() - t)
+        rows.append(info)
+        np.save(f"{OUT}/cpath_{label}_{len(rows)-1:03d}.npy", n)
+        print(f"  [{label}] P*={Pstar:6.2f} P={info['P']:.3f} Feff={info['Feff']:.5f} E0={info['E0']:.5f} X={X:.4f} "
+              f"M={M:.3f} Q={info['Q']:.3f} it={info['it']} res={info['res']:.1e} {info['wall']:.0f}s", flush=True)
+        save(fn, dict(K=K, rows=rows))
+        Pstar += dP
+
+
+def stage_barrier(grid, Pmax=140.0, dP=None, K=0.2):
+    if dP is None:
+        dP = 2.0 if grid == "A" else 4.0      # fine grid B: coarser path (cost)
     lat = make(grid)
     n = np.load(f"{OUT}/pinned_{grid}.npy")
     rows = []; Pstar = 0.0
@@ -349,7 +415,7 @@ def stage_barrier(grid, Pmax=80.0, dP=2.0, K=0.2):
     while Pstar <= Pmax + 1e-9:
         if len(rows) > 5:
             Fs = [r["Feff"] for r in rows]
-            if max(Fs) > 0 and Fs[-1] < 0.6 * max(Fs) and int(np.argmax(Fs)) < len(Fs) - 4:
+            if max(Fs) > 0 and Fs[-1] < 0.85 * max(Fs) and int(np.argmax(Fs)) < len(Fs) - 4:
                 break                                          # well past the fold on the saddle branch
         t = time.time()
         n, info = relax_constrained(n, lat, Pstar, K, dt=DT_OD[grid])
@@ -394,11 +460,14 @@ def path_analysis(grid, nfit=3):
     E0f = np.interp(Pf, P, E0)  # coarse; use cumulative integral of F instead (smoother, DERIVED dE0/dP = F)
     Fi = np.interp(Pf, P, F)
     E0i = E0[0] + np.concatenate([[0], np.cumsum(0.5 * (Fi[1:] + Fi[:-1]) * np.diff(Pf))])
-    for frac in (0.5, 0.6, 0.7, 0.8, 0.85, 0.9, 0.93, 0.95, 0.97, 0.98, 0.99):
+    for frac in (0.5, 0.6, 0.7, 0.8, 0.85, 0.88, 0.9, 0.92, 0.94, 0.95, 0.96, 0.97, 0.98, 0.99, 0.995):
         Fv = frac * Fc
         EF = E0i - Fv * Pf
         k = int(np.argmin(np.abs(Pf - Pc)))
+        # require both stationary points inside the computed path (interior extrema), else skip
         imin = int(np.argmin(EF[:k + 1])); imax = k + int(np.argmax(EF[k:]))
+        if imin == 0 or imax == len(Pf) - 1:
+            continue
         bar.append((float(Fc - Fv), float(EF[imax] - EF[imin])))
     return dict(Fc=float(Fc), Pc=float(Pc), alpha=float(alpha), cubic=cub, imax=i, GamP_G=GamP, mP=mP,
                 Xc=float(np.interp(Pc, P, [r["X"] for r in rows])), barrier=bar,
@@ -486,7 +555,7 @@ def stage_hessian(grid):
 FMAX_OVER_FC = 1.5            # ASSUMED ramp end point (drive keeps rising 50% past threshold)
 LEVELS = (0.3, 0.6)           # ASSUMED escape levels: X - X_c (hopfion ring radius ~1)
 ETA = 0.01                    # ASSUMED underdamped friction (Q ~ omega0/eta >> 1 away from the fold)
-DT_UD = {"A": 0.03, "B": 0.024}
+DT_UD = {"A": 0.025, "B": 0.02}     # stability limit ~0.04 at dx=0.2 (tested: 0.045 blows up)
 
 
 def stage_ramp(regime, grid, Trs, start_mult=8.0, tag=""):
@@ -556,14 +625,149 @@ def stage_ramp(regime, grid, Trs, start_mult=8.0, tag=""):
               f"steps={step} wall={rec['wall']:.0f}s", flush=True)
 
 
+
+# ---------------- report ----------------
+YSTAR = None
+
+
+def fit_power(x, y):
+    """log-log least squares; returns p, sigma_p (standard error), A."""
+    lx, ly = np.log(x), np.log(y)
+    A = np.vstack([lx, np.ones_like(lx)]).T
+    c, res, *_ = np.linalg.lstsq(A, ly, rcond=None)
+    if len(x) > 2:
+        r = ly - A @ c; s2 = (r @ r) / (len(x) - 2)
+        cov = s2 * np.linalg.inv(A.T @ A); sp = float(np.sqrt(cov[0, 0]))
+    else:
+        sp = float("nan")
+    return float(c[0]), sp, float(np.exp(c[1]))
+
+
+def stage_report():
+    import glob
+    from scipy.special import ai_zeros
+    import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
+    ystar = float(-ai_zeros(1)[0][0])         # DERIVED: first zero of Ai, 2.338107...
+    L = []
+    say = lambda *a: (print(*a), L.append(" ".join(str(x) for x in a)))
+    say("PHY-83 hopfion unlocking 3D — results (generated by hopfion_unlocking_3d.py report)")
+    say(f"y* (first Airy zero, scipy) = {ystar:.12f}")
+    figdir = os.environ.get("FIGDIR", os.path.dirname(os.path.abspath(__file__)))
+    paths = {}
+    for grid in GRIDS:
+        if os.path.exists(f"{OUT}/validate_{grid}.json"):
+            v = load(f"validate_{grid}.json")
+            say(f"[validate {grid} N,h={GRIDS[grid]}] free E={v['free']['E_norm']:.5f} (E/1.204={v['E_free_over_sutcliffe']:.4f}) "
+                f"Q={v['free']['Q']:.4f} M={v['free']['M']:.3f}; pinned E_unnorm={v['pinned']['E_unnorm']:.3f} "
+                f"binding={v['binding_unnorm']:.3f} Q={v['pinned']['Q']:.4f}")
+        if os.path.exists(f"{OUT}/barrier_{grid}.json"):
+            pa = path_analysis(grid); paths[grid] = pa
+            say(f"[fold {grid}] F_c={pa['Fc']:.5f} P_c={pa['Pc']:.3f} X_c={pa['Xc']:.4f} alpha={pa['alpha']:.4e} "
+                f"Gamma_P(G)={pa['GamP_G']:.4f} m_P={pa['mP']:.4f} E0-consistency={pa['E0_consistency']:.2e}")
+            b = np.array(pa["barrier"]); ok = b[:, 1] > 0
+            pb, spb, Ab = fit_power(b[ok][-6:, 0], b[ok][-6:, 1])
+            pred = 4 / 3 * b[:, 0] ** 1.5 / np.sqrt(pa["alpha"])
+            say(f"  barrier dE vs (F_c-F): fitted exponent (6 points nearest F_c) = {pb:.3f} +- {spb:.3f} (fold: 3/2); "
+                f"quadratic-fold prediction 4/3 dF^1.5/sqrt(alpha) / measured at dF/F_c={b[-1,0]/pa['Fc']:.3f}: "
+                f"{pred[-1]/b[-1,1]:.3f}")
+            for dFv, dEv in pa["barrier"]:
+                say(f"    F_c-F={dFv:.5f} dE={dEv:.6f}")
+            rows = load(f"barrier_{grid}.json")["rows"]
+            say("  path: P  F_eff  E0  X  M  Q")
+            for r in rows:
+                say(f"    {r['P']:.3f} {r['Feff']:.5f} {r['E0']:.5f} {r['X']:.4f} {r['M']:.3f} {r['Q']:.4f}")
+        if os.path.exists(f"{OUT}/hessian_{grid}.json"):
+            H = load(f"hessian_{grid}.json"); pa = H["path"]
+            say(f"[hessian {grid}] lowest eigenvalues (identity metric rates), internal U(1) deflated")
+            soft = []
+            for r in H["rows"]:
+                ev = np.array(r["eig"]); ov = np.array(r["overlap_dxn"]); i0 = int(np.argmax(ov))
+                say(f"    P={r['P']:.3f} F={r['F']:.5f} {r['branch']}: eig={np.round(ev,6).tolist()} overlap(d_x n)={np.round(ov,3).tolist()}")
+                soft.append((r["F"], r["branch"], ev[0], ev[i0]))
+            mins = [(pa["Fc"] - F, l) for F, br, l, _ in soft if br == "min" and l > 0 and pa["Fc"] - F > 0]
+            if len(mins) >= 3:
+                x, y = np.array(mins).T
+                ph, sph, _ = fit_power(x, y)
+                say(f"  lambda_min on pinned branch vs (F_c-F): exponent {ph:.3f} +- {sph:.3f} (fold: 1/2)")
+            sad = [r for r in soft if r[1] == "saddle"]
+            say(f"  saddle-branch lowest eigenvalues: {[round(r[2],6) for r in sad]} (fold: exactly one negative)")
+    # ramps
+    fig, axs = plt.subplots(1, 2, figsize=(11, 4.2))
+    for k, regime in enumerate(("od", "ud")):
+        for grid in GRIDS:
+            fs = sorted(glob.glob(f"{OUT}/ramp_{regime}_{grid}_*.json"))
+            recs = [load(os.path.basename(f)) for f in fs if "_chk" not in f]
+            recs = [r for r in recs if all(r["D"][l] is not None for l in r["D"])]
+            if not recs:
+                continue
+            recs.sort(key=lambda r: r["Tr"])
+            Tr = np.array([r["Tr"] for r in recs])
+            say(f"[ramp {regime} grid {grid}] T_r, D(levels {list(recs[0]['D'].keys())}), start F, Q_end")
+            for r in recs:
+                say(f"    T_r={r['Tr']:g} D={[round(r['D'][l],3) for l in r['D']]} F0={r['F_start']:.4f} Q_end={r['Q_end']:.4f} steps={r['steps']}")
+            for l in recs[0]["D"]:
+                D = np.array([r["D"][l] for r in recs])
+                good = D > 0
+                p, sp, A = fit_power(Tr[good], D[good])
+                ls = np.diff(np.log(D[good])) / np.diff(np.log(Tr[good]))
+                p3, sp3, _ = fit_power(Tr[good][-3:], D[good][-3:]) if good.sum() >= 3 else (np.nan, np.nan, 0)
+                say(f"  level {l}: fit all T_r: p={p:.3f} +- {sp:.3f}; slowest 3: p={p3:.3f} +- {sp3:.3f}; local slopes {np.round(ls,3).tolist()}")
+                if regime == "od" and grid in paths:
+                    pa = paths[grid]
+                    Dp = ystar * (pa["GamP_G"] ** 2 / (pa["alpha"] * np.array([r["v"] for r in recs]))) ** (1 / 3)
+                    say(f"    collective-coordinate Airy prediction D_pred=y*(Gamma_P^2/(alpha v))^(1/3): "
+                        f"{np.round(Dp,2).tolist()}; D/D_pred={np.round(D/Dp,3).tolist()}")
+                mk = "o" if grid == "A" else "s"
+                axs[k].loglog(Tr[good], D[good], mk + "-", label=f"grid {grid}, X-X_c={l}")
+        if k == 0:
+            ttl = "overdamped (gradient flow, metric G)"
+        else:
+            ttl = f"underdamped (n_tt = -grad - {ETA} n_t)"
+        xs = np.logspace(1.5, 5, 10)
+        for pp, ls_ in ((1 / 3, ":"), (1 / 5, "--")):
+            axs[k].loglog(xs, 3 * (xs / xs[0]) ** pp * (axs[k].get_ylim()[0] if axs[k].lines else 1), "k" + ls_, lw=0.8,
+                          label=f"slope {pp:.3f}")
+        axs[k].set_title(ttl, fontsize=10); axs[k].set_xlabel("ramp time T_r (model units)")
+        axs[k].set_ylabel("delay past static threshold D"); axs[k].legend(fontsize=7)
+    fig.tight_layout(); f1 = os.path.join(figdir, "hopfion_unlocking_3d_delay.png"); fig.savefig(f1, dpi=130)
+    # fold figure
+    fig, axs = plt.subplots(1, 3, figsize=(13, 3.8))
+    for grid, pa in paths.items():
+        rows = load(f"barrier_{grid}.json")["rows"]
+        axs[0].plot([r["P"] for r in rows], [r["Feff"] for r in rows], "o-", ms=3, label=f"grid {grid}")
+        b = np.array(pa["barrier"]); ok = b[:, 1] > 0
+        axs[1].loglog(b[ok, 0], b[ok, 1], "o-", ms=3, label=f"grid {grid}")
+        if os.path.exists(f"{OUT}/hessian_{grid}.json"):
+            H = load(f"hessian_{grid}.json")
+            axs[2].plot([r["F"] for r in H["rows"]], [r["eig"][0] for r in H["rows"]], "o", label=f"grid {grid}")
+            axs[2].axvline(pa["Fc"], color="gray", lw=0.6)
+    xs = np.logspace(-3, -0.5, 10)
+    axs[1].loglog(xs, xs ** 1.5 * 50, "k:", lw=0.8, label="slope 3/2")
+    axs[0].set_xlabel("P = int x (1-n3)/2"); axs[0].set_ylabel("F = dE0/dP (constrained path)")
+    axs[1].set_xlabel("F_c - F"); axs[1].set_ylabel("barrier dE (unnorm.)")
+    axs[2].set_xlabel("F"); axs[2].set_ylabel("lowest Hessian eigenvalue"); axs[2].axhline(0, color="k", lw=0.5)
+    for a in axs: a.legend(fontsize=7)
+    fig.tight_layout(); f2 = os.path.join(figdir, "hopfion_unlocking_3d_fold.png"); fig.savefig(f2, dpi=130)
+    say(f"figures: {f1} {f2}")
+    with open(os.path.join(figdir, "hopfion_unlocking_3d_results.txt"), "w") as f:
+        f.write("\n".join(L) + "\n")
+
+
 if __name__ == "__main__":
     st = sys.argv[1]
     if st == "validate":
         stage_validate(sys.argv[2])
     elif st == "barrier":
         stage_barrier(sys.argv[2])
+    elif st == "branch":
+        stage_branch(sys.argv[2], sys.argv[3], float(sys.argv[4]), float(sys.argv[5]), float(sys.argv[6]),
+                     stop_past_max=(float(sys.argv[5]) > 0))
+    elif st == "barrierwin":
+        stage_barrier_window(sys.argv[2])
     elif st == "hessian":
         stage_hessian(sys.argv[2])
+    elif st == "report":
+        stage_report()
     elif st == "path":
         print(json.dumps(path_analysis(sys.argv[2]), indent=1))
     elif st == "ramp":
