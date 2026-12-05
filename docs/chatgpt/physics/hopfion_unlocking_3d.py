@@ -753,6 +753,46 @@ def stage_bcheck(js=(29, 31, 33), src="A", dst="Bu"):
     stage_tiltrate(dst, list(range(len(js))), nsteps=int(1500 * DT_OD["A"] / DT_OD["B"]))
 
 
+def stage_udgrowth(label, js, tmax=150.0, delta=1e-6, eta=ETA):
+    """Linear stability of the z-antisymmetric (tilt) sector at fixed F, measured with the inertial
+    (identity-mass) dynamics: seed delta * d_z n, integrate, fit the exponential growth rate s of |Z_c|
+    on 3e-6 < |Z_c| < 3e-3. Identity-metric eigenvalue lambda = -(s^2 + eta s) (DERIVED from
+    x'' + eta x' + lambda x = 0). Stationarity is metric-independent, so the sign of lambda decides static
+    stability. (The earlier first-order 'tiltrate' measurement only saw the decay of the seeded z-shift
+    mode and missed the unstable tilt mode; superseded.)"""
+    lat = make(label); rows = load(f"barrier_{label}.json")["rows"]
+    fn = f"udgrowth_{label}.json"
+    out = load(fn) if os.path.exists(fn) else []
+    done = {o["j"] for o in out}
+    dt = DT_UD[label[0]]
+    for j in js:
+        if j in done:
+            continue
+        n = np.load(f"{OUT}/cpath_{label}_{j:03d}.npy"); F = rows[j]["Feff"]
+        dz = (np.roll(n, -1, 3) - np.roll(n, 1, 3)) / (2 * lat.h)
+        n = normalize(n + delta * dz, lat); vel = np.zeros_like(n)
+        ts, zs = [], []; t = 0.0; k = 0; t0 = time.time()
+        while t < tmax:
+            _, _, _, _, _, g = lat.grad(n, F)
+            gt = tang(g, n); gt[:, lat.mask] = 0
+            vel = vel + dt * (-gt - eta * vel); vel[:, lat.mask] = 0
+            n = normalize(n + dt * vel, lat); vel = tang(vel, n); t += dt; k += 1
+            if k % 20 == 0:
+                z = zcentroid(n, lat); ts.append(t); zs.append(z)
+                if abs(z) > 0.05:
+                    break
+        ts = np.array(ts); az = np.abs(np.array(zs))
+        w = (az > 3e-6) & (az < 3e-3)
+        if w.sum() > 10 and az.max() > 1e-3:
+            sg = float(np.polyfit(ts[w], np.log(az[w]), 1)[0]); lam = -(sg ** 2 + eta * sg); unstable = True
+        else:
+            sg = None; lam = None; unstable = False
+        o = dict(j=j, F=F, s=sg, lam=lam, unstable=unstable, zmax=float(az.max()), t_end=float(t),
+                 wall=time.time() - t0, series=list(zip(ts[::10].tolist(), np.array(zs)[::10].tolist())))
+        out.append(o); save(fn, out)
+        print(f"  udgrowth {label} j={j} F={F:.5f} unstable={unstable} s={sg} lam={lam} zmax={az.max():.2e} t={t:.0f} {o['wall']:.0f}s", flush=True)
+
+
 # ---------------- report ----------------
 YSTAR = None
 
@@ -962,6 +1002,8 @@ if __name__ == "__main__":
                        sigma=float(os.environ.get("SIGMA", TILT_SIGMA)), tag=os.environ.get("TAG", ""))
     elif st == "bcheck":
         stage_bcheck()
+    elif st == "udgrowth":
+        stage_udgrowth(sys.argv[2], [int(a) for a in sys.argv[3:]])
     elif st == "merge":
         merge_branches(sys.argv[2], sys.argv[3], sys.argv[4])
     elif st == "hessian":
