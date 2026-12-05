@@ -6,6 +6,9 @@
 
 ## Latest checkpoint — December 1, 2026
 
+- [Compact U(1), rank-2 energy sourcing and equivalence-principle test (2026-12-04)](stringnet-rank2-ep-test-2026-12-04.md); scripts: [audit reruns](physics/stringnet_rank2_audit_checks.py), [lattice test](physics/stringnet_rank2_ep_test.py)
+  - **DERIVED:** the local scalar-charge constraint fails for ordinary Maxwell energy. The neutralized reduced model has independent speeds, extra helicities and coupling-dependent probe response.
+
 - [DAN'S HYPOTHESIS: collapse of the wave function may cause gravity (2026-12-04)](collapse-sources-gravity-2026-12-04.md); script: [estimates](physics/collapse_gravity_estimates.py), [output](physics/collapse_gravity_results.txt)
   - **CITED prior art:** Tilloy–Diósi 1509.08705 (collapse signal sources Newtonian gravity; no self-interaction) and 1706.01856 (least decoherence reproduces the Diósi–Penrose model, so the "gravity → collapse" and "collapse → gravity" arrows give the same master equation); Kafri–Taylor–Milburn 1401.0946; Oppenheim 1811.03116 / 2203.01982.
   - **CITED limits:** Gran Sasso R0 ≥ 0.54×10⁻¹⁰ m (2111.13490) and λ < 5.2×10⁻¹³ s⁻¹ at r_C = 10⁻⁷ m (2107.11237); LISA Pathfinder 3.8×10⁻⁹, Neptune 6.6×10⁻¹¹, cantilever 2.0×10⁻¹⁰ (2203.04231).
