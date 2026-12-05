@@ -1,0 +1,149 @@
+# ramp_time_law.py results (PHY-79, 2026-12-05, America/Chicago). Units hbar = m = mu = 1 (time unit hbar/mu).
+# Delay D measured from the moment the drive crosses threshold r = 1 to the disk/uniform density crossing 10% (or 30%) of n_lock.
+
+## analytic (DERIVED + CITED)
+y* cited (Bergeot-Berglund-Zogheib arXiv:2512.10460) = 2.338107410459767 ; derived here (Airy ODE) = 2.338107410459766 ; rel diff -3.8e-16
+law: D_slow = y* * (a^2 v)^(-1/3),  a = 2*gamma*n_star (n_star=1),  v = (r_in-r_out)/T_r  =>  D ~ T_r^(1/3)
+crossover: T_c = (r_in-r_out) * y*^(3/2) / (a * delta_1^(3/2)),  delta_1 = r_in - 1
+
+## uniform first-order mode, gamma = 0.3, r: -1 -> 2 linear over T_r (deterministic, DERIVED)
+T_c (formula) = 17.876 ; A_pred = y* (2 gamma)^(-2/3) 3^(-1/3) = 2.27889
+         T_r       D(10%)       D(30%)    slow pred   D10/pred
+           0      2.98736      1.59639            -          -
+         0.1      2.97232      1.58135      1.05777     2.8100
+      0.1778      2.96269      1.57172      1.28151     2.3119
+      0.3162      2.94941      1.55845      1.55259     1.8997
+      0.5623      2.93578      1.54481      1.88100     1.5607
+           1      2.93414      1.54318      2.27889     1.2875
+       1.778      2.97420      1.58323      2.76094     1.0772
+       3.162      3.11119      1.72023      3.34495     0.9301
+       5.623      3.43380      2.04284      4.05250     0.8473
+          10      4.07054      2.61060      4.90972     0.8291
+       17.78      5.15103      3.34759      5.94826     0.8660
+       31.62      6.55599      4.29254      7.20648     0.9097
+       56.23      8.28626      5.50198      8.73085     0.9491
+         100     10.39538      7.04527     10.57767     0.9828
+       177.8     12.94376      9.00602     12.81514     1.0100
+       316.2     16.00279     11.48303     15.52589     1.0307
+       562.3     19.66021     14.59129     18.81005     1.0452
+        1000     24.02599     18.46317     22.78889     1.0543
+        1778     29.23811     23.25115     27.60937     1.0590
+        3162     35.46842     29.13254     33.44952     1.0604
+        5623     42.92889     36.31683     40.52502     1.0593
+       1e+04     51.87900     45.05552     49.09718     1.0567
+   1.778e+04     62.63477     55.65391     59.48259     1.0530
+   3.162e+04     75.57998     68.48455     72.06480     1.0488
+   5.623e+04     91.17991     84.00253     87.30850     1.0443
+       1e+05    109.99834    102.76312    105.77667     1.0399
+   1.778e+05    132.71815    125.44251    128.15136     1.0356
+   3.162e+05    160.16646    152.86279    155.25891     1.0316
+   5.623e+05    193.34511    186.02210    188.10047     1.0279
+       1e+06    233.46760    226.13130    227.88892     1.0245
+   1.778e+06    282.00393    274.65852    276.09373     1.0214
+   3.162e+06    340.73483    333.38318    334.49519     1.0187
+   5.623e+06    411.81754    404.46163    405.25017     1.0162
+       1e+07    497.86547    490.50666    490.97179     1.0140
+   1.778e+07    602.04473    594.68394    594.82590     1.0121
+   3.162e+07    728.19107    720.82892    720.64803     1.0105
+   5.623e+07    880.95148    873.58841    873.08503     1.0090
+       1e+08   1065.95589   1058.59220   1057.76666     1.0077
+   1.778e+08   1290.02504   1282.66093   1281.51356     1.0066
+   3.162e+08   1561.42243   1554.05802   1552.58913     1.0057
+   5.623e+08   1890.15943   1882.79482   1881.00467     1.0049
+       1e+09   2288.36511   2281.00037   2278.88918     1.0042
+level 0.1: fit D = A T^p + C (T >= 10 T_c): p = 0.3315 ; with T^(-1/3) correction: p = 0.3324 ; fixed p = 1/3: A/A_pred = 1.00231 ; D/pred at T = 1e9: 1.00416
+   sub-window p (offset / offset+corr): 178.758-100000: 0.3185 / 0.3250; 1000-1e+07: 0.3285 / 0.3311; 100000-1e+09: 0.3325 / 0.3329
+   local dlnD/dlnT (raw, slow branch): 422:0.3576, 4.22e+03:0.3316, 4.22e+04:0.3260, 4.22e+05:0.3270, 4.22e+06:0.3292, 4.22e+07:0.3308, 4.22e+08:0.3319
+level 0.3: fit D = A T^p + C (T >= 10 T_c): p = 0.3320 ; with T^(-1/3) correction: p = 0.3323 ; fixed p = 1/3: A/A_pred = 1.00246 ; D/pred at T = 1e9: 1.00093
+   sub-window p (offset / offset+corr): 178.758-100000: 0.3390 / 0.3264; 1000-1e+07: 0.3310 / 0.3305; 100000-1e+09: 0.3325 / 0.3328
+   local dlnD/dlnT (raw, slow branch): 422:0.4161, 4.22e+03:0.3829, 4.22e+04:0.3548, 4.22e+05:0.3411, 4.22e+06:0.3357, 4.22e+07:0.3339, 4.22e+08:0.3333
+
+## PHY-71 'ramp dependence' re-read (REPO 2600518 numbers, 2nd-order switch, threshold at half the ramp)
+ramp 0: unlock50 from ramp start 0.67 ; threshold at 0.00 ; delay past threshold 0.67
+ramp 2: unlock50 from ramp start 1.70 ; threshold at 1.00 ; delay past threshold 0.70
+ramp 8: unlock50 from ramp start 3.81 ; threshold at 4.00 ; delay past threshold -0.19
+
+## robustness (uniform / normal forms, DERIVED)
+gamma 0.1: p = 0.3295 (offset fit) ; A = 5.1338 vs A_pred 4.7403 ; T_c = 53.63
+gamma 0.3: p = 0.3300 (offset fit) ; A = 2.4391 vs A_pred 2.2789 ; T_c = 17.88
+gamma 1: p = 0.3310 (offset fit) ; A = 1.0708 vs A_pred 1.0213 ; T_c = 5.36
+gamma 3: p = 0.3315 (offset fit) ; A = 0.5094 vs A_pred 0.4910 ; T_c = 1.79
+smooth sin^2 ramp: p = 0.3175
+Gaussian pulse envelope (r_pk = 2), delay vs sigma: p = 0.3130 ; all switched: True
+Gaussian pulse r_pk = 1.02 (near-tangent): sigma [10.0, 30.0, 100.0, 300.0, 1000.0, 3000.0] -> D [None, None, '35.08', '39.26', '54.97', '77.10'] switched [False, False, True, True, True, True]
+inertia eta=0: local dlnD/dlnT from slow (T=1e10) to fast (T=1), every 2nd interval: 0.200, 0.200, 0.201, 0.201, 0.202, 0.203, 0.205, 0.208, 0.212, 0.220
+inertia eta=0.1: local dlnD/dlnT from slow (T=1e10) to fast (T=1), every 2nd interval: 0.314, 0.304, 0.290, 0.274, 0.258, 0.244, 0.234, 0.227, 0.225, 0.229
+inertia eta=1: local dlnD/dlnT from slow (T=1e10) to fast (T=1), every 2nd interval: 0.332, 0.331, 0.330, 0.327, 0.323, 0.316, 0.306, 0.295, 0.283, 0.275
+inertia eta=10: local dlnD/dlnT from slow (T=1e10) to fast (T=1), every 2nd interval: 0.333, 0.333, 0.333, 0.333, 0.333, 0.333, 0.333, 0.332, 0.332, 0.333
+
+## noise on the fast variable (Airy-scaled normal form, s = sigma (a v)^(-1/2) scaled; 4000 paths, DERIVED)
+s_0: mean escape u = 2.296 +- 0.000 (sd) ; fraction escaping before threshold 0.000
+s_0.03: mean escape u = 2.295 +- 0.020 (sd) ; fraction escaping before threshold 0.000
+s_0.1: mean escape u = 2.293 +- 0.065 (sd) ; fraction escaping before threshold 0.000
+s_0.3: mean escape u = 2.268 +- 0.193 (sd) ; fraction escaping before threshold 0.000
+s_1: mean escape u = 2.017 +- 0.646 (sd) ; fraction escaping before threshold 0.002
+s_2: mean escape u = 1.140 +- 1.268 (sd) ; fraction escaping before threshold 0.183
+s_4: mean escape u = -1.787 +- 2.271 (sd) ; fraction escaping before threshold 0.769
+deterministic mean should be y* - 1/20 = 2.288 (escape cutoff y=-20 reached ~1/20 before blow-up; Euler du=2e-3 adds ~+0.008); physical D = (a^2 v)^(-1/3) * u_esc(sigma (a v)^(-1/2)...)
+
+## 2D field (PHY-71 Field, order='1st', R = 8 unless noted, level 10%)
+### g0.3_T1e-3
+   T=0: 2.775 +- 0.003 (n=5); T=1: 2.711 +- 0.002 (n=5); T=2: 2.745 +- 0.003 (n=5); T=4: 2.915 +- 0.004 (n=5); T=8: 3.361 +- 0.002 (n=5); T=16: 4.260 +- 0.004 (n=5); T=32: 5.391 +- 0.015 (n=5); T=64: 6.833 +- 0.025 (n=5); T=128: 8.649 +- 0.037 (n=5); T=256: 11.031 +- 0.044 (n=5); T=512: 14.154 +- 0.029 (n=5); T=1024: 18.217 +- 0.137 (n=5); T=2048: 22.607 +- 0.188 (n=5); T=4096: 28.459 +- 0.419 (n=5); T=8192: 35.586 +- 0.820 (n=5)
+   slow window T >= 64: p(offset fit) = 0.3075 (boot 0.3073 +- 0.0234) ; pure power p = 0.3420 (boot +- 0.0029) ; fixed 1/3: A = 1.7874 C = -0.202 rms 0.191
+   local slopes: 91:0.340, 181:0.351, 362:0.360, 724:0.364, 1448:0.311, 2896:0.332, 5793:0.322
+### g0.3_T0
+   T=0: 2.783 (n=1); T=4: 2.906 (n=1); T=16: 4.259 (n=1); T=64: 6.839 (n=1); T=256: 11.155 (n=1); T=1024: 18.553 (n=1); T=4096: 30.298 (n=1); T=8192: 39.870 (n=1)
+   slow window T >= 64: p(offset fit) = 0.3855 ; pure power p = 0.3622 ; fixed 1/3: A = 2.0347 C = -1.684 rms 0.411
+   local slopes: 128:0.353, 512:0.367, 2048:0.354, 5793:0.396
+### g0.3_T1e-2
+   T=16: 4.262 +- 0.015 (n=3); T=64: 6.746 +- 0.135 (n=3); T=256: 10.358 +- 0.147 (n=3); T=1024: 13.967 +- 0.584 (n=3); T=4096: 7.161 +- 0.543 (n=3); T=8192: -6.627 +- 5.897 (n=3)
+   (no power-law fit: delays non-positive or too few points -> noise-dominated / premature switching)
+### g0.3_T1e-1
+   T=16: 4.224 +- 0.043 (n=3); T=64: 5.545 +- 0.388 (n=3); T=256: 3.625 +- 0.184 (n=3); T=1024: -19.253 +- 2.202 (n=3); T=4096: -134.141 +- 5.610 (n=3); T=8192: -346.319 +- 30.196 (n=3)
+   (no power-law fit: delays non-positive or too few points -> noise-dominated / premature switching)
+### g0.1_T1e-3
+   T=64: 11.283 +- 0.075 (n=3); T=256: 14.053 +- 0.104 (n=3); T=1024: 21.722 +- 0.137 (n=3); T=4096: 32.656 +- 0.436 (n=3); T=8192: 40.034 +- 0.418 (n=3)
+   slow window T >= 64: p(offset fit) = 0.3615 (boot 0.3613 +- 0.0144) ; pure power p = 0.2695 (boot +- 0.0019) ; fixed 1/3: A = 1.8214 C = 3.335 rms 0.488
+   local slopes: 128:0.158, 512:0.314, 2048:0.294, 5793:0.294
+### g1.0_T1e-3
+   T=16: 2.398 +- 0.005 (n=3); T=64: 4.203 +- 0.022 (n=3); T=256: 7.347 +- 0.020 (n=3); T=1024: 12.183 +- 0.056 (n=3); T=4096: 20.686 +- 0.169 (n=3); T=8192: 29.065 +- 0.482 (n=3)
+   slow window T >= 64: p(offset fit) = 0.4715 (boot 0.4715 +- 0.0191) ; pure power p = 0.3915 (boot +- 0.0022) ; fixed 1/3: A = 1.5095 C = -2.387 rms 0.768
+   local slopes: 128:0.403, 512:0.365, 2048:0.382, 5793:0.491
+### g0.3_smooth
+   T=64: 6.058 +- 0.011 (n=3); T=256: 9.657 +- 0.030 (n=3); T=1024: 15.796 +- 0.093 (n=3); T=4096: 24.114 +- 0.299 (n=3); T=8192: 30.416 +- 0.497 (n=3)
+   slow window T >= 64: p(offset fit) = 0.3040 (boot 0.3046 +- 0.0171) ; pure power p = 0.3323 (boot +- 0.0022) ; fixed 1/3: A = 1.5011 C = 0.220 rms 0.226
+   local slopes: 128:0.336, 512:0.355, 2048:0.305, 5793:0.335
+### g0.3_nodisk
+   T=16: 4.925 +- 0.001 (n=2); T=64: 8.730 +- 0.006 (n=2); T=256: 14.743 +- 0.007 (n=2); T=1024: 24.157 +- 0.005 (n=2); T=4096: 37.009 +- 0.319 (n=2); T=8192: 43.673 +- 0.127 (n=2)
+   slow window T >= 64: p(offset fit) = 0.2155 (boot 0.2156 +- 0.0033) ; pure power p = 0.3338 (boot +- 0.0007) ; fixed 1/3: A = 2.1817 C = 0.971 rms 1.028
+   local slopes: 128:0.378, 512:0.356, 2048:0.308, 5793:0.239
+### g0.3_R16
+   T=16: 4.811 +- 0.001 (n=2); T=64: 8.169 +- 0.013 (n=2); T=256: 13.227 +- 0.009 (n=2); T=1024: 19.974 +- 0.098 (n=2); T=4096: 28.030 +- 0.230 (n=2); T=8192: 32.793 +- 1.344 (n=2)
+   slow window T >= 64: p(offset fit) = 0.1585 (boot 0.1576 +- 0.0339) ; pure power p = 0.2847 (boot +- 0.0040) ; fixed 1/3: A = 1.5066 C = 3.388 rms 0.981
+   local slopes: 128:0.348, 512:0.297, 2048:0.244, 5793:0.226
+### g0.3_nodisk_T0
+   T=64: 8.725 (n=1); T=256: 14.816 (n=1); T=1024: 24.223 (n=1); T=4096: 38.655 (n=1); T=8192: 48.591 (n=1)
+   slow window T >= 64: p(offset fit) = 0.3110 ; pure power p = 0.3528 ; fixed 1/3: A = 2.4641 C = -0.885 rms 0.194
+   local slopes: 128:0.382, 512:0.355, 2048:0.337, 5793:0.330
+### g0.3_R16_T0
+   T=64: 8.192 (n=1); T=256: 13.149 (n=1); T=1024: 20.173 (n=1); T=4096: 30.664 (n=1); T=8192: 38.490 (n=1)
+   slow window T >= 64: p(offset fit) = 0.3040 ; pure power p = 0.3160 ; fixed 1/3: A = 1.8550 C = 1.139 rms 0.256
+   local slopes: 128:0.341, 512:0.309, 2048:0.302, 5793:0.328
+### g0.3_nodisk_T1e-4
+   T=64: 8.729 +- 0.002 (n=2); T=256: 14.805 +- 0.002 (n=2); T=1024: 24.243 +- 0.001 (n=2); T=4096: 39.050 +- 0.026 (n=2); T=8192: 49.013 +- 0.002 (n=2)
+   slow window T >= 64: p(offset fit) = 0.3150 (boot 0.3150 +- 0.0000) ; pure power p = 0.3550 (boot +- 0.0001) ; fixed 1/3: A = 2.4950 C = -1.070 rms 0.171
+   local slopes: 128:0.381, 512:0.356, 2048:0.344, 5793:0.328
+
+## experiment translation (mapping ASSUMED; window and precision REPO)
+overdamped_saddle_node: ratio D(3T)/D(T) = 1.4422 ; dD if short pulse in window 0.155-0.398 as ; if long pulse in window 0.107-0.276 as ; span 0.107-0.398 as ; at sigma_diff = 0.2 as: 0.54-1.99 sigma ; sigma needed for 3 sigma: 0.036-0.133 as, 5 sigma: 0.021-0.080 as
+inertial_saddle_node: ratio D(3T)/D(T) = 1.2457 ; dD if short pulse in window 0.086-0.221 as ; if long pulse in window 0.069-0.178 as ; span 0.069-0.221 as ; at sigma_diff = 0.2 as: 0.35-1.11 sigma ; sigma needed for 3 sigma: 0.023-0.074 as, 5 sigma: 0.014-0.044 as
+lever arm x3: ratio 1.442 ; dD (short in window) 0.155-0.398 as ; at 0.2 as: 0.77-1.99 sigma
+lever arm x5: ratio 1.710 ; dD (short in window) 0.248-0.639 as ; at 0.2 as: 1.24-3.19 sigma
+lever arm x10: ratio 2.154 ; dD (short in window) 0.404-1.039 as ; at 0.2 as: 2.02-5.19 sigma
+time zero = ramp start instead of threshold: extra linear term (2/3) kappa (600-200) as = 267 kappa as
+FITTED (slow-window reading): D(200 as) = 0.35 as -> hbar/mu = 0.0043 as (mu = 1.55e+05 eV), T_c = 0.076 as, T_r/T_c = 2629 (slow regime)
+FITTED (slow-window reading): D(200 as) = 0.90 as -> hbar/mu = 0.0175 as (mu = 3.75e+04 eV), T_c = 0.314 as, T_r/T_c = 638 (slow regime)
+  actual uniform curve at that scale: D(200)=0.3660 as, D(600)=0.5236 as, ratio=1.4307, dD=0.1576 as
+  actual uniform curve at that scale: D(200)=0.9502 as, D(600)=1.3606 as, ratio=1.4318, dD=0.4103 as
+FITTED (static-window reading): D(0)=0.35 as -> hbar/mu=0.117 as (mu=5.62e+03 eV), T_c=2.09 as; D(200)=3.38 as, D(600)=4.88 as, ratio=1.443, dD=1.50 as; D(1000)=5.77 as
+FITTED (static-window reading): D(0)=0.90 as -> hbar/mu=0.301 as (mu=2.18e+03 eV), T_c=5.39 as; D(200)=6.28 as, D(600)=9.15 as, ratio=1.458, dD=2.87 as; D(1000)=10.86 as
