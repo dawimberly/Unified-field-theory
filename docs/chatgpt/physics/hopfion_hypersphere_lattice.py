@@ -236,7 +236,7 @@ def classify(m, ax):
         if best is None or c > best[1]: best = (order, c)
     return best
 
-LATS = ['24cell', '600cell', 'orb600', 'orb1440', 'orb7200', 'rand600', 'rand2400', 'rand9600']
+LATS = ['24cell', '600cell', 'rand600', 'rand2400', 'rand9600']   # symmetric orbit sets: see land_orb (stage landscape_orb)
 
 def stage_lattices(f):
     for nm in LATS:
@@ -366,6 +366,22 @@ def stage_flow(f):
             res[f"{nm}_R{R}"] = hist
     json.dump(res, open(f"{OUT}/flow_{'_'.join(names)}.json", 'w'))
 
+
+def stage_landscape_orb(f):
+    """landscape on exactly right-2I-symmetric refinements (symmetrised hull graph)."""
+    ms = fib_s2(1500); ax = axes(build('600cell'))
+    names = sys.argv[2].split(',') if len(sys.argv) > 2 else ['orb600', 'orb1440', 'orb7200']
+    for nm in names:
+        t0 = time.time(); L = build(nm); L.calibrate(1.0); El = landscape(L, ms); Et = El.sum(1)
+        hp = harmonic_power(ms, Et); mins = local_minima(ms, Et); kinds = {}
+        for k in mins:
+            o, c = classify(ms[k], ax); kinds[(o, round(c, 2))] = kinds.get((o, round(c, 2)), 0) + 1
+        Ea = {o: L.w2 * L.raw(L.hopf(v))[0] + L.w4 * L.raw(L.hopf(v))[1] for o, v in ax}
+        f.write(f"[{nm}] N={L.N} edges={len(L.E)} tris={len(L.T)} (right-2I-symmetrised hull graph) R=1: E2 range {np.ptp(El[:,0]):.2e}; "
+                f"E4 range {np.ptp(El[:,1]):.4f}; rel anisotropy {np.ptp(Et)/Et.mean():.3e}; "
+                f"E at axes {{{', '.join(f'{o}-fold: {e:.4f}' for o, e in sorted(Ea.items()))}}}; minima {len(mins)} {kinds}\n    harmonic power: "
+                + ' '.join(f"{l}:{p:.1e}" for l, p in hp) + f"  ({time.time()-t0:.0f}s)\n"); f.flush()
+
 def rigid_track(L, ms_grid, Egrid, Hs, nth=360, cycles=1):
     """quasi-static rigid-knot model: axis m on S^2 in landscape E(m) (exact Hopf map at each m)
     plus -H m.e(theta), e rotating in the x-z plane.  Local-minimum tracking by projected descent."""
@@ -400,12 +416,14 @@ def rigid_track(L, ms_grid, Egrid, Hs, nth=360, cycles=1):
 
 def stage_rigid_ramp(f):
     d = json.load(open(f"{OUT}/landscape.json")); res = {}
-    for nm in ['24cell', '600cell', 'rand2400']:
+    names = sys.argv[2].split(',') if len(sys.argv) > 2 else ['24cell', '600cell']
+    nth = int(sys.argv[3]) if len(sys.argv) > 3 else 180
+    for nm in names:
         L = build(nm); L.calibrate(1.0)
         Et = np.array(d['res'][nm]['E2']) + np.array(d['res'][nm]['E4'])
         dE = Et.max() - Et.min()
         Hs = [x * dE for x in (0.3, 1, 3, 30)]
-        tr = rigid_track(L, None, None, Hs, nth=180)
+        tr = rigid_track(L, None, None, Hs, nth=nth)
         for H, (th, M) in tr.items():
             phi = np.unwrap(np.arctan2(M[:, 2], M[:, 0]))
             dphi = np.abs(np.diff(phi)); dth = np.abs(np.diff(th)).max()
@@ -417,7 +435,7 @@ def stage_rigid_ramp(f):
                     f"max fwd/back hysteresis {hyst:.1f} deg; out-of-plane |m_y| max {np.abs(M[:,1]).max():.3f}\n")
             res[f"{nm}_{H/dE:.1f}"] = dict(th=th.tolist(), phi=phi.tolist())
         f.flush()
-    json.dump(res, open(f"{OUT}/rigid_ramp.json", 'w'))
+    json.dump(res, open(f"{OUT}/rigid_ramp_{'_'.join(names)}.json", 'w'))
 
 def stage_field_ramp(f):
     res = {}
@@ -450,21 +468,26 @@ def stage_plots(f):
     d = json.load(open(f"{OUT}/landscape.json")); ms = np.array(d['ms'])
     fig, axs = plt.subplots(1, 4, figsize=(18, 4.2))
     th = np.degrees(np.arccos(ms[:, 2])); ph = np.degrees(np.arctan2(ms[:, 1], ms[:, 0]))
-    for ax, nm in zip(axs, ['24cell', '600cell', 'rand600', 'rand9600']):
+    for ax, nm in zip(axs, ['24cell', '600cell', 'rand2400', 'rand9600']):
         E = np.array(d['res'][nm]['E2']) + np.array(d['res'][nm]['E4'])
         sc = ax.scatter(ph, 90 - th, c=E - E.mean(), s=6, cmap='coolwarm')
         plt.colorbar(sc, ax=ax); ax.set_title(f"{nm}: E(m)-<E>, rigid Hopf, R=1")
         ax.set_xlabel('axis longitude (deg)'); ax.set_ylabel('axis latitude (deg)')
     fig.tight_layout(); p1 = f"{OUT}/hopfion_hypersphere_landscape.png"; fig.savefig(p1, dpi=110)
-    if os.path.exists(f"{OUT}/rigid_ramp.json"):
-        r = json.load(open(f"{OUT}/rigid_ramp.json"))
+    import glob
+    r = {}
+    for fn in glob.glob(f"{OUT}/rigid_ramp_*.json"): r.update(json.load(open(fn)))
+    if r:
         fig, axs = plt.subplots(1, 3, figsize=(16, 4.2))
         for ax, nm in zip(axs, ['24cell', '600cell', 'rand2400']):
             for k, v in r.items():
                 if k.startswith(nm + '_'):
                     t = np.degrees(np.array(v['th'])); p = np.degrees(np.array(v['phi']))
-                    ax.plot(t, p - t, lw=1, label='H/dE=' + k.split('_')[1])
-            ax.set_title(f"{nm}: rigid knot, rotating field (fwd+back)"); ax.set_xlabel('field angle (deg)'); ax.set_ylabel('knot axis lag (deg)'); ax.legend(fontsize=7)
+                    h = len(t) // 2
+                    l, = ax.plot(t[:h], p[:h], lw=1.2, label='H/dE=' + k.split('_')[1] + ' fwd')
+                    ax.plot(t[h:], p[h:], lw=1, ls='--', color=l.get_color())
+            ax.plot([0, 360], [0, 360], color='k', lw=0.5)
+            ax.set_title(f"{nm}: rigid knot axis vs rotating field (solid fwd, dashed back)", fontsize=9); ax.set_xlabel('field angle (deg)'); ax.set_ylabel('knot axis angle (deg)'); ax.legend(fontsize=7)
         fig.tight_layout(); fig.savefig(f"{OUT}/hopfion_hypersphere_ramp.png", dpi=110)
     if os.path.exists(f"{OUT}/field_ramp.json"):
         r = json.load(open(f"{OUT}/field_ramp.json"))
