@@ -1,4 +1,6 @@
-# PHY-84 partial results (WIP)
+# PHY-84 hopfion_hypersphere_lattice.py results (2026-12-05, America/Chicago). Stage outputs concatenated; units Ward c2=c4=1.
+# Runs for orb7200 (R=1) and rand9600 were still running at write-up; see doc.
+
 == lattices.txt ==
 24cell: N=24 edges=96 triangles=96 degree mean=8.00 min=8 max=8
 600cell: N=120 edges=720 triangles=1200 degree mean=12.00 min=12 max=12
@@ -13,6 +15,35 @@ rand9600: N=9600 edges=65107 triangles=122358 degree mean=13.56 min=12 max=22
 600cell: Hopf map n=q m q* with m on a 5-fold axis sends 120 vertices to 12 points of S^2 -> 12 great-circle rings of 10 vertices
 CITED: 24-cell discrete Hopf fibration = 4 hexagons; 600-cell = 12 decagons
 # stage lattices done in 10.2s
+
+== landscape.txt ==
+[24cell] N=24 R=1  E2 range 8.527e-14 (mean 157.9137, Ward 16pi^2=157.9137); E4 range 3.068e+02; total rel. anisotropy 9.715e-01
+    harmonic power by l (l=1..10): 1:1.3e-03 2:3.5e-03 3:4.7e-03 4:8.3e+01 5:9.3e-03 6:9.8e+00 7:1.5e-02 8:2.3e-02 9:2.1e-02 10:3.2e-02
+    E at 2-fold axis = 518.373933
+    E at 3-fold axis = 211.315191
+    grid local minima: 8; nearest symmetry axis (order, |cos|): {(3, np.float64(1.0)): 8}
+    E min 211.357628  max 518.171501  barrier scale dE=3.0681e+02
+[600cell] N=120 R=1  E2 range 1.137e-13 (mean 157.9137, Ward 16pi^2=157.9137); E4 range 5.646e+00; total rel. anisotropy 1.788e-02
+    harmonic power by l (l=1..10): 1:9.1e-06 2:2.3e-05 3:2.7e-05 4:4.7e-05 5:5.2e-05 6:1.5e+00 7:8.3e-05 8:1.2e-04 9:1.2e-04 10:1.6e-04
+    E at 2-fold axis = 314.692302
+    E at 3-fold axis = 313.809530
+    E at 5-fold axis = 319.459269
+    grid local minima: 20; nearest symmetry axis (order, |cos|): {(3, np.float64(1.0)): 20}
+    E min 313.811788  max 319.458288  barrier scale dE=5.6465e+00
+[rand600] N=600 R=1  E2 range 3.293e+00 (mean 157.9136, Ward 16pi^2=157.9137); E4 range 8.254e+00; total rel. anisotropy 3.429e-02
+    harmonic power by l (l=1..10): 1:4.4e-05 2:2.8e+00 3:1.5e-04 4:3.3e-01 5:3.0e-04 6:5.6e-02 7:4.8e-04 8:7.2e-04 9:6.8e-04 10:1.0e-03
+[rand2400] N=2400 R=1  E2 range 2.289e+00 (mean 157.9136, Ward 16pi^2=157.9137); E4 range 3.775e+00; total rel. anisotropy 1.873e-02
+    harmonic power by l (l=1..10): 1:2.7e-05 2:1.6e+00 3:8.2e-05 4:7.7e-02 5:1.6e-04 6:1.2e-02 7:2.5e-04 8:3.7e-04 9:3.5e-04 10:5.1e-04
+[rand9600] N=9600 R=1  E2 range 9.696e-01 (mean 157.9137, Ward 16pi^2=157.9137); E4 range 2.246e+00; total rel. anisotropy 9.996e-03
+    harmonic power by l (l=1..10): 1:1.0e-05 2:8.8e-01 3:3.8e-05 4:2.3e-02 5:7.5e-05 6:2.0e-03 7:1.2e-04 8:1.9e-04 9:1.7e-04 10:2.5e-04
+# stage landscape done in 95.2s
+
+== landscape_orb.txt ==
+[orb600] N=600 edges=6000 tris=18000 (right-2I-symmetrised hull graph) R=1: E2 range 1.42e-13; E4 range 1.4185; rel anisotropy 4.491e-03; E at axes {2-fold: 316.1125, 3-fold: 316.3344, 5-fold: 314.9147}; minima 12 {(2, np.float64(1.0)): 11, (5, np.float64(1.0)): 1}
+    harmonic power: 1:4.7e-06 2:2.4e-05 3:1.7e-05 4:4.1e-05 5:3.3e-05 6:3.8e-01 7:5.3e-05 8:9.0e-05 9:7.6e-05 10:1.2e-04  (5s)
+[orb1440] N=1440 edges=18000 tris=65280 (right-2I-symmetrised hull graph) R=1: E2 range 4.26e-13; E4 range 1.8098; rel anisotropy 5.730e-03; E at axes {2-fold: 315.4635, 3-fold: 315.1804, 5-fold: 316.9917}; minima 20 {(3, np.float64(1.0)): 20}
+    harmonic power: 1:6.0e-06 2:3.0e-05 3:2.1e-05 4:5.2e-05 5:4.2e-05 6:4.9e-01 7:6.7e-05 8:1.1e-04 9:9.7e-05 10:1.6e-04  (10s)
+
 == hessian.txt ==
 [24cell] R=0.500: m=3-fold: lowest eigs [-53.402 -53.402 -23.913 -23.913 -23.913 -23.913]; #neg=13 #zero=3 | m=generic: lowest eigs [-87.706 -87.706 -66.847 -66.847 -66.847 -66.847]; #neg=31 #zero=0
 [24cell] R=1.000: m=3-fold: lowest eigs [-26.701 -26.701 -17.673 -17.673 -17.673 -14.834]; #neg=13 #zero=3 | m=generic: lowest eigs [-43.853 -43.853 -35.884 -35.884 -35.884 -35.884]; #neg=31 #zero=0
@@ -25,6 +56,7 @@ CITED: 24-cell discrete Hopf fibration = 4 hexagons; 600-cell = 12 decagons
 [600cell] R=2.000: m=3-fold: lowest eigs [-2.509 -2.509 -2.509 -1.369 -1.369 -1.369]; #neg=20 #zero=3 | m=generic: lowest eigs [-2.577 -2.577 -2.577 -1.401 -1.401 -1.401]; #neg=24 #zero=0
 [600cell] R=3.000: m=3-fold: lowest eigs [-2.885 -2.885 -2.885 -1.706 -1.706 -1.706]; #neg=15 #zero=3 | m=generic: lowest eigs [-2.925 -2.925 -2.925 -1.725 -1.725 -1.725]; #neg=16 #zero=3
 # stage hessian done in 6.1s
+
 == hessian_refine.txt ==
 [600cell] N=120 R=0.5: |proj grad|max/w2=2.98e-14; lowest eigs/w2 [-73.864 -73.864 -73.864 -65.913]; #neg=147 of 240
 [600cell] N=120 R=1.0: |proj grad|max/w2=5.60e-15; lowest eigs/w2 [-13.362 -13.362 -13.362 -12.227]; #neg=114 of 240
@@ -34,6 +66,7 @@ CITED: 24-cell discrete Hopf fibration = 4 hexagons; 600-cell = 12 decagons
 [rand600] N=600 R=1.0: |proj grad|max/w2=1.00e+01; lowest eigs/w2 [-13.67  -10.2    -9.956  -9.751]; #neg=52 of 1200
 [orb1440] N=1440 R=0.5: |proj grad|max/w2=3.88e+01; lowest eigs/w2 [-98.153 -98.153 -96.512 -96.512]; #neg=249 of 2880
 [orb1440] N=1440 R=1.0: |proj grad|max/w2=1.19e+01; lowest eigs/w2 [-12.883 -12.883 -12.371 -12.371]; #neg=162 of 2880
+
 == flow_24cell,600cell,orb600,rand600_0.5,1.0,2.0.txt ==
 [24cell] N=24 R=0.5: E_Hopf=185.760 (Ward 394.784) -> E=0.000 after 572 steps, A=0.000: UNWOUND (A<0.2)
 [24cell] N=24 R=1.0: E_Hopf=211.315 (Ward 315.827) -> E=0.000 after 692 steps, A=0.000: UNWOUND (A<0.2)
@@ -48,17 +81,19 @@ CITED: 24-cell discrete Hopf fibration = 4 hexagons; 600-cell = 12 decagons
 [rand600] N=600 R=1.0: E_Hopf=315.359 (Ward 315.827) -> E=0.000 after 29999 steps, A=0.036: UNWOUND (A<0.2)
 [rand600] N=600 R=2.0: E_Hopf=395.060 (Ward 394.784) -> E=0.000 after 29999 steps, A=0.035: UNWOUND (A<0.2)
 # stage flow done in 444.7s
+
 == flow_orb1440,rand2400_0.5,1.0.txt ==
 [orb1440] N=1440 R=0.5: E_Hopf=392.277 (Ward 394.784) -> E=0.000 after 29999 steps, A=0.000: UNWOUND (A<0.2)
 [orb1440] N=1440 R=1.0: E_Hopf=314.572 (Ward 315.827) -> E=0.000 after 29999 steps, A=0.000: UNWOUND (A<0.2)
 [rand2400] N=2400 R=0.5: E_Hopf=396.786 (Ward 394.784) -> E=0.000 after 29999 steps, A=0.020: UNWOUND (A<0.2)
+[rand2400] N=2400 R=1.0: E_Hopf=317.012 (Ward 315.827) -> E=0.000 after 29999 steps, A=0.021: UNWOUND (A<0.2)
+# stage flow done in 943.9s
+
 == flow_orb7200_0.5,1.0.txt ==
+[orb7200] N=7200 R=0.5: E_Hopf=402.442 (Ward 394.784) -> E=268.348 after 29999 steps, A=0.987: Hopf-like local minimum kept
+
 == flow_rand9600_0.5,1.0.txt ==
-== landscape_orb.txt ==
-[orb600] N=600 edges=6000 tris=18000 (right-2I-symmetrised hull graph) R=1: E2 range 1.42e-13; E4 range 1.4185; rel anisotropy 4.491e-03; E at axes {2-fold: 316.1125, 3-fold: 316.3344, 5-fold: 314.9147}; minima 12 {(2, np.float64(1.0)): 11, (5, np.float64(1.0)): 1}
-    harmonic power: 1:4.7e-06 2:2.4e-05 3:1.7e-05 4:4.1e-05 5:3.3e-05 6:3.8e-01 7:5.3e-05 8:9.0e-05 9:7.6e-05 10:1.2e-04  (5s)
-[orb1440] N=1440 edges=18000 tris=65280 (right-2I-symmetrised hull graph) R=1: E2 range 4.26e-13; E4 range 1.8098; rel anisotropy 5.730e-03; E at axes {2-fold: 315.4635, 3-fold: 315.1804, 5-fold: 316.9917}; minima 20 {(3, np.float64(1.0)): 20}
-    harmonic power: 1:6.0e-06 2:3.0e-05 3:2.1e-05 4:5.2e-05 5:4.2e-05 6:4.9e-01 7:6.7e-05 8:1.1e-04 9:9.7e-05 10:1.6e-04  (10s)
+
 == rigid_ramp_24cell,600cell.txt ==
 [24cell] H/dE=0.3: jumps (step>5x drive step) fwd+back = 1; max lag 179.7 deg; max fwd/back hysteresis 40.5 deg; out-of-plane |m_y| max 0.635
 [24cell] H/dE=1.0: jumps (step>5x drive step) fwd+back = 7; max lag 37.9 deg; max fwd/back hysteresis 67.9 deg; out-of-plane |m_y| max 0.569
@@ -69,15 +104,31 @@ CITED: 24-cell discrete Hopf fibration = 4 hexagons; 600-cell = 12 decagons
 [600cell] H/dE=3.0: jumps (step>5x drive step) fwd+back = 13; max lag 49.0 deg; max fwd/back hysteresis 52.9 deg; out-of-plane |m_y| max 0.402
 [600cell] H/dE=30.0: jumps (step>5x drive step) fwd+back = 0; max lag 4.8 deg; max fwd/back hysteresis 0.0 deg; out-of-plane |m_y| max 0.000
 # stage rigid_ramp done in 41.4s
+
 == rigid_ramp_rand2400_72.txt ==
 [rand2400] H/dE=0.3: jumps (step>5x drive step) fwd+back = 0; max lag 177.9 deg; max fwd/back hysteresis 0.0 deg; out-of-plane |m_y| max 0.019
 [rand2400] H/dE=1.0: jumps (step>5x drive step) fwd+back = 3; max lag 176.5 deg; max fwd/back hysteresis 482.6 deg; out-of-plane |m_y| max 0.063
 [rand2400] H/dE=3.0: jumps (step>5x drive step) fwd+back = 0; max lag 20.0 deg; max fwd/back hysteresis 0.0 deg; out-of-plane |m_y| max 0.026
 [rand2400] H/dE=30.0: jumps (step>5x drive step) fwd+back = 0; max lag 2.0 deg; max fwd/back hysteresis 0.0 deg; out-of-plane |m_y| max 0.003
 # stage rigid_ramp done in 183.2s
+
 == field_ramp.txt ==
 [24cell] R=1.0 full-field ramp H=3.068e+02 (H/dE=1.0): A range 0.835..1.000; max step 52.0 deg vs drive step 4.0; jumps>5x 2; final total phi 360 deg
 [24cell] R=1.0 full-field ramp H=3.068e+03 (H/dE=10.0): A range 1.000..1.000; max step 12.7 deg vs drive step 4.0; jumps>5x 0; final total phi 360 deg
 [600cell] R=1.0 full-field ramp H=5.646e+00 (H/dE=1.0): A range 0.012..1.000; max step 4.0 deg vs drive step 4.0; jumps>5x 0; final total phi 360 deg
 [600cell] R=1.0 full-field ramp H=5.646e+01 (H/dE=10.0): A range 0.114..1.000; max step 7.2 deg vs drive step 4.0; jumps>5x 0; final total phi 360 deg
 # stage field_ramp done in 72.8s
+
+== rigid-ramp jump list (field angle deg, jump deg) ==
+24cell_0.3 [(0, 40.7)]
+24cell_1.0 [(0, 39.9), (97, 65.6), (187, 64.7), (278, 63.4), (263, -65.6), (173, -64.7), (82, -63.4)]
+24cell_3.0 [(0, 31.1), (99, 60.3), (189, 60.2), (280, 60.1), (261, -60.3), (171, -60.2), (80, -60.1)]
+24cell_30.0 []
+600cell_0.3 [(0, 20.2)]
+600cell_1.0 [(0, 18.5), (231, -41.4), (129, 41.4)]
+600cell_3.0 [(0, 13.8), (84, 53.1), (129, 48.1), (183, 24.6), (265, 53.0), (308, 35.8), (310, 14.6), (276, -53.1), (231, -48.1), (177, -24.6), (95, -53.0), (52, -35.8), (50, -14.6)]
+600cell_30.0 []
+rand2400_0.3 []
+rand2400_1.0 [(51, 122.1), (233, 121.6), (66, 127.5)]
+rand2400_3.0 []
+rand2400_30.0 []
