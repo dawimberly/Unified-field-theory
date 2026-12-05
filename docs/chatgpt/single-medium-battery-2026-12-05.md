@@ -61,9 +61,35 @@ The density ρ enters only through gρ = μ in the mean-field tests. The gas par
    - m: the magnetization.
    - A Coulomb phase would show m → 0, A_T(k → 0) finite and flat (A_T(k₂)/A_T(k₁) ≈ 1), and A_L = 0.
 
-   MC_TABLE_PLACEHOLDER
+   
+| L | K | supp | acc | m | nh | A_T(k₁) | A_T(k₂) | A_L(k₁) | ratio | e²_eff |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 8 | 0.05 | 1 | 0.75 | 0.245 | 0.0 | 0.00949 | 0.02276 | ~0 | 2.40 | 0.375 |
+| 8 | 0.20 | 1 | 0.73 | 0.288 | 0.0 | 0.00745 | 0.01802 | ~0 | 2.42 | 0.294 |
+| 8 | 0.40 | 1 | 0.70 | 0.376 | 0.0 | 0.00445 | 0.01168 | ~0 | 2.63 | 0.176 |
+| 8 | 0.60 | 1 | 0.65 | 0.484 | 0.0 | 0.00231 | 0.00650 | ~0 | 2.81 | 0.091 |
+| 8 | 0.80 | 1 | 0.59 | 0.610 | 0.0 | 0.00100 | 0.00282 | ~0 | 2.84 | 0.039 |
+| 8 | 1.00 | 1 | 0.52 | 0.711 | 0.0 | 0.00039 | 0.00115 | ~0 | 2.99 | 0.015 |
+| 8 | 1.30 | 1 | 0.45 | 0.796 | 0.0 | 0.00015 | 0.00043 | ~0 | 2.92 | 0.006 |
+| 8 | 1.60 | 1 | 0.40 | 0.841 | 0.0 | 0.00008 | 0.00023 | ~0 | 2.84 | 0.003 |
+| 12 | 0.05 | 1 | 0.75 | 0.216 | 0.0 | 0.00539 | 0.01532 | ~0 | 2.84 | 0.213 |
+| 12 | 0.20 | 1 | 0.73 | 0.265 | 0.0 | 0.00413 | 0.01136 | ~0 | 2.75 | 0.163 |
+| 12 | 0.40 | 1 | 0.70 | 0.344 | 0.0 | 0.00253 | 0.00735 | ~0 | 2.90 | 0.100 |
+| 12 | 0.60 | 1 | 0.65 | 0.465 | 0.0 | 0.00121 | 0.00386 | ~0 | 3.20 | 0.048 |
+| 12 | 0.80 | 1 | 0.59 | 0.595 | 0.0 | 0.00050 | 0.00160 | ~0 | 3.22 | 0.020 |
+| 12 | 1.00 | 1 | 0.52 | 0.698 | 0.0 | 0.00020 | 0.00066 | ~0 | 3.26 | 0.008 |
+| 12 | 1.30 | 1 | 0.45 | 0.786 | 0.0 | 0.00008 | 0.00026 | ~0 | 3.27 | 0.003 |
+| 12 | 1.60 | 1 | 0.40 | 0.834 | 0.0 | 0.00004 | 0.00014 | ~0 | 3.28 | 0.002 |
+| 16 | 0.05 | 1 | 0.75 | 0.196 | 0.0 | 0.00407 | 0.01101 | ~0 | 2.71 | 0.161 |
+| 16 | 0.40 | 1 | 0.70 | 0.333 | 0.0 | 0.00157 | 0.00487 | ~0 | 3.10 | 0.062 |
+| 16 | 0.80 | 1 | 0.59 | 0.587 | 0.0 | 0.00030 | 0.00103 | ~0 | 3.46 | 0.012 |
+| 16 | 1.60 | 1 | 0.40 | 0.830 | 0.0 | 0.00002 | 0.00009 | ~0 | 3.57 | 0.001 |
+| 12 | 0.20 | 0 | 0.92 | 0.028 | 528.1 | 0.05362 | 0.05234 | 0.0546 | 0.98 | 2.117 |
+| 12 | 1.00 | 0 | 0.53 | 0.692 | 3.8 | 0.00059 | 0.00102 | 0.000383 | 1.74 | 0.023 |
 
-   With hedgehogs suppressed, the arrow stays **ordered at every coupling, down to K = 0.05**. The flux correlator falls toward zero like k² (Higgs-like), not flat, so there is no Coulomb phase. With hedgehogs allowed, the disordered phase has A_L ≠ 0: monopoles proliferate and there is again no photon. This matches the published result (CITED MV §III: "with full hedgehog suppression on the simple cubic lattice an ordered phase was found even at zero spin coupling"). MV could get a disordered photon phase P* only by adding structure: a **decorated** lattice plus allowing isolated neutral hedgehog pairs. That is extra engineering, not this medium.
+12 000 Metropolis sweeps after 4 000 thermalization, measurements every 5 sweeps, jackknife errors in the results file. A_L with suppression is numerically zero (≲ 10⁻³²). Finite-size check at the weakest coupling: m(K = 0.05) = 0.245, 0.216, 0.196 at L = 8, 12, 16, so m√N grows (5.55, 8.98, 12.54) instead of staying flat as a disordered paramagnet would. The ratio A_T(k₂)/A_T(k₁) moves toward 4 as L or K increases (3.57 at L = 16, K = 1.60), the Higgs/gradient scaling, not the Coulomb value 1.
+
+   The scan finished in full (L = 8 and 12 at every K, L = 16 at K = 0.05, 0.40, 0.80, 1.60, plus two unsuppressed controls). With hedgehogs suppressed, the arrow stays **ordered at every coupling, down to K = 0.05**. The flux correlator falls toward zero like k² (Higgs-like), not flat, so there is no Coulomb phase. With hedgehogs allowed, the disordered phase has A_L ≠ 0: monopoles proliferate and there is again no photon. This matches the published result (CITED MV §III: "with full hedgehog suppression on the simple cubic lattice an ordered phase was found even at zero spin coupling"). MV could get a disordered photon phase P* only by adding structure: a **decorated** lattice plus allowing isolated neutral hedgehog pairs. That is extra engineering, not this medium.
 6. **Photon speed vs sound/stiffness:** not applicable, since there is no photon. Even in an engineered Coulomb phase, the photon speed would be set by the spin-sector stiffness ratio, not by c_s. In this medium the spin sector is quadratic (ferromagnetic, first order in time), so no Lorentz-like photon speed is inherited (DERIVED). Our 3D Euclidean lattice is a proxy. A 3+1D (4D Euclidean) run was not done (UNVERIFIED), but points 1–3 do not depend on it.
 
 ### 3b. Spin ½: does T-symmetry force θ = π or the fermionic Finkelstein–Rubinstein sign? Can a hopfion bind a monopole? → **FAIL (forced bosonic)**
