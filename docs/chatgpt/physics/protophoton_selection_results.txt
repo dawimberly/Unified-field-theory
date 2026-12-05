@@ -1,0 +1,35 @@
+== A. driven sources on the Yee/Maxwell lattice (lam=16 cells, R=20, s=1.5) ==
+source                      E1        M1        E2        M2      l>=3    <m>mp   <m>dir       P/j2
+dipole_z_a0           1.00e+00  1.43e-10  4.31e-09  2.48e-13  3.70e-05  +0.0000  +0.0000  4.357e-01  c00E=5.0e-09 Pdir/Pmp=191.1
+rotating_dipole_a0    1.00e+00  1.45e-10  4.82e-09  1.57e-07  4.29e-05  +0.9998  +0.9993  4.441e-01  c00E=3.5e-09 Pdir/Pmp=198.5
+current_loop_a0       1.21e-10  1.00e+00  1.19e-13  4.98e-09  5.23e-05  +0.0000  -0.0000  1.578e-01  c00E=1.9e-18 Pdir/Pmp=206.8
+linear_quadrupole_a2  2.43e-12  5.97e-16  1.00e+00  2.75e-11  4.99e-04  -0.0000  -0.0000  1.223e-01  c00E=3.6e-05 Pdir/Pmp=204.1
+breathing_a0          1.72e-12  2.52e-16  6.77e-06  1.16e-14  1.00e+00  +0.0000  -0.0000  2.432e-07  c00E=1.6e-07 Pdir/Pmp=191.2
+dipole_z_a0_lam24     1.00e+00  1.31e-08  2.14e-08  2.03e-10  5.27e-06  +0.0000  +0.0000  2.348e-01  c00E=7.4e-09 Pdir/Pmp=194.5
+rotating_dipole_a0_lam24  1.00e+00  1.34e-08  2.08e-08  4.76e-08  5.96e-06  +0.9999  +0.9996  2.377e-01  c00E=4.7e-09 Pdir/Pmp=199.4
+breathing_a0_lam24    3.76e-09  5.42e-13  6.41e-07  1.41e-13  1.00e+00  +0.0000  -0.0000  1.139e-08  c00E=2.7e-08 Pdir/Pmp=196.5
+breathing_a0_lam32    8.62e-08  2.86e-12  1.37e-07  6.10e-13  1.00e+00  -0.0000  -0.0000  1.218e-09  c00E=1.1e-08 Pdir/Pmp=199.6
+breathing lam=16: (P/j2)/(P/j2 of z-dipole lam16 or same lam) = 5.58e-07; k*h=0.395; l=4 share 1.000
+breathing lam=24: (P/j2)/(P/j2 of z-dipole lam16 or same lam) = 4.85e-08; k*h=0.262; l=4 share 1.000
+breathing lam=32: (P/j2)/(P/j2 of z-dipole lam16 or same lam) = 2.80e-09; k*h=0.197; l=4 share 1.000
+
+== B. displaced z-dipole: non-E1 power vs ka ==
+ka=0.197  nonE1/E1=1.5102e-02  M1/E1=9.3686e-03  l2/E1=5.6875e-03  (nonE1/E1)/(ka)^2=0.3879
+ka=0.395  nonE1/E1=6.2092e-02  M1/E1=3.8365e-02  l2/E1=2.3510e-02  (nonE1/E1)/(ka)^2=0.3987
+ka=0.789  nonE1/E1=2.8060e-01  M1/E1=1.6940e-01  l2/E1=1.0766e-01  (nonE1/E1)/(ka)^2=0.4505
+ka=1.184  nonE1/E1=7.9154e-01  M1/E1=4.5796e-01  l2/E1=3.0988e-01  (nonE1/E1)/(ka)^2=0.5648
+ka=1.578  nonE1/E1=2.0496e+00  M1/E1=1.1083e+00  l2/E1=8.2326e-01  (nonE1/E1)/(ka)^2=0.8226
+ka=2.368  nonE1/E1=3.0610e+01  M1/E1=1.2774e+01  l2/E1=1.2944e+01  (nonE1/E1)/(ka)^2=5.4600
+fit (3 smallest ka): nonE1/E1 ~ 0.4549 * (ka)^2.108
+hydrogen Ly-alpha: k*a0 = 2.7350e-03, (k*a0)^2 = 7.480e-06; displaced-dipole coefficient x (ka0)^2 = 2.90e-06 (illustrative scale only)
+
+== C. hydrogen rates (CITED, fetched 2026-12-04) ==
+A(2p1/2->1s, E1)=6.2648e+08/s  A(2s->1s, M1 one-photon)=2.495e-06/s  A(2s->1s, 2 photons)=8.2284/s
+ratios: 2gamma/E1 = 1.31e-08;  M1/E1 = 3.98e-15;  2s lifetime (2-photon only) = 0.1215 s vs 2p 1.596 ns
+
+== D. knot release (spectral free Maxwell, E=0 start) ==
+hopf_link_Lk+1   intA.B/(2Phi^2)=+1.0000  H_EM=+1.0000  N+-N-=+1.0000  N_tot=6.221 Phi^2  net fraction=+0.1608  Jz=0 (E=0)
+hopf_link_Lk-1   intA.B/(2Phi^2)=-1.0000  H_EM=-1.0000  N+-N-=-1.0000  N_tot=6.221 Phi^2  net fraction=-0.1608  Jz=0 (E=0)
+unlinked_Lk0     intA.B/(2Phi^2)=-0.0514  H_EM=-0.0514  N+-N-=-0.0514  N_tot=4.259 Phi^2  net fraction=-0.0121  Jz=0 (E=0)
+single_ring      intA.B/(2Phi^2)=+0.0000  H_EM=+0.0000  N+-N-=+0.0000  N_tot=3.110 Phi^2  net fraction=+0.0000  Jz=0 (E=0)
+quantised flux Phi0^2 = pi/alpha = 430.51: net helicity per link = 430.5 hbar, photons in this geometry = 2678; one net unit per link would need alpha = pi
