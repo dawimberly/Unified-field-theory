@@ -679,7 +679,7 @@ def stage_tiltrate(label, js, nsteps=1500, delta=1e-3):
 
 
 # ---------------- ramped dynamics through the tilt (reorientation) instability ----------------
-TILT_J0 = 33                 # start state: untilted branch, F = 0.6112 (grid A), ASSUMED start point
+TILT_J0 = 18                 # start state: untilted branch, F = 0.2551 (grid A), below the tilt threshold (ASSUMED start)
 TILT_DF = 0.2                # ramp rate v = TILT_DF / T_r (ASSUMED reference sweep)
 TILT_SIGMA = 1e-4            # ASSUMED additive tangent noise floor per unit sqrt(time)
 TILT_LEVELS = (0.05, 0.2)    # |Z_c| levels (ring centroid off the z = 0 plane) that define the jump
@@ -891,70 +891,87 @@ def stage_report():
         pu = np.interp(f, F[un], P[un]); pt = np.interp(f, Ft, Pt)
         eu = np.interp(pu, P[un], E0u) - f * pu; et = np.interp(pt, Pt, E0t) - f * pt
         say(f"  E_F at F={f:.2f}: untilted {eu:.3f}, tilted {et:.3f}, tilted - untilted = {et-eu:+.3f}")
-    # tilt rates
-    fits = {}
+    # tilt-sector stability: superseded first-order 'tiltrate' (kept for the record) and inertial 'udgrowth'
     for lab in ("A", "Bu"):
         fn = f"{OUT}/tiltrate_{lab}.json"
+        if os.path.exists(fn):
+            tr = sorted(load(f"tiltrate_{lab}.json"), key=lambda o: o["F"])
+            say(f"[SUPERSEDED tiltrate {lab}] first-order decay of a seeded z-shift (misses the unstable tilt mode): "
+                + ", ".join(f"F={o['F']:.4f}:{o['rate']:+.5f}" for o in tr))
+    fits = {}
+    for lab in ("A", "Bu"):
+        fn = f"{OUT}/udgrowth_{lab}.json"
         if not os.path.exists(fn):
             continue
-        tr = sorted(load(f"tiltrate_{lab}.json"), key=lambda o: o["F"])
-        Fr = np.array([o["F"] for o in tr]); lr = np.array([o["rate"] for o in tr])
-        say(f"[tilt-sector rate {lab}] (gradient flow metric G; >0 stable)")
-        for o in tr:
-            say(f"    F={o['F']:.5f} rate={o['rate']:.6f} Xdrift={o['Xdrift']:.1e}")
-        if len(Fr) >= 3:
-            a, b = np.polyfit(Fr[-3:], lr[-3:], 1); Fp_lin = -b / a
-            a2, b2 = np.polyfit(Fr[-3:], lr[-3:] ** 2, 1); Fp_sq = -b2 / a2
-            say(f"  linear fit (last 3): F_p={Fp_lin:.4f}; sqrt-form fit (rate^2 linear, last 3): F_p={Fp_sq:.4f}")
-            fits[lab] = dict(lin=Fp_lin, sq=Fp_sq)
-            if len(Fr) >= 4:
+        ug = sorted(load(f"udgrowth_{lab}.json"), key=lambda o: o["F"])
+        say(f"[tilt-sector stability {lab}] inertial growth test; lambda = -(s^2 + eta s) (identity metric)")
+        for o in ug:
+            say(f"    F={o['F']:.5f} unstable={o['unstable']} s={o['s']} lambda={o['lam']} zmax={o['zmax']:.2e}")
+        un_ = [(o["F"], o["lam"]) for o in ug if o["unstable"]]
+        st_ = [o["F"] for o in ug if not o["unstable"]]
+        if len(un_) >= 2:
+            Fu, lu = np.array(un_).T
+            c1, c0 = np.polyfit(Fu, lu, 1); Fp_ = -c0 / c1
+            say(f"  linear fit lambda(F) on {len(Fu)} unstable points: slope {c1:.4f}, F_p = {Fp_:.4f} (FITTED); "
+                f"stable points: {np.round(st_,4).tolist()}")
+            if len(Fu) >= 3:
+                r = lu - np.polyval([c1, c0], Fu)
                 try:
-                    (c, Fp, beta), cov = curve_fit(lambda f, c, Fp, beta: c * np.clip(Fp - f, 1e-9, None) ** beta,
-                                                   Fr, lr, p0=(0.07, Fp_lin, 1.0), maxfev=20000)
+                    (cc, Fpp, beta), cov = curve_fit(lambda f, cc, Fpp, beta: -cc * np.clip(f - Fpp, 1e-9, None) ** beta,
+                                                     Fu, lu, p0=(-c1, Fp_ - 0.01, 1.0), maxfev=20000)
                     sd = np.sqrt(np.diag(cov))
-                    say(f"  free power fit rate = c (F_p - F)^beta: F_p={Fp:.4f}+-{sd[1]:.4f}, beta={beta:.3f}+-{sd[2]:.3f} "
-                        f"(fold: beta=1/2; symmetric pitchfork: beta=1)")
-                    fits[lab].update(pw=Fp, beta=beta, sbeta=sd[2], sFp=sd[1])
+                    say(f"  free power fit lambda = -c (F - F_p)^beta: F_p={Fpp:.4f}+-{sd[1]:.4f} beta={beta:.3f}+-{sd[2]:.3f} "
+                        f"(linear rms residual {np.sqrt((r**2).mean()):.2e})")
+                    fits[lab] = dict(lin=Fp_, pw=Fpp, beta=beta)
                 except Exception as e:
-                    say(f"  power fit failed: {e}")
+                    say(f"  power fit failed: {e}"); fits[lab] = dict(lin=Fp_)
+            else:
+                fits[lab] = dict(lin=Fp_)
     if os.path.exists(f"{OUT}/barrier_Bu.json"):
         for r in load("barrier_Bu.json")["rows"]:
             ra_ = rA[r["src_j"]]
             say(f"[grid B static] F={r['Feff']:.5f}: X_B={r['X']:.4f} vs X_A={ra_['X']:.4f}; M_B={r['M']:.3f} vs M_A={ra_['M']:.3f}; "
                 f"Q={r['Q']:.4f} z={r['z']:.1e} res={r['res']:.1e}")
-    Fp = fits.get("A", {}).get("pw", fits.get("A", {}).get("lin", np.nan))
-    say(f"tilt threshold used for delays: F_p(A) = {Fp:.4f} (FITTED extrapolation of the tilt rate to zero)")
+    Fp = fits.get("A", {}).get("lin", np.nan)
+    say(f"tilt threshold used for delays: F_p(A) = {Fp:.4f} (FITTED: linear lambda(F) extrapolated to zero)")
     # ramps
     fig, axs = plt.subplots(1, 2, figsize=(11, 4.2))
     for k, regime in enumerate(("od", "ud")):
-        recs = [load(os.path.basename(f)) for f in sorted(glob.glob(f"{OUT}/tiltramp_{regime}_A_*.json"))]
-        recs = [r for r in recs if r.get("tag", "") == ""]
-        recs.sort(key=lambda r: r["Tr"])
-        if not recs:
-            continue
-        say(f"[tilt ramp {regime}, grid A, F0={recs[0]['F0']:.4f}, v=0.2/T_r, cap F={TILT_FCAP}, sigma={recs[0]['sigma']}]")
-        for lev in recs[0]["hit"]:
-            Tr, D, Fh = [], [], []
-            for r in recs:
-                h = r["hit"][lev]
-                if h is None:
-                    say(f"    T_r={r['Tr']:g} level {lev}: no jump within run")
-                    continue
-                tp = (Fp - r["F0"]) / r["v"]
-                Tr.append(r["Tr"]); D.append(h[0] - tp); Fh.append(h[1])
-                say(f"    T_r={r['Tr']:g} level |z|>{lev}: t={h[0]:.1f} F_hit={h[1]:.4f} D=t-t(F_p)={h[0]-tp:.1f} Q_end={r['Q_end']:.4f} X_end={r['X_end']:.3f}")
-            Tr, D = np.array(Tr), np.array(D)
-            if len(Tr) >= 3 and np.all(D > 0):
-                pf, sp, A = fit_power(Tr, D)
-                ls = np.diff(np.log(D)) / np.diff(np.log(Tr))
-                say(f"  level {lev}: fitted p = {pf:.3f} +- {sp:.3f} over T_r {Tr.min():g}-{Tr.max():g}; local slopes {np.round(ls,3).tolist()}")
-                axs[k].loglog(Tr, D, "o-", label=f"|z_c|>{lev}: p={pf:.2f}")
-            elif len(Tr):
-                say(f"  level {lev}: some D <= 0 or < 3 points; D={np.round(D,1).tolist()} (no power-law fit)")
-                axs[k].semilogx(Tr, D, "o-", label=f"|z_c|>{lev}")
-        xs = np.logspace(np.log10(20), np.log10(4000), 10)
+        allr = [load(os.path.basename(f)) for f in sorted(glob.glob(f"{OUT}/tiltramp_{regime}_A_*.json"))]
+        tags = sorted({("" if r["sigma"] == TILT_SIGMA else f"sigma={r['sigma']:g}") for r in allr})
+        for tg in tags:
+            recs = [r for r in allr if ("" if r["sigma"] == TILT_SIGMA else f"sigma={r['sigma']:g}") == tg]
+            recs.sort(key=lambda r: r["Tr"])
+            say(f"[tilt ramp {regime}, grid A, F0={recs[0]['F0']:.4f}, v=0.2/T_r, cap F={TILT_FCAP}, sigma={recs[0]['sigma']:g}]")
+            for lev in recs[0]["hit"]:
+                Tr, D, th = [], [], []
+                for r in recs:
+                    h = r["hit"][lev]
+                    if h is None:
+                        say(f"    T_r={r['Tr']:g} level {lev}: no jump within run"); continue
+                    tp = (Fp - r["F0"]) / r["v"]
+                    Tr.append(r["Tr"]); D.append(h[0] - tp); th.append(h[0])
+                    say(f"    T_r={r['Tr']:g} |z|>{lev}: t_hit={h[0]:.1f} F_hit={h[1]:.4f} D={h[0]-tp:.1f} Q_end={r['Q_end']:.4f} X_end={r['X_end']:.3f}")
+                Tr, D, th = np.array(Tr), np.array(D), np.array(th)
+                if len(Tr) >= 3 and np.all(D > 0):
+                    pf, sp, A_ = fit_power(Tr, D)
+                    ls = np.diff(np.log(D)) / np.diff(np.log(Tr))
+                    say(f"  level {lev}: p = {pf:.3f} +- {sp:.3f} (T_r {Tr.min():g}-{Tr.max():g}, F_p fixed); local slopes {np.round(ls,3).tolist()}")
+                    if len(Tr) >= 4:
+                        try:
+                            (aa, AA, pp), cov = curve_fit(lambda T, aa, AA, pp: aa * T + AA * T ** pp, Tr, th,
+                                                          p0=((Fp - recs[0]["F0"]) / 0.2, A_, pf), maxfev=20000)
+                            sd = np.sqrt(np.diag(cov))
+                            say(f"    free-threshold fit t_hit = a T_r + A T_r^p: p={pp:.3f}+-{sd[2]:.3f}, implied F_p="
+                                f"{recs[0]['F0'] + 0.2*aa:.4f}+-{0.2*sd[0]:.4f}")
+                        except Exception as e:
+                            say(f"    free-threshold fit failed: {e}")
+                    if lev == "0.05":
+                        axs[k].loglog(Tr, D, "o-" if tg == "" else "s--", label=f"|z|>{lev} {tg or 'sigma=1e-4'}: p={pf:.2f}")
+                elif len(Tr):
+                    say(f"  level {lev}: D={np.round(D,1).tolist()} (no power-law fit: <3 points or D<=0)")
         if axs[k].lines:
-            y0 = axs[k].lines[0].get_ydata()[0]
+            xs = np.logspace(np.log10(30), np.log10(3000), 10); y0 = axs[k].lines[0].get_ydata()[0]
             for pp, st_ in ((1 / 3, ":"), (1 / 2, "--")):
                 axs[k].loglog(xs, y0 * (xs / xs[0]) ** pp, "k" + st_, lw=0.8, label=f"slope {pp:.2f}")
         axs[k].set_title("overdamped (gradient flow, metric G)" if regime == "od" else f"underdamped (eta={ETA})", fontsize=10)
@@ -969,15 +986,16 @@ def stage_report():
     axs[0].set_xlabel("P = int clip(x) (1-n3)/2  [constraint]"); axs[0].set_ylabel("F = dE0/dP"); axs[0].legend(fontsize=7)
     axs[0].set_title("constrained static paths, grid A (no maximum = no fold)", fontsize=9)
     for lab, mk in (("A", "o"), ("Bu", "s")):
-        fn = f"{OUT}/tiltrate_{lab}.json"
+        fn = f"{OUT}/udgrowth_{lab}.json"
         if os.path.exists(fn):
-            tr = sorted(load(f"tiltrate_{lab}.json"), key=lambda o: o["F"])
-            axs[1].plot([o["F"] for o in tr], [o["rate"] for o in tr], mk + "-", label=f"grid {lab[0]}")
+            ug = sorted(load(f"udgrowth_{lab}.json"), key=lambda o: o["F"])
+            axs[1].plot([o["F"] for o in ug], [o["lam"] if o["unstable"] else 0.0 for o in ug], mk + "-",
+                        label=f"grid {lab[0]} (stable points plotted at 0)")
     axs[1].axhline(0, color="k", lw=0.5)
     if np.isfinite(Fp):
         axs[1].axvline(Fp, color="gray", lw=0.6, ls="--", label=f"F_p~{Fp:.3f}")
-    axs[1].set_xlabel("F"); axs[1].set_ylabel("tilt-mode relaxation rate"); axs[1].legend(fontsize=7)
-    axs[1].set_title("antisymmetric (tilt) mode softening on untilted branch", fontsize=9)
+    axs[1].set_xlabel("F"); axs[1].set_ylabel("tilt-mode eigenvalue lambda (identity metric)"); axs[1].legend(fontsize=7)
+    axs[1].set_title("tilt mode on the untilted branch: lambda<0 = unstable", fontsize=9)
     fig.tight_layout(); f2 = os.path.join(figdir, "hopfion_unlocking_3d_statics.png"); fig.savefig(f2, dpi=130)
     say(f"figures: {os.path.basename(f1)} {os.path.basename(f2)}")
     with open(os.path.join(figdir, "hopfion_unlocking_3d_results.txt"), "w") as f:
