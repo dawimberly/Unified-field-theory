@@ -289,7 +289,7 @@ DT_OD = {"A": 0.02, "B": 0.0128}               # overdamped step ~ h^2 (stabilit
 
 
 def make(grid):
-    N, h = GRIDS[grid]
+    N, h = GRIDS[grid[0]]
     return Lattice(N, h, U0=U0, w=WPIN, ell2=ELL2, xd=XD)
 
 
@@ -341,7 +341,7 @@ def relax_constrained(n, lat, Pstar, K, tol=3e-5, maxit=60000, dt=0.02):
 def resample(n_src, grid_src, grid_dst):
     """Trilinear resample of a field between grids (same physical box centre), then renormalise."""
     from scipy.ndimage import map_coordinates
-    Ns, hs = GRIDS[grid_src]; Nd, hd = GRIDS[grid_dst]
+    Ns, hs = GRIDS[grid_src[0]]; Nd, hd = GRIDS[grid_dst[0]]
     xd = (np.arange(Nd) - (Nd - 1) / 2) * hd
     idx = xd / hs + (Ns - 1) / 2
     I, J, K = np.meshgrid(idx, idx, idx, indexing="ij")
@@ -364,7 +364,7 @@ def stage_barrier_window(grid, src="A", half=14.0, dP=3.0, K=0.2):
     rows = []; Pstar = Pstart
     while Pstar <= pa["Pc"] + half + 1e-9:
         t = time.time()
-        n, info = relax_constrained(n, lat, Pstar, K, dt=DT_OD[grid])
+        n, info = relax_constrained(n, lat, Pstar, K, dt=DT_OD[grid[0]])
         X, M = centroid(n, lat)
         info.update(Pstar=Pstar, X=X, M=M, Q=hopf_charge(n, lat.h), wall=time.time() - t)
         rows.append(info)
@@ -402,6 +402,19 @@ def stage_branch(label, start_npy, Pstart, dP, Pend, K=0.2, tol=5e-5, stop_past_
         Pstar += dP
 
 
+def merge_branches(out_label, back_label, fwd_label):
+    """Concatenate a backward branch (reversed) and a forward branch into one P-ordered path."""
+    rows = []; k = 0
+    if back_label and os.path.exists(f"{OUT}/barrier_{back_label}.json"):
+        rb = load(f"barrier_{back_label}.json")["rows"]
+        for j in reversed(range(len(rb))):
+            rows.append(rb[j]); os.system(f"cp {OUT}/cpath_{back_label}_{j:03d}.npy {OUT}/cpath_{out_label}_{k:03d}.npy"); k += 1
+    rf = load(f"barrier_{fwd_label}.json")["rows"]
+    for j in range(len(rf)):
+        rows.append(rf[j]); os.system(f"cp {OUT}/cpath_{fwd_label}_{j:03d}.npy {OUT}/cpath_{out_label}_{k:03d}.npy"); k += 1
+    save(f"barrier_{out_label}.json", dict(rows=rows, merged=[back_label, fwd_label]))
+
+
 def stage_barrier(grid, Pmax=140.0, dP=None, K=0.2):
     if dP is None:
         dP = 2.0 if grid == "A" else 4.0      # fine grid B: coarser path (cost)
@@ -418,7 +431,7 @@ def stage_barrier(grid, Pmax=140.0, dP=None, K=0.2):
             if max(Fs) > 0 and Fs[-1] < 0.85 * max(Fs) and int(np.argmax(Fs)) < len(Fs) - 4:
                 break                                          # well past the fold on the saddle branch
         t = time.time()
-        n, info = relax_constrained(n, lat, Pstar, K, dt=DT_OD[grid])
+        n, info = relax_constrained(n, lat, Pstar, K, dt=DT_OD[grid[0]])
         X, M = centroid(n, lat)
         info.update(Pstar=Pstar, X=X, M=M, Q=hopf_charge(n, lat.h), wall=time.time() - t)
         rows.append(info)
@@ -569,10 +582,10 @@ def stage_ramp(regime, grid, Trs, start_mult=8.0, tag=""):
         v = Fmax / Tr
         if regime == "od":
             mu = (pa["GamP_G"] ** 2 / (pa["alpha"] * v)) ** (1 / 3)      # Airy time, collective coordinate
-            dt = DT_OD[grid]
+            dt = DT_OD[grid[0]]
         else:
             mu = (pa["mP"] ** 2 / (pa["alpha"] * v)) ** (1 / 5) * 3     # inertial time scale (rough)
-            dt = DT_UD[grid]
+            dt = DT_UD[grid[0]]
         Fs = Fc - start_mult * v * mu
         cand = [j for j in range(len(rows)) if Ppath[j] < pa["Pc"] and Fpath[j] <= Fs]
         if Fs <= 0 or not cand:
@@ -624,6 +637,45 @@ def stage_ramp(regime, grid, Trs, start_mult=8.0, tag=""):
         print(f"{regime} {grid} Tr={Tr:g} F0={F0:.4f} (Fc={Fc:.4f}) mu~{mu:.1f} D={rec['D']} Q={Q:.3f} "
               f"steps={step} wall={rec['wall']:.0f}s", flush=True)
 
+
+
+# ---------------- antisymmetric (tilt) sector stability on the untilted branch ----------------
+def zcentroid(n, lat):
+    s = 0.5 * (1 - n[2]); x = lat.x
+    Z = x[None, None, :]
+    return float((s * Z).sum() / s.sum())
+
+
+def stage_tiltrate(label, js, nsteps=1500, delta=1e-3):
+    """Linear rate of the slowest z-antisymmetric mode at fixed F = F_eff(j) (gradient flow, metric G):
+    seed n + delta d_z n (a z-shift), integrate, fit log|Z_c(t)| on the second half. Rate > 0: stable."""
+    lat = make(label); rows = load(f"barrier_{label}.json")["rows"]
+    fn = f"tiltrate_{label}.json"
+    out = load(fn) if os.path.exists(fn) else []
+    done = {o["j"] for o in out}
+    dt = DT_OD[label[0]]
+    for j in js:
+        if j in done:
+            continue
+        n = np.load(f"{OUT}/cpath_{label}_{j:03d}.npy"); F = rows[j]["Feff"]
+        dz = (np.roll(n, -1, 3) - np.roll(n, 1, 3)) / (2 * lat.h)
+        n = normalize(n + delta * dz, lat)
+        ts, zs, xs = [], [], []
+        t0 = time.time()
+        for k in range(nsteps):
+            _, _, _, _, _, g = lat.grad(n, F)
+            gt = tang(g, n); gt[:, lat.mask] = 0
+            u = tang(lat.Ginv(-gt), n); u[:, lat.mask] = 0
+            n = normalize(n + dt * u, lat)
+            if k % 10 == 0:
+                ts.append(k * dt); zs.append(zcentroid(n, lat)); xs.append(centroid(n, lat)[0])
+        ts = np.array(ts); zs = np.array(zs)
+        h2 = len(ts) // 2
+        rate = -float(np.polyfit(ts[h2:], np.log(np.abs(zs[h2:]) + 1e-300), 1)[0])
+        o = dict(j=j, P=rows[j]["P"], F=F, rate=rate, z0=float(zs[0]), zend=float(zs[-1]),
+                 Xdrift=float(xs[-1] - xs[0]), wall=time.time() - t0)
+        out.append(o); save(fn, out)
+        print(f"  tilt j={j} F={F:.5f} rate={rate:.5f} z0={zs[0]:.2e} zend={zs[-1]:.2e} Xdrift={o['Xdrift']:.2e} {o['wall']:.0f}s", flush=True)
 
 
 # ---------------- report ----------------
@@ -763,7 +815,11 @@ if __name__ == "__main__":
         stage_branch(sys.argv[2], sys.argv[3], float(sys.argv[4]), float(sys.argv[5]), float(sys.argv[6]),
                      stop_past_max=(float(sys.argv[5]) > 0))
     elif st == "barrierwin":
-        stage_barrier_window(sys.argv[2])
+        stage_barrier_window(sys.argv[2], src=sys.argv[3] if len(sys.argv) > 3 else "A")
+    elif st == "tiltrate":
+        stage_tiltrate(sys.argv[2], [int(a) for a in sys.argv[3:]])
+    elif st == "merge":
+        merge_branches(sys.argv[2], sys.argv[3], sys.argv[4])
     elif st == "hessian":
         stage_hessian(sys.argv[2])
     elif st == "report":
