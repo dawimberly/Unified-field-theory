@@ -679,11 +679,11 @@ def stage_tiltrate(label, js, nsteps=1500, delta=1e-3):
 
 
 # ---------------- ramped dynamics through the tilt (reorientation) instability ----------------
-TILT_J0 = 31                 # start state: untilted branch, F = 0.5627 (grid A), ASSUMED start point
+TILT_J0 = 33                 # start state: untilted branch, F = 0.6112 (grid A), ASSUMED start point
 TILT_DF = 0.2                # ramp rate v = TILT_DF / T_r (ASSUMED reference sweep)
 TILT_SIGMA = 1e-4            # ASSUMED additive tangent noise floor per unit sqrt(time)
 TILT_LEVELS = (0.05, 0.2)    # |Z_c| levels (ring centroid off the z = 0 plane) that define the jump
-TILT_FCAP = 0.8              # ASSUMED ramp end point (held afterwards), ~20% above the tilt threshold
+TILT_FCAP = 1.0              # ASSUMED ramp end point (held afterwards), ~50% above the tilt threshold
 
 
 def stage_tiltramp(regime, label, Trs, sigma=TILT_SIGMA, seed=1, tag=""):
@@ -702,13 +702,17 @@ def stage_tiltramp(regime, label, Trs, sigma=TILT_SIGMA, seed=1, tag=""):
             F = min(F0 + v * t, TILT_FCAP)
             _, _, _, _, _, g = lat.grad(n, F)
             gt = tang(g, n); gt[:, lat.mask] = 0
-            xi = tang(rng.normal(size=n.shape), n) * (sigma * math.sqrt(dt)); xi[:, lat.mask] = 0
+            # noise floor at temperature T = sigma^2/2 (per unit metric): overdamped -> displacement noise
+            # sigma sqrt(dt); underdamped -> Langevin force on the velocity sqrt(2 eta T dt) (fluctuation-
+            # dissipation; displacement noise in the underdamped scheme heats the lattice and was rejected).
+            xi = tang(rng.normal(size=n.shape), n); xi[:, lat.mask] = 0
             if regime == "od":
                 u = tang(lat.Ginv(-gt), n); u[:, lat.mask] = 0
-                n = normalize(n + dt * u + xi, lat)
+                n = normalize(n + dt * u + xi * (sigma * math.sqrt(dt)), lat)
             else:
-                vel = vel + dt * (-gt - ETA * vel); vel[:, lat.mask] = 0
-                n = normalize(n + dt * vel + xi, lat); vel = tang(vel, n)
+                vel = vel + dt * (-gt - ETA * vel) + xi * math.sqrt(2 * ETA * 0.5 * sigma ** 2 * dt)
+                vel[:, lat.mask] = 0
+                n = normalize(n + dt * vel, lat); vel = tang(vel, n)
             t += dt; step += 1
             if step % 25 == 0:
                 z = zcentroid(n, lat); X, M = centroid(n, lat)
