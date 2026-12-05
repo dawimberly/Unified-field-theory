@@ -181,3 +181,7 @@ Couple a rank-1 compact U(1) (the photon) to a rank-2 U(1) on the same lattice s
 - (i) whether helicity-±2 modes stay gapless and linear;
 - (ii) the ratio of the photon and graviton speeds, and whether any lattice symmetry pins it to 1;
 - (iii) whether a photon wavepacket and a static charge or monopole respond to a rank-2 "mass" with the same deflection, i.e. an equivalence-principle test.
+
+## Erratum (2026-12-04, from external audit)
+
+An external audit claimed the charged-condensate runs start with a Gauss-law violation. That is true for the stage-3 time evolutions (see the erratum in [combined-medium-test-2026-12-04.md](combined-medium-test-2026-12-04.md)), and it has **no effect on this note**: the dual-string Higgs spectra and the gap √α·M = c_s·M/√β (DERIVED) are exact eigenvalues of the Stückelberg dynamical matrix (`physics/fluid_vortex_photon_test.py`, `stueck_modes()`), which are not time evolutions and have no initial state. The compact-U(1) over-relaxation bug (see [string-net-photon-test-2026-12-04.md](string-net-photon-test-2026-12-04.md)) is also not used here. No value in this note changes.

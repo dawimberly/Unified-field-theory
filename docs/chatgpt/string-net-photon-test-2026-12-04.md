@@ -156,3 +156,33 @@ python3 string_net_photon_test.py linear
 for N in 16 24; do for a in 0.05 2.0; do python3 string_net_photon_test.py realtime --N $N --amp $a; done; done
 python3 string_net_photon_report.py     # writes /tmp/em2/summary.json
 ```
+
+## Erratum (2026-12-04, from external audit)
+
+**Claim (ChatGPT audit): the over-relaxation steps cancel. TRUE.**
+- Code: `physics/string_net_photon_test.py`, `sweep()` (original lines 55 and 65–66): `n_or=2` default, and the loop applied `t = -t - 2*phi` twice. That reflection is an involution, so two applications are the identity.
+- Unit test (`physics/audit_or_unit_test.py`, output in `physics/audit_erratum_results.txt`, DERIVED): with `n_or` = 0, 1, 2, 3 the max link change is 0, π, 0, π, and the action change is 0 to 1e-13 in every case. One step is a valid action-preserving move; two steps do nothing.
+- So the runs reported above (L = 8 and 12, "1 Metropolis + 2 over-relaxation") were **Metropolis only**. The sampling was still correct (Metropolis alone is a valid algorithm). The text above that says "2 over-relaxation steps" was wrong.
+- Fix: the default is now `n_or=1` (odd), with a `--nor` option and an `n_or` field in the output JSON.
+
+**Impact (rerun, shortened; DERIVED/FITTED from simulation output).** L = 8 only, 1500 measurements (old: 4000), 400 thermalization sweeps, every 2 sweeps, same seed and starts, all 7 β. Compared with the old data (`old`), plus a same-statistics Metropolis-only control (`nor0`) and the fixed code (`nor1`). L = 12 was **not** rerun.
+- Plaquette, monopole density, Creutz ratios and the Coulomb + linear fit are unchanged within errors. The largest deviation of any fitted α_R or σ between old and fixed is **1.4σ** (β = 0.8, σ), and **0.9σ** on the Coulomb side.
+- Fitted α_R (Coulomb + linear, L = 8), old → fixed:
+
+  | β | α_R old | α_R fixed | z |
+  |---|---|---|---|
+  | 0.8 | −0.010(25) | 0.058(51) | 1.2 |
+  | 0.9 | 0.043(17) | 0.026(18) | −0.7 |
+  | 0.95 | 0.156(38) | 0.122(63) | −0.5 |
+  | 1.1 | 0.1124(10) | 0.1118(9) | −0.5 |
+  | 1.3 | 0.0809(5) | 0.0817(7) | 0.9 |
+  | 1.5 | 0.0651(4) | 0.0649(4) | −0.3 |
+  | 2.0 | 0.0453(2) | 0.0453(3) | −0.1 |
+
+  On the confined side (β ≤ 0.95) a linear potential dominates and the α_R errors are large (comparable to the values themselves), so those α_R values carry little weight either way.
+- Autocorrelation (integrated time in units of 2 sweeps, plaquette, L = 8): β = 0.95: 7.9 (old) → 3.0 (fixed); β = 0.9: 3.4 → 2.5; β = 1.1: 2.7 → 1.8. So over-relaxation does help decorrelation, as expected. The old jackknife blocks (200 measurements) were far longer than τ, so the old error bars were valid.
+- **β_c ≈ 1.011 was never measured in this note.** It is CITED (Arnold et al.). The MC here covers β on either side, and the phase assignment (linear vs Coulomb) is unchanged by the fix. No new β_c determination was attempted.
+- **Photon count (2 transverse massless polarizations) is unaffected**: it comes from the linearised spectrum and the real-time Hamiltonian simulation (`realtime()`, `linear_spectrum()`), which do not use `sweep()`.
+- **Conclusion: no result changes.** Verdict stays as stated. The "2 over-relaxation steps" description in the Model section is withdrawn.
+
+Raw output: `/tmp/em5/{old,nor0,nor1}/summary.json`; text copy in `physics/audit_erratum_results.txt`.

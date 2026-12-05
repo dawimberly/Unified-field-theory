@@ -52,7 +52,9 @@ def staple(th, mu):
     return Z
 
 
-def sweep(th, beta, rng, masks, delta=1.6, n_or=2):
+def sweep(th, beta, rng, masks, delta=1.6, n_or=1):
+    # ERRATUM 2026-12-04 (external audit): the reflection t -> -t - 2 phi is an involution, so n_or must be ODD.
+    # The original default n_or=2 applied it twice = identity (the run was effectively Metropolis only). Default is now 1.
     acc = 0.0
     for mu in range(4):
         for m in masks:
@@ -99,21 +101,21 @@ def monopole_density(th):
     return tot / n
 
 
-def run_mc(L, beta, ntherm, nmeas, every, seed, start):
+def run_mc(L, beta, ntherm, nmeas, every, seed, start, n_or=1):
     rng = np.random.default_rng(seed)
     th = np.zeros((4, L, L, L, L)) if start == "cold" else rng.uniform(-np.pi, np.pi, (4, L, L, L, L))
     X = np.indices((L,) * 4).sum(0) % 2
     masks = [X == 0, X == 1]
     Rmax = L // 2
     name = f"mc_L{L}_b{beta}.json"
-    res = {"L": L, "beta": beta, "start": start, "ntherm": ntherm, "every": every, "plaq": [], "mono": [], "W": [], "acc": []}
+    res = {"L": L, "beta": beta, "n_or": n_or, "start": start, "ntherm": ntherm, "every": every, "plaq": [], "mono": [], "W": [], "acc": []}
     t0 = time.time()
     for i in range(ntherm):
-        a = sweep(th, beta, rng, masks)
+        a = sweep(th, beta, rng, masks, n_or=n_or)
         if i % 50 == 0:
             res["acc"].append(a); res.setdefault("therm_plaq", []).append(float(np.mean([np.cos(plaq(th, m, n)).mean() for m in range(4) for n in range(m + 1, 4)])))
     for i in range(nmeas):
-        for _ in range(every): sweep(th, beta, rng, masks)
+        for _ in range(every): sweep(th, beta, rng, masks, n_or=n_or)
         res["plaq"].append(float(np.mean([np.cos(plaq(th, m, n)).mean() for m in range(4) for n in range(m + 1, 4)])))
         res["mono"].append(float(monopole_density(th)))
         res["W"].append(wilson_loops(th, Rmax).tolist())
@@ -219,10 +221,10 @@ if __name__ == "__main__":
     ap.add_argument("stage"); ap.add_argument("--L", type=int, default=8); ap.add_argument("--beta", type=float, default=1.3)
     ap.add_argument("--ntherm", type=int, default=400); ap.add_argument("--nmeas", type=int, default=1500)
     ap.add_argument("--every", type=int, default=2); ap.add_argument("--seed", type=int, default=7)
-    ap.add_argument("--start", default=None); ap.add_argument("--N", type=int, default=16); ap.add_argument("--amp", type=float, default=0.05)
+    ap.add_argument("--start", default=None); ap.add_argument("--nor", type=int, default=1); ap.add_argument("--N", type=int, default=16); ap.add_argument("--amp", type=float, default=0.05)
     a = ap.parse_args()
     if a.stage == "mc":
         start = a.start or ("cold" if a.beta > 1.01 else "hot")
-        run_mc(a.L, a.beta, a.ntherm, a.nmeas, a.every, a.seed, start)
+        run_mc(a.L, a.beta, a.ntherm, a.nmeas, a.every, a.seed, start, a.nor)
     elif a.stage == "linear": linear_spectrum()
     elif a.stage == "realtime": realtime(a.N, a.amp)

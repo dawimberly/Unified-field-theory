@@ -152,3 +152,32 @@ Small noise is seeded in both sectors. Each mode's frequency is the FFT peak in 
 
 ## Next test
 A model in which one microscopic stiffness sets both cones, so that c_γ = c_s is forced by structure rather than chosen. For example, the photon could be built from the condensate's own phase-defect (vortex-string) network in a Coulomb (string-net) phase, so that its κ/ε ratio is fixed by g and n0. The test would measure c_γ/c_s and whether flow drags the photon. Variant: a coupling to the superfluid velocity, v·(E×B), and whether any symmetry fixes its coefficient to the acoustic value.
+
+## Erratum (2026-12-04, from external audit)
+
+**Claim (ChatGPT audit): charged-condensate runs start from a state that violates Gauss's law. TRUE, but small, and the gap result survives.**
+- Code: `physics/combined_medium_test.py`, `stage_cones()`, original lines 117–131. For q ≠ 0 the initial E is transverse (∇·E = 0) but ψ carries 1e-3 relative noise, so the conserved constraint G = ∇·E + q n (`Medium.gauss`, line 85–87) starts at q·δn ≠ 0. The old code only reported G after subtracting its mean (the uniform jellium part, which is intended). The residual was 2.6e-3 (q = 0.3) and 5.2e-3 (q = 0.6) at t = 0, i.e. not zero.
+- The original text above says the drift of G to 4×10⁻² at t = 240 "is a numerical error, not physics". That attribution is **withdrawn**: most of that growth came from starting off the constraint surface.
+- Fix: `stage_cones()` now adds the longitudinal field E_L,i = −conj(b_i)·q·δn_k/|b|² (b_i = 1 − e^{−ik_i}) so that G(x) − mean = 0 exactly at t = 0 (`--project 1`, default). `--project 0` reproduces the old start.
+
+**Impact (rerun, N = 32 full length T = 240, dt = 0.05; same seed; DERIVED/FITTED).**
+
+| q | N | G dev start / end (old) | G dev start / end (projected) |
+|---|---|---|---|
+| 0.3 | 32 | 2.6e-3 / 4.5e-3 | 3e-16 / 1.9e-5 |
+| 0.6 | 32 | 5.2e-3 / 4.1e-2 | 6e-16 / 1.8e-4 |
+
+- With the projected start, the constraint holds to 2×10⁻⁵ (q = 0.3) and 2×10⁻⁴ (q = 0.6) over t = 240, 200× smaller than before. The residual drift is the integrator's (RK4 for ψ with a leapfrog for A, E), still not zero.
+- Photon gap, lowest k (FFT peak, dω = 0.026), old → projected, with theory √(4 sin²(k/2) + q²):
+
+  | q | old | projected | theory |
+  |---|---|---|---|
+  | 0.3 | 0.3579 | 0.3580 | 0.3584 |
+  | 0.6 | 0.6315 | 0.6315 | 0.6312 |
+
+  All four photon modes (m = 1–4) and all four sound modes agree to 4 decimals between old and projected at both q. The longitudinal plasmon (sound branch) is likewise unchanged (0.6318 at q = 0.6).
+- N = 48, q = 0.6 (also rerun): G dev 5.2e-3 → 4e-16 at start, end 4.2e-2 (old) → 1.9e-4 (projected). Photon gap 0.6143 (old) and 0.6143 (projected) vs theory 0.6141; modes m = 1–4 agree to ≤ 1e-4.
+- **Conclusion: the Higgs result (photon gap m_γ = q√(n0/ε0), sound gapped into the plasmon) is unchanged.** Only the description of the Gauss-law drift changes.
+- Scope checks (DERIVED by reading the code): the neutral runs (q = 0) hold ∇·E = 0 to 1e-17 and are unaffected. The static monopole-pair relaxations (Higgs control (d)) use fixed sources and are not time evolutions. The "photon gap = c_s·M/√β" result in the fluid-vs-string-net note comes from exact eigenvalues of a Stückelberg dynamical matrix (`fluid_vortex_photon_test.py`, `stueck_modes()`, line 26–41), which has no initial state, so the Gauss-law start does not touch it.
+
+Raw output: `/tmp/em5/cones/`; text copy in `physics/audit_erratum_results.txt`.

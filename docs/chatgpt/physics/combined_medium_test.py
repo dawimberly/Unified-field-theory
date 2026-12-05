@@ -110,7 +110,7 @@ def peak(w, s_, mask):
     off = 0.5 * (a - c_) / den if den != 0 else 0.0
     return float(w[j] + off * (w[1] - w[0]))
 
-def stage_cones(N, g, kappa0, eps0, p, q, flow_m, T=240.0, dt=0.05, seed=5, tag=""):
+def stage_cones(N, g, kappa0, eps0, p, q, flow_m, T=240.0, dt=0.05, seed=5, tag="", project=True):
     rng = np.random.default_rng(seed)
     shape = (N, N, N); M = Medium(shape, g, kappa0, eps0, p, q)
     x = np.arange(N)
@@ -126,6 +126,13 @@ def stage_cones(N, g, kappa0, eps0, p, q, flow_m, T=240.0, dt=0.05, seed=5, tag=
         # make the uniform charge neutral: subtract background so Gauss law div E = q(n - n0); implement via V?  (Gauss-law
         # drift is reported).  Uniform background is the standard jellium assumption (ASSUMED).
         pass
+    if q != 0 and project:
+        # ERRATUM 2026-12-04 (external audit): transverse E alone leaves G = div E + q n = q*(delta n) != 0 at t = 0.
+        # Add the longitudinal field that makes G(x) = q * n0 (uniform neutralising jellium) exactly.
+        b = [1 - np.exp(-1j * k) for k in np.meshgrid(*[TP * np.fft.fftfreq(N)] * 3, indexing="ij")]
+        dn_ = sum(np.abs(x) ** 2 for x in b); dn_[0, 0, 0] = 1
+        X = np.fft.fftn(q * (np.abs(psi) ** 2)); X[0, 0, 0] = 0
+        E = [e - np.real(np.fft.ifftn(np.conj(bi) * X / dn_)) for e, bi in zip(E, b)]
     ms = list(range(1, 5)); recn = []; recA = []
     nsteps = int(T / dt); F = None
     g0 = float(np.abs(M.gauss(E, psi) - (M.gauss(E, psi).mean())).max())
@@ -138,7 +145,7 @@ def stage_cones(N, g, kappa0, eps0, p, q, flow_m, T=240.0, dt=0.05, seed=5, tag=
     g1 = float(np.abs(M.gauss(E, psi) - (M.gauss(E, psi).mean())).max())
     w = TP * np.fft.fftfreq(nsteps, d=dt); win = np.hanning(nsteps)[:, None]
     out = {"N": N, "g": g, "kappa0": kappa0, "eps0": eps0, "p": p, "q": q, "flow_m": flow_m, "v_flow_lattice": float(np.sin(kb)),
-           "dw": TP / T, "gauss_dev_start": g0, "gauss_dev_end": g1, "modes": []}
+           "projected": bool(project and q != 0), "dw": TP / T, "gauss_dev_start": g0, "gauss_dev_end": g1, "modes": []}
     for name, rec in (("sound", np.array(recn)), ("photon", np.array(recA))):
         sp = np.abs(np.fft.fft((rec - rec.mean(0)) * win, axis=0)) ** 2
         for im, m in enumerate(ms):
@@ -363,8 +370,8 @@ if __name__ == "__main__":
     ap.add_argument("--kappa0", type=float, default=1.0); ap.add_argument("--eps0", type=float, default=1.0)
     ap.add_argument("--p", type=int, default=1); ap.add_argument("--q", type=float, default=0.0)
     ap.add_argument("--flow", type=int, default=0); ap.add_argument("--V0", type=float, default=0.5)
-    ap.add_argument("--tag", default=""); ap.add_argument("--wd", type=float, default=12.0)
+    ap.add_argument("--tag", default=""); ap.add_argument("--project", type=int, default=1); ap.add_argument("--T", type=float, default=240.0); ap.add_argument("--wd", type=float, default=12.0)
     a = ap.parse_args()
-    if a.stage == "cones": stage_cones(a.N, a.g, a.kappa0, a.eps0, a.p, a.q, a.flow, tag=a.tag)
+    if a.stage == "cones": stage_cones(a.N, a.g, a.kappa0, a.eps0, a.p, a.q, a.flow, T=a.T, tag=a.tag, project=bool(a.project))
     elif a.stage == "slab": stage_slab(a.N, a.g, a.kappa0, a.eps0, a.p, a.V0, wd=a.wd)
     elif a.stage == "defects": stage_defects(a.N)
