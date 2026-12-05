@@ -135,3 +135,7 @@ Stated before any new data, and assuming the ASSUMED map $T_r=\tau_\mathrm{XUV}$
 - **del Campo & Zurek**, “Universality of Phase Transition Dynamics…”, arXiv:1310.1600. Freeze-out $\hat t\sim(\tau_0\tau_Q^{z\nu})^{1/(1+z\nu)}$; cited only to distinguish Kibble–Zurek (continuous transitions) from the saddle-node bottleneck.
 - **NIST CODATA** (physics.nist.gov/cgi-bin/cuu/Value?hbarev), fetched 2026-12-05: $\hbar=6.582119569\times 10^{-16}$ eV s.
 - **REPO carried:** PHY-71 model, $T_c$ window 0.35–0.9 as, and the three second-order ramp points (2600518); PHY-77 pulse-duration experiment, 0.2 as precision, 200 vs $\ge 600$ as example, and residual bounds $1.7$ as / $3.6$ as (d7e6d2d).
+
+## Erratum (PHY-82, 2026-12-05)
+
+- §0 item 4 and §5 said that σ ≃ 0.2 as on a 10× pair gives 3σ coverage of the whole window. It does not. For a 10× pair, ΔD = 0.404–1.039 as if the window is the short-pulse delay (0.188–0.482 as if it is the long-pulse delay), so σ = 0.2 as is **2.0σ** at the bottom and 5.2σ at the top; 3σ at the bottom needs σ ≤ 0.135 as (short-pulse reading) or 0.063 as (long-pulse reading). The 3× pair numbers (span 0.107–0.398 as, 3σ needs σ ≤ 0.036 as; kill criterion |ΔD| < 0.1 as) are unchanged. Corrected in the working paper v5.9, Table 3 and criterion F1.
