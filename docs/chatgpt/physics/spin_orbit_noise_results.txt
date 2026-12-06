@@ -1,0 +1,12 @@
+PHY-87 Sec. 8.2 thermal noise (rotor-only Langevin, eta=0.2, grid A, kappa=0.5, rate 0.015 = T 200) -- PRELIMINARY
+kT = f x 0.18386 (grid-A rigid barrier, ASSUMED fractions); noise-free reference: release 0.675, recapture 0.447, gap 0.228 (Sec. 8)
+  noise_A_k0.5_kT0.02_T200_s1.json: release=0.669(up=True) recapture=0.405(down=True) slips=50 Q 1.00000..1.00000
+  noise_A_k0.5_kT0.02_T200_s2.json: release=0.678(up=True) recapture=0.459(down=True) slips=48 Q 1.00000..1.00000
+  noise_A_k0.5_kT0.02_T200_s3.json: release=0.708(up=True) recapture=0.507(down=True) slips=47 Q 0.99999..1.00000
+  noise_A_k0.5_kT0.02_T200_s4.json: release=0.657(up=True) recapture=0.495(down=True) slips=48 Q 1.00000..1.00000
+kT/barrier=0.02 n=4: release 0.678+-0.022  recapture 0.466+-0.046  gap 0.212+-0.042 (standard error 0.021)  Q min 0.99999
+  noise_A_k0.5_kT0.05_T200_s1.json: release=0.657(up=True) recapture=0.483(down=True) slips=51 Q 0.99999..1.00000
+  noise_A_k0.5_kT0.05_T200_s2.json: release=0.675(up=True) recapture=0.474(down=True) slips=48 Q 1.00000..1.00000
+  noise_A_k0.5_kT0.05_T200_s3.json: release=0.720(up=True) recapture=0.489(down=True) slips=47 Q 1.00000..1.00000
+  noise_A_k0.5_kT0.05_T200_s4.json: release=0.645(up=True) recapture=0.444(down=True) slips=49 Q 0.99998..1.00000
+kT/barrier=0.05 n=4: release 0.674+-0.033  recapture 0.472+-0.020  gap 0.202+-0.023 (standard error 0.012)  Q min 0.99998

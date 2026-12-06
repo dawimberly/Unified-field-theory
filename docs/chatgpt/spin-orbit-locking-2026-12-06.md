@@ -537,3 +537,38 @@ fields.
   - The perturbations were deterministic-relaxing.
   - One η and grid A only.
   - **Not run:** 0.0019 (about 30 minutes of wall time), noise, a second η, grid B.
+
+## 8.2 Thermal noise on the underdamped gap (lean, PRELIMINARY)
+
+Script [`physics/spin_orbit_noise.py`](physics/spin_orbit_noise.py) (variant of `spin_orbit_inertia.py`), analysis
+[`physics/spin_orbit_noise_report.py`](physics/spin_orbit_noise_report.py), results
+[`physics/spin_orbit_noise_results.txt`](physics/spin_orbit_noise_results.txt), plot
+[`physics/spin_orbit_noise.png`](physics/spin_orbit_noise.png). Wall time about 6 minutes (8 runs in parallel).
+
+- **Noise model (DERIVED, with a stated limit):** a Langevin kick on the collective rotor mode only, with the FDT-consistent
+  rotor kick dω = √(2 η kT dt / I₀)·ξ (mass I₀ = 71.2, friction η = 0.2). The other modes stay at T = 0.
+- **Why not field-level noise (DERIVED estimate):** equipartition on all 51³ × 2 lattice modes at kT = 0.02 × barrier
+  would put about 10⁵ unnormalised energy units into the field, against a knot energy of about 380. It would melt the knot
+  and say nothing about the lock. The rotor-only choice therefore tests thermal escape over the phase barrier, not
+  field-level thermodynamics (UNVERIFIED that other modes would not matter).
+- **Temperatures (ASSUMED):** kT = 0.02 and 0.05 × the grid-A rigid barrier 0.18386, i.e. kT = 0.0037 and 0.0092 in
+  normalised units. 4 independent noise seeds each. One rate only (0.015, T = 200), to fit the budget.
+
+| kT / barrier | n | release | recapture | gap | Q |
+|---|---|---|---|---|---|
+| 0 (Sec. 8, deterministic) | 4 identical | 0.675 | 0.447 | 0.228 | 1.0000 |
+| 0.02 | 4 | 0.678 ± 0.022 | 0.466 ± 0.046 | 0.212 ± 0.042 | ≥ 0.99999 |
+| 0.05 | 4 | 0.674 ± 0.033 | 0.472 ± 0.020 | 0.202 ± 0.023 | ≥ 0.99998 |
+
+(± is the sample standard deviation of the 4 seeds; standard errors of the gap are 0.021 and 0.012.)
+
+- **Real scatter (DERIVED from the runs):** about 0.02–0.03 in release and 0.02–0.05 in recapture, per run. Every run
+  slipped 47–51 times with Q = 1.
+- **Gap survives, shrinks only slightly:** 0.228 (T = 0) → 0.21 ± 0.04 → 0.20 ± 0.02. The shift is within 1–1.5σ of the
+  seed scatter, so no thermal closing is detected at these temperatures. The small shrinkage is the expected sign
+  (UNVERIFIED as real). Recapture rises a little (0.447 → 0.47) while release stays put.
+- **Verdict: preliminary, the nonzero gap survives small rotor noise** (gap more than 8σ from zero in standard errors at
+  both temperatures). **Not shown:** a rate-to-0 extrapolation under noise (one rate only), which is exactly where activated
+  escape should erode a gap. Larger kT (≥ 0.1 barrier) was not run.
+- **Caveats:** rotor-only noise; grid A, η = 0.2, one rate; 4 seeds; no field-level thermal test, no second rate, no
+  grid B.
