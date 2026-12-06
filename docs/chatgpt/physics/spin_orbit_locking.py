@@ -36,7 +36,9 @@ DT = {"A": 0.02, "B": 0.0128}
 GRID = os.environ.get("GRID", "A")
 MZ = 1.0                                   # ASSUMED Zeeman stabiliser
 KAPPAS = [0.0, 0.25, 0.5, 0.75]            # ASSUMED fractions of DERIVED bound sqrt(M); 0 = control
-SCAN_DEG = [0, 60, 120, 180, 240, 300]     # ASSUMED scan offsets from the free minimum c0
+SCAN_DEG = [0, 60, 120, 180, 240, 300]     # ASSUMED offsets from c0 (committed run reached 0, 60, 120 before being stopped)
+TAG = os.environ.get("TAG", "cOnly")      # committed results: c-only constraint
+PIN_AXIS = os.environ.get("PIN_AXIS", "0") == "1"   # pin knot axis to z (Tx=Ty=0) as well as c
 
 
 def lattice(grid=GRID):
@@ -55,7 +57,8 @@ class Model:
         self.extra = np.full((lat.N,) * 3, M)
         N, h = lat.N, lat.h
         x = (np.arange(N) - (N - 1) / 2) * h
-        X, Y, _ = np.meshgrid(x, x, x, indexing="ij")
+        X, Y, Z = np.meshgrid(x, x, x, indexing="ij")
+        self.X, self.Y, self.Z = X, Y, Z
         self.eph = np.exp(-1j * np.arctan2(Y, X))
 
     def eg(self, n):
@@ -72,6 +75,17 @@ class Model:
 
     def S(self, n):
         return ((n[0] + 1j * n[1]) * self.eph).sum()
+
+    def cons_grads(self, n):
+        """Gradients of the 3 orientation constraints: c, Tx = sum s x z, Ty = sum s y z (axis pinned to z)."""
+        gT = []
+        for X in (self.X, self.Y):
+            g = np.zeros_like(n); g[2] = -0.5 * X * self.Z; gT.append(g)
+        return [self.gradc(n)] + gT
+
+    def T(self, n):
+        s = 0.5 * (1 - n[2])
+        return float((s * self.X * self.Z).sum()), float((s * self.Y * self.Z).sum())
 
     def c(self, n):
         return float(np.angle(self.S(n)))
@@ -105,12 +119,19 @@ def relax(n, mod, cstar=None, tol=2e-5, maxit=30000, dt=None, log=0, torque=0.0)
         gt = H.tang(g, n); gt[:, lat.mask] = 0
         u = H.tang(lat.Ginv(-gt), n); u[:, lat.mask] = 0
         if cstar is not None:
-            gc = H.tang(mod.gradc(n), n); gc[:, lat.mask] = 0
-            wv = H.tang(lat.Ginv(gc), n); wv[:, lat.mask] = 0
-            den = (gc * wv).sum()
-            u = u - ((gc * u).sum() / den) * wv
-            mu = float(NORM * lat.h ** 3 * (gt * wv).sum() / den)     # dE/dc (normalised units)
-            res = float(np.abs(lat.G(u) if False else u).max())
+            Cs = [H.tang(q, n) for q in (mod.cons_grads(n) if PIN_AXIS else [mod.gradc(n)])]
+            for q in Cs:
+                q[:, lat.mask] = 0
+            Ws = [H.tang(lat.Ginv(q), n) for q in Cs]
+            for w in Ws:
+                w[:, lat.mask] = 0
+            Gm = np.array([[(a * b).sum() for b in Ws] for a in Cs])
+            lamv = np.linalg.solve(Gm, np.array([(a * u).sum() for a in Cs]))
+            for l, w in zip(lamv, Ws):
+                u = u - l * w
+            mus = np.linalg.solve(Gm, np.array([(a * lat.Ginv(gt)).sum() for a in Cs]))
+            mu = float(NORM * lat.h ** 3 * mus[0] / 1.0)
+            res = float(np.abs(u).max())
         else:
             res = float(np.abs(gt).max())
         if res < tol:
@@ -119,7 +140,9 @@ def relax(n, mod, cstar=None, tol=2e-5, maxit=30000, dt=None, log=0, torque=0.0)
         if (v * u).sum() < 0:
             v[:] = 0
         if cstar is not None:
-            v = v - ((gc * v).sum() / den) * wv
+            lv = np.linalg.solve(Gm, np.array([(a * v).sum() for a in Cs]))
+            for l, w in zip(lv, Ws):
+                v = v - l * w
         v = 0.995 * v + dt * u
         n = H.normalize(n + dt * v, lat)
         if cstar is not None and it % 20 == 0:
@@ -153,7 +176,8 @@ def size_R(n, lat):
 
 def diag(n, mod):
     lat = mod.lat
-    return dict(Q=H.hopf_charge(n, lat.h), R=size_R(n, lat), tilt=axis_tilt(n, lat),
+    Tx, Ty = mod.T(n)
+    return dict(Tx=Tx, Ty=Ty, Q=H.hopf_charge(n, lat.h), R=size_R(n, lat), tilt=axis_tilt(n, lat),
                 min_n3=float(n[2].min()), c_deg=math.degrees(mod.c(n)), absS=float(abs(mod.S(n))))
 
 
@@ -208,8 +232,8 @@ def stage_scan(kappa):
     out = dict(kappa=kappa, grid=GRID, c0_deg=b["c_deg"], E0=E0, rigid=rigid, relaxed=[])
     if os.environ.get("SCAN_ADD"):            # append extra offsets (same settings) to an existing scan
         degs = [int(x) for x in os.environ["SCAN_ADD"].split(",")]
-        out = ld(f"scan_{GRID}_k{kappa}.json")
-    save(f"scan_{GRID}_k{kappa}.json", out)
+        out = ld(f"scan{TAG}_{GRID}_k{kappa}.json")
+    save(f"scan{TAG}_{GRID}_k{kappa}.json", out)
     n = n0.copy()
     for d in degs:
         t = time.time()
@@ -219,17 +243,16 @@ def stage_scan(kappa):
         dd = diag(n, mod)
         row = dict(offset=d, dE=info["E"] - E0, mu=info["mu"], res=info["res"], it=info["it"],
                    ED=info["ED"], sec=time.time() - t, **dd)
-        out["relaxed"].append(row); out["relaxed"].sort(key=lambda r: r["offset"]); save(f"scan_{GRID}_k{kappa}.json", out)
-        np.save(os.path.join(OUT, f"scan_{GRID}_k{kappa}_{d}.npy"), n)
+        out["relaxed"].append(row); out["relaxed"].sort(key=lambda r: r["offset"]); save(f"scan{TAG}_{GRID}_k{kappa}.json", out)
+        np.save(os.path.join(OUT, f"scan{TAG}_{GRID}_k{kappa}_{d}.npy"), n)
         print(row, flush=True)
 
 
 def stage_ramp(kappa, T, tauf=1.5):
     """Overdamped (G-metric gradient flow, as PHY-83) with a torque -tau(t) c, tau ramped 0 -> tauf*tau_c -> 0
-    linearly over total time T.  tau_c = max |mu| from the relaxed scan (DERIVED from milestone 2)."""
+    linearly over total time T.  tau reference = rigid threshold |E_DMI(c0)| (DERIVED, fixed before relaxation)."""
     lat = lattice(); mod = Model(lat, kappa)
-    sc = ld(f"scan_{GRID}_k{kappa}.json")
-    tauc = max(abs(r["mu"]) for r in sc["relaxed"] if r["mu"] is not None)
+    tauc = abs(ld(f"base_{GRID}_k{kappa}.json")["ED"])   # rigid max dE/dc = |E_DMI| (pure 1st harmonic, DERIVED)
     n = np.load(os.path.join(OUT, f"base_{GRID}_k{kappa}.npy"))
     dt = DT[GRID]; steps = int(T / dt); hist = []; cun = 0.0; cprev = mod.c(n)
     for s in range(steps + 1):
@@ -242,7 +265,7 @@ def stage_ramp(kappa, T, tauf=1.5):
         n = H.normalize(n + dt * u, lat)
         if s % 25 == 0:
             cnow = mod.c(n); cun += wrap(cnow - cprev); cprev = cnow
-            hist.append([t, tau, math.degrees(cun), NORM * E])
+            hist.append([t, tau, math.degrees(cun), NORM * E, float(abs(mod.S(n)))])
         if s % 2000 == 0:
             print(f" t={t:.1f} tau/tauc={tau/tauc:.3f} c_unwrapped={math.degrees(cun):.1f}", flush=True)
             save(f"ramp_{GRID}_k{kappa}_T{T:g}.json", dict(kappa=kappa, T=T, tauc=tauc, tauf=tauf, hist=hist))
@@ -261,10 +284,11 @@ def stage_report():
         L.append(f"[{k}] free min: E={b['E']:.6f} E2={b['E2']:.5f} E4={b['E4']:.5f} ED={b['ED']:+.5f} EZ={b['EZ']:.5f} "
                  f"Q={b['Q']:.4f} R={b['R']:.4f} tilt={b['tilt']:.2f} c0={b['c_deg']:.2f}deg min n3={b['min_n3']:.4f} "
                  f"it={b['it']} res={b['res']:.1e}  virial (E4-E2-2ED-3EZ)/E={(b['E4']-b['E2']-2*b['ED']-3*b['EZ'])/b['E']:+.3f}")
-    for f in sorted(glob.glob(os.path.join(OUT, "scan_*_k*.json"))):
+    for f in sorted(glob.glob(os.path.join(OUT, "scan*_k*.json"))):
         o = ld(os.path.basename(f)); k = o["kappa"]
         r = np.array(o["rigid"])
-        L.append(f"[scan {o['grid']} kappa={k}] rigid internal rotation (deg: dE): " +
+        tg = os.path.basename(f).split("_")[0]
+        L.append(f"[{tg} {o['grid']} kappa={k}] rigid internal rotation (deg: dE): " +
                  ", ".join(f"{a:.0f}:{e:+.3e}" for a, e, _ in r))
         ln = ax[0].plot(r[:, 0], r[:, 1], "-", label=f"rigid k={k}")[0]
         rel = o["relaxed"]
@@ -275,7 +299,7 @@ def stage_report():
             for x in rel:
                 L.append(f"   relaxed c0+{x['offset']:3d}: dE={x['dE']:+.4e} dE/dc(mu)={x['mu']:+.4e} Q={x['Q']:.4f} "
                          f"R={x['R']:.3f} tilt={x['tilt']:.2f} min_n3={x['min_n3']:.3f} c={x['c_deg']:.2f} "
-                         f"it={x['it']} res={x['res']:.1e} rigid={np.interp(x['offset'], r[:,0], r[:,1]):+.4e}")
+                         f"|S|={x['absS']:.0f} it={x['it']} res={x['res']:.1e} rigid={np.interp(x['offset'], r[:,0], r[:,1]):+.4e}")
             emax = max(e); L.append(f"   relaxed barrier (max dE over scan) = {emax:+.4e}; rigid barrier = {r[:,1].max():+.4e}; "
                                     f"ratio relaxed/rigid = {emax / r[:,1].max() if r[:,1].max() > 0 else float('nan'):.3f}")
     ax[0].set_xlabel("phase c - c0 (deg)"); ax[0].set_ylabel("E - E(c0)  [Sutcliffe units]")
@@ -292,12 +316,18 @@ def stage_report():
             ax[0].plot(h[:, 1] / o["tauc"], h[:, 2], label=f"k={o['kappa']} T={T:g}")
             ax[1].plot(h[:, 0] / T, h[:, 2], label=f"k={o['kappa']} T={T:g}")
             L.append(f"[ramp k={o['kappa']} T={T:g}] tau_c={o['tauc']:.4e} tau_max/tau_c={o['tauf']} Q_end={o.get('Q_end')} "
-                     f"total phase turned={h[-1,2]:.1f}deg")
+                     f"total phase turned={h[-1,2]:.1f}deg  min|S|/|S0|={h[:,4].min()/h[0,4]:.3f}")
             # first slip: c passes c0+180 on the up-ramp
             sl = np.where(h[:, 2] > 180)[0]
             if len(sl):
-                i = sl[0]; L.append(f"   first slip (c-c0 > 180deg) at t={h[i,0]:.1f} tau/tau_c={h[i,1]/o['tauc']:.4f} "
+                i = sl[0]; L.append(f"   first time unwrapped c-c0 > 180deg (unreliable once |S| collapses) at t={h[i,0]:.1f} tau/tau_c={h[i,1]/o['tauc']:.4f} "
                                     f"(up-ramp={h[i,0] <= T/2})")
+            tt = h[:, 0]; rate = np.abs(np.gradient(h[:, 2], tt)); Sr = h[:, 4] / h[0, 4]
+            run = (rate > 60) | (Sr < 0.6)      # ASSUMED 'running/deformed' criterion
+            iu = np.where(run & up)[0]; idn = np.where(run & ~up)[0]
+            L.append(f"   running criterion (|dc/dt|>60deg/t or |S|<0.6|S0|): onset tau/tau_ref (up) = "
+                     f"{h[iu[0],1]/o['tauc'] if len(iu) else float('nan'):.3f}, last running tau/tau_ref (down) = "
+                     f"{h[idn[-1],1]/o['tauc'] if len(idn) else float('nan'):.3f}, final |S|/|S0| = {Sr[-1]:.3f}, final c mod 360 = {h[-1,2]%360:.1f}")
             for lev in (0.5, 0.25):
                 iu = np.argmin(abs(h[up, 1] / o["tauc"] - lev)); idn = np.argmin(abs(h[~up, 1] / o["tauc"] - lev))
                 cu = h[up][iu, 2]; cd = h[~up][idn, 2]
