@@ -42,6 +42,8 @@ NORM = H.NORM
 GRIDS = {"A": (51, 0.20), "B": (63, 0.16), "C": (77, 0.13)}   # same box +-5 (C: +-4.94)
 DT = {"A": 0.02, "B": 0.0128, "C": 0.0085}
 LAMS = [0.0, 0.03, 0.1, 0.3, 1.0, 3.0, 10.0]                      # ASSUMED fixed log scan
+if os.environ.get("LAMS"):
+    LAMS = [float(x) for x in os.environ["LAMS"].split(",")]   # subset (same values) for the fine grid
 TAU = (1 + 5 ** 0.5) / 2
 
 
@@ -220,16 +222,23 @@ def stage_orient(grid, kind, lam):
         rigid.append([float(a), energy_grad(np.einsum("ij,j...->i...", Rz(math.radians(a)), n0), lat, cr)[0] * NORM - E0])
     print("rigid", rigid, flush=True)
     rel = []
-    for a in (per / 3, per / 2 * 0.9, per / 2):
-        n = np.einsum("ij,j...->i...", Rz(math.radians(a)), n0)
-        n = H.normalize(n, lat)
-        n, info = relax(n, lat, cr, dt=DT[grid], maxit=30000)
-        dc = math.degrees(phase_c(n, lat) - c0)
-        rel.append(dict(a=a, dE=info["E"] - E0, dc_deg=(dc + 180) % 360 - 180, Q=H.hopf_charge(n, lat.h),
-                        tilt=axis_tilt(n, lat)[0], it=info["it"], res=info["res"]))
-        print(grid, kind, lam, rel[-1], flush=True)
+    NIT = int(os.environ.get("NIT", "3000"))
+    angs = [float(x) for x in os.environ["ANGLES"].split(",")] if os.environ.get("ANGLES") else [0.0, per / 3, per / 2 * 0.9]
+    for a in angs:  # a=0 is the CONTROL: same relaxation budget from the unrotated state
+        n = H.normalize(np.einsum("ij,j...->i...", Rz(math.radians(a)), n0), lat)
+        traj = []
+        for blk in range(NIT // 200):
+            n, info = relax(n, lat, cr, dt=DT[grid], maxit=200, tol=float(os.environ.get("TOL", "2e-5")))
+            dc = math.degrees(phase_c(n, lat) - c0); dc = (dc + 180) % 360 - 180
+            traj.append([(blk + 1) * 200, info["E"] - E0, dc, info["res"]])
+            print(f"  a={a:.1f} it={(blk+1)*200} dE={info['E']-E0:+.3e} dc={dc:+.3f} res={info['res']:.2e}", flush=True)
+            if info["res"] < 2e-5:
+                break
+        rel.append(dict(a=a, dE=traj[-1][1], dc_deg=traj[-1][2], Q=H.hopf_charge(n, lat.h),
+                        tilt=axis_tilt(n, lat)[0], it=traj[-1][0], res=traj[-1][3], traj=traj))
+        save(f"orient_{grid}_{kind}_{lam}{os.environ.get('TAG','')}.json", dict(grid=grid, kind=kind, lam=lam, E0=E0, rigid=rigid, relaxed=rel))
     out = dict(grid=grid, kind=kind, lam=lam, E0=E0, rigid=rigid, relaxed=rel)
-    save(f"orient_{grid}_{kind}_{lam}.json", out)
+    save(f"orient_{grid}_{kind}_{lam}{os.environ.get('TAG','')}.json", out)
 
 
 def stage_rotate(grid, kind, lam, Omax=0.02, T=600.0):
@@ -238,7 +247,7 @@ def stage_rotate(grid, kind, lam, Omax=0.02, T=600.0):
     = c - th. Locking + steps would show as stick-slip of c (jumps of period 90/72 deg) and hysteresis."""
     lat = lattice(grid)
     n = np.load(f"{OUT}/scan_{grid}_{kind}_{lam}.npy")
-    dt = DT[grid]; steps = int(T / dt)
+    dt = float(os.environ.get("RDT", DT[grid])); steps = int(T / dt)   # RDT: explicit-step override
     th = 0.0; c_prev = phase_c(n, lat); c_un = 0.0; hist = []
     for s in range(steps):
         t = s * dt
@@ -253,11 +262,80 @@ def stage_rotate(grid, kind, lam, Omax=0.02, T=600.0):
             c = phase_c(n, lat); d = (c - c_prev + math.pi) % (2 * math.pi) - math.pi
             c_un += d; c_prev = c
             hist.append([t, Om, math.degrees(th), math.degrees(c_un), NORM * E])
-        if s % 2000 == 0:
+        if s % 500 == 0:
             print(f"  t={t:.1f} Om={Om:.4f} th={math.degrees(th):.2f} c={math.degrees(c_un):.2f}", flush=True)
             save(f"rotate_{grid}_{kind}_{lam}.json", dict(hist=hist, Omax=Omax, T=T, Q=None))
     save(f"rotate_{grid}_{kind}_{lam}.json", dict(hist=hist, Omax=Omax, T=T, Q=H.hopf_charge(n, lat.h)))
 
+
+def stage_report():
+    import glob
+    import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
+    def ld(f):
+        return json.load(open(f)) if os.path.exists(f) else None
+    lines = []
+    fig, ax = plt.subplots(1, 3, figsize=(15, 4.2))
+    for g, ls in (("A", "-"), ("B", "--"), ("C", ":")):
+        for k, col in (("oct", "C0"), ("ico", "C3")):
+            r = ld(f"{OUT}/scan_{g}_{k}.json") or []
+            p1 = ld(f"{OUT}/scan_{g}_{k}_part1.json") or []     # earlier (interrupted) continuation run
+            r = sorted({x["lam"]: x for x in p1 + r}.values(), key=lambda x: x["lam"])
+            if not r:
+                continue
+            L = [max(x["lam"], 0.01) for x in r]
+            ax[0].semilogx(L, [x["E"] for x in r], ls, color=col, marker="o", label=f"{k} grid {g}")
+            ax[1].semilogx(L, [x["Q"] for x in r], ls, color=col, marker="o")
+            ax[2].loglog(L, [x["R"] for x in r], ls, color=col, marker="o")
+            lines.append(f"[scan grid {g} crystal {k}] (h={GRIDS[g][1]})")
+            for x in r:
+                lines.append(f"   lam={x['lam']:<6} E={x['E']:.5f} E2={x['E2']:.4f} E4={x['E4']:.4f} EV={x['EV']:.5f} "
+                             f"Q={x['Q']:.4f} R_rms={x['R']:.3f} virial(E4-E2-3EV)/E={x['virial']:+.4f} "
+                             f"tilt={x['tilt_deg']:.2f}deg min_n3={x['min_n3']:.3f} it={x['it']} res={x['res']:.1e}")
+    ax[0].set_xlabel("lambda (0 plotted at 0.01)"); ax[0].set_ylabel("E (Sutcliffe units)"); ax[0].legend(fontsize=7)
+    ax[1].set_xlabel("lambda"); ax[1].set_ylabel("Hopf charge Q"); ax[1].set_ylim(0, 1.1)
+    ax[2].set_xlabel("lambda"); ax[2].set_ylabel("rms size R")
+    fig.suptitle("PHY-85: Q=1 hopfion vs target-space crystal strength (solid A h=0.20, dashed B h=0.16)")
+    fig.tight_layout(); fig.savefig(os.path.join(HERE, "hopfion_internal_crystal_scan.png"), dpi=110)
+    fig, ax = plt.subplots(1, 2, figsize=(12, 4.2))
+    for f in sorted(glob.glob(f"{OUT}/orient_*.json")):
+        o = ld(f); g, k, lam = o["grid"], o["kind"], o["lam"]
+        a = [x[0] for x in o["rigid"]]; e = [x[1] for x in o["rigid"]]
+        ax[0].plot(a, e, "-o" if g == "A" else "--s", label=f"rigid {k} lam={lam} grid {g}")
+        for x in o["relaxed"]:
+            ax[0].plot([x["a"]], [x["dE"]], "k*" if g == "A" else "kx", ms=9)
+        lines.append(f"[orient grid {g} crystal {k} lam={lam}] E0={o['E0']:.6f}")
+        lines.append("   rigid internal rotation a (deg), dE: " + ", ".join(f"{x[0]:.0f}:{x[1]:+.2e}" for x in o["rigid"]))
+        for x in o["relaxed"]:
+            lines.append(f"   relaxed from a={x['a']:.1f}: dE={x['dE']:+.2e} final phase shift dc={x['dc_deg']:+.2f}deg "
+                         f"Q={x['Q'] if x['Q'] is None else round(x['Q'], 4)} axis tilt={x['tilt'] if x['tilt'] is None else round(x['tilt'], 2)}deg "
+                         f"it={x['it']} res={x['res']:.1e}  rigid(a)={np.interp(x['a'], a, e):.2e}")
+    ax[0].set_xlabel("internal rotation about vacuum axis (deg)"); ax[0].set_ylabel("E - E_min")
+    ax[0].set_title("rigid (lines) vs relaxed (stars A, x B)"); ax[0].legend(fontsize=7)
+    for f in sorted(glob.glob(f"{OUT}/rotate_*.json")):
+        o = ld(f); hst = np.array(o["hist"])
+        if len(hst) == 0:
+            continue
+        nm = os.path.basename(f)[7:-5]
+        ax[1].plot(hst[:, 2], hst[:, 3] - hst[:, 2], label=nm)
+        lines.append(f"   max |E(t)-E(0)| = {np.abs(hst[:,4]-hst[0,4]).max():.2e}  (rigid barrier for comparison in orient)")
+        lines.append(f"[rotate {nm}] Omax={o['Omax']} T={o['T']} final crystal angle={hst[-1,2]:.1f}deg "
+                     f"knot phase={hst[-1,3]:.1f}deg final lag={hst[-1,3]-hst[-1,2]:+.2f}deg Q_end={o['Q']} "
+                     f"max|lag|={np.abs(hst[:,3]-hst[:,2]).max():.2f}deg")
+        up = hst[hst[:, 0] < o["T"] / 2]; dn = hst[hst[:, 0] >= o["T"] / 2]
+        for Om in ((0.25, 0.5, 0.75) if len(dn) else ()):
+            Oq = Om * o["Omax"]
+            iu = np.argmin(abs(up[:, 1] - Oq)); idn = np.argmin(abs(dn[:, 1] - Oq))
+            lines.append(f"   Omega={Oq:.4f}: lag up-ramp={up[iu,3]-up[iu,2]:+.3f}deg  down-ramp={dn[idn,3]-dn[idn,2]:+.3f}deg")
+    ax[1].set_xlabel("crystal angle (deg)"); ax[1].set_ylabel("knot phase - crystal angle (deg)")
+    ax[1].set_title("rotating internal crystal (ramp up/down)"); ax[1].legend(fontsize=7)
+    fig.tight_layout(); fig.savefig(os.path.join(HERE, "hopfion_internal_crystal_orient.png"), dpi=110)
+    open(os.path.join(HERE, "hopfion_internal_crystal_results.txt"), "w").write(
+        "PHY-85 hopfion with target-space crystal -- results (generated by hopfion_internal_crystal.py report)\n"
+        + "\n".join(lines) + "\n")
+    print("\n".join(lines))
+
+
+HERE = os.path.dirname(os.path.abspath(__file__))
 
 if __name__ == "__main__":
     st = sys.argv[1]
@@ -266,7 +344,9 @@ if __name__ == "__main__":
     elif st == "orient":
         stage_orient(sys.argv[2], sys.argv[3], float(sys.argv[4]))
     elif st == "rotate":
-        stage_rotate(sys.argv[2], sys.argv[3], float(sys.argv[4]))
+        stage_rotate(sys.argv[2], sys.argv[3], float(sys.argv[4]), *[float(x) for x in sys.argv[5:7]])
+    elif st == "report":
+        stage_report()
     elif st == "check":
         print("ico axes", AX.round(4)); print("ico vertex v", (ICO_S * (ICO_C0 - ((VICO @ AX.T) ** 6).sum(1))).round(6))
         print("ico v range", ICO_S * (ICO_C0 + _raw.min()), ICO_S * (ICO_C0 + _raw.max()))
