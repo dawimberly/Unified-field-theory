@@ -1,0 +1,11 @@
+PHY-87 Sec. 8.1 robustness of underdamped gap (grid A, kappa=0.5, eta=0.2 ASSUMED) -- PRELIMINARY
+seed 0 = unperturbed; seeds >0 = 1e-4 random perturbation of the initial field (ASSUMED amplitude)
+T=50 rate=0.06000 n=1: release 0.744+-nan  recapture 0.720+-nan  gap 0.024+-nan  (runs: s0 rel=0.744 rec=0.720)  Q 1.00000..1.00000
+T=100 rate=0.03000 n=1: release 0.708+-nan  recapture 0.336+-nan  gap 0.372+-nan  (runs: s0 rel=0.708 rec=0.336)  Q 1.00000..1.00000
+T=200 rate=0.01500 n=4: release 0.675+-0.000  recapture 0.447+-0.000  gap 0.228+-0.000  (runs: s0 rel=0.675 rec=0.447; s11 rel=0.675 rec=0.447; s13 rel=0.675 rec=0.447; s12 rel=0.675 rec=0.447)  Q 0.99843..1.00000
+T=400 rate=0.00750 n=2: release 0.643+-0.000  recapture 0.387+-0.000  gap 0.257+-0.000  (runs: s1 rel=0.643 rec=0.387; s0 rel=0.643 rec=0.387)  Q 0.99998..1.00001
+T=800 rate=0.00375 n=3: release 0.618+-0.000  recapture 0.419+-0.000  gap 0.199+-0.000  (runs: s1 rel=0.618 rec=0.419; s2 rel=0.618 rec=0.419; s3 rel=0.618 rec=0.419)  Q 0.99989..1.00001
+pooled run-to-run gap scatter = 0.0e+00 (max over rates with n>1): perturbed repeats are identical to 3 digits
+FITTED unweighted linear extrapolation, rates <= 0.03 (4 rates): gap(0) = 0.180 +- 0.033 (residual-scaled, dof=2), slope 6.0 +- 1.9
+FITTED unweighted linear extrapolation, rates <= 0.015 (3 slowest): gap(0) = 0.213 +- 0.047 (residual-scaled, dof=1), slope 1.7 +- 4.8
+mean gap over rates <= 0.0075 (per-rate means): 0.228, spread of means 0.041

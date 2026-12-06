@@ -20,14 +20,16 @@ def rotz(n, a):
     c, s = math.cos(a), math.sin(a); m = n.copy(); m[0] = c * n[0] - s * n[1]; m[1] = s * n[0] + c * n[1]; return m
 
 
-def run(T):
+def run(T, seed=0):
     lat = S.lattice("A"); mod = S.Model(lat, KAPPA)
     n = np.load(os.path.join(OUT, "base_A_k0.5.npy")); c0 = mod.c(n); S0 = abs(mod.S(n))
     E0 = S.NORM * mod.eg(n)[0]
     v0 = np.zeros_like(n); v0[0] = -n[1]; v0[1] = n[0]; v0[:, lat.mask] = 0
     I0 = lat.h ** 3 * (v0 * v0).sum(); Om_ud = (FC / S.NORM) / (ETA * I0)
+    if seed:   # tiny independent perturbation (ASSUMED amplitude 1e-4, fixed seed) of the initial field
+        n = H.normalize(n + float(os.environ.get("AMP", "1e-4")) * np.random.default_rng(seed).normal(size=n.shape), lat)
     vel = np.zeros_like(n); al = 0.0; hist = []; Qs = []; cprev = c0; cun = 0.0; t0 = time.time()
-    steps = int(round(T / DT)); name = f"inertia_A_k0.5_T{T:g}.json"
+    steps = int(round(T / DT)); name = f"inertia_A_k0.5_T{T:g}.json" if not seed else f"inertia_A_k0.5_T{T:g}_s{seed}.json"
     for s in range(steps + 1):
         t = s * DT; Om = 1.5 * Om_ud * (2 * t / T if t < T / 2 else 2 * (T - t) / T)
         m = rotz(n, al)
@@ -81,4 +83,4 @@ def report():
 
 
 if __name__ == "__main__":
-    run(float(sys.argv[2])) if sys.argv[1] == "run" else report()
+    run(float(sys.argv[2]), int(sys.argv[3]) if len(sys.argv) > 3 else 0) if sys.argv[1] == "run" else report()

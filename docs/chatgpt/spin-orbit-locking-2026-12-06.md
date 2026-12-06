@@ -498,3 +498,42 @@ Script [`physics/spin_orbit_inertia.py`](physics/spin_orbit_inertia.py), results
 - **Caveats:** grid A only (barrier ~10 % low vs B/C); no noise; the true inertial threshold is below the Ω_ud estimate
   (release at 0.64–0.74); grid B was **not** run because the result is promising but not clean enough to justify it.
   **Not run:** a second η, a quasi-static recapture scan with constant-Ω holds, noise.
+
+## 8.1 Firm-up of the inertia gap (lean, PRELIMINARY)
+
+Script [`physics/spin_orbit_inertia_robust.py`](physics/spin_orbit_inertia_robust.py) (runs from `spin_orbit_inertia.py`),
+results [`physics/spin_orbit_inertia_robust_results.txt`](physics/spin_orbit_inertia_robust_results.txt), plot
+[`physics/spin_orbit_inertia_robust.png`](physics/spin_orbit_inertia_robust.png). Same setup as Sec. 8 (grid A, κ = 0.5,
+η = 0.2 ASSUMED, rates in Ω_ud per time). Added: a slower rate, T = 800 (rate 0.00375), and repeats with perturbed initial
+fields.
+
+| rate | n runs | release | recapture | gap |
+|---|---|---|---|---|
+| 0.0600 | 1 | 0.744 | 0.720 | 0.024 |
+| 0.0300 | 1 | 0.708 | 0.336 | 0.372 |
+| 0.0150 | 4 (unperturbed + 3 kicks of 3×10⁻²) | 0.675 ± 0.000 | 0.447 ± 0.000 | 0.228 ± 0.000 |
+| 0.0075 | 2 (unperturbed + 1 kick of 10⁻⁴) | 0.643 ± 0.000 | 0.387 ± 0.000 | 0.257 ± 0.000 |
+| 0.00375 | 3 (kicks of 10⁻⁴) | 0.618 ± 0.000 | 0.419 ± 0.000 | 0.199 ± 0.000 |
+
+- **Reproducibility (DERIVED from the runs): the recapture is exactly reproducible.** All repeats agree to the printed
+  3 digits, even with a 3×10⁻² random kick to the initial field (lag histories agree to about 10⁻⁴ relative). The
+  dynamics is deterministic and damped, so a kick relaxes before the drive acts, and the "scatter" of 0 is not a real
+  noise estimate. **True independent scatter is UNVERIFIED: it needs thermal or driven noise, which was not run.**
+- The 3×10⁻² kicks temporarily lowered the initial Q checkpoint (0.998 at t = 0) before relaxing back to 1. Q is
+  1.0000 ± 0.0001 at every later checkpoint in all runs.
+- **Gap versus rate:** 0.372, 0.228, 0.257, 0.199 for the four slowest rates. Release keeps falling (0.708 → 0.618) and
+  recapture stays at 0.34–0.45, so the gap does not close within 8×; it shrinks slowly.
+- **Extrapolation (FITTED, unweighted linear in rate; error from rate-to-rate residuals, since run scatter is 0):**
+  - Rates ≤ 0.03 (4 points): gap(0) = **0.18 ± 0.03** (2 degrees of freedom).
+  - Rates ≤ 0.015 (3 points): gap(0) = **0.21 ± 0.05** (1 degree of freedom).
+  - Both are nonzero at about 5σ (4 points) and 4σ (3 points).
+  - The mean of the three slowest rates is 0.23, with a spread of means of 0.04.
+- **Verdict: preliminary, leaning true hysteresis, now somewhat firmer.** The gap is repeatable, shrinks more slowly than
+  the overdamped case did (0.22 → 0.08), and extrapolates to a nonzero 0.18–0.21 Ω_ud. The linear form is ASSUMED; a
+  slowly closing gap (for example logarithmic in rate) cannot be excluded by 8× of range.
+- **Caveats:**
+  - Recapture is not monotone in rate (0.336, 0.447, 0.387, 0.419).
+  - The errors have 1–2 degrees of freedom.
+  - The perturbations were deterministic-relaxing.
+  - One η and grid A only.
+  - **Not run:** 0.0019 (about 30 minutes of wall time), noise, a second η, grid B.
