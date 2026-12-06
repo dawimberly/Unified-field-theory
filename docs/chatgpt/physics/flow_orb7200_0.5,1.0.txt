@@ -1,0 +1,3 @@
+[orb7200] N=7200 R=0.5: E_Hopf=402.442 (Ward 394.784) -> E=268.348 after 29999 steps, A=0.987: Hopf-like local minimum kept
+[orb7200] N=7200 R=1.0: E_Hopf=321.435 (Ward 315.827) -> E=0.000 after 29999 steps, A=0.000: UNWOUND (A<0.2)
+# stage flow done in 3784.8s

@@ -1,0 +1,3 @@
+[rand9600] N=9600 R=0.5: E_Hopf=395.232 (Ward 394.784) -> E=308.307 after 29999 steps, A=0.993: Hopf-like local minimum kept
+[rand9600] N=9600 R=1.0: E_Hopf=316.133 (Ward 315.827) -> E=260.664 after 29999 steps, A=0.891: Hopf-like local minimum kept
+# stage flow done in 5346.5s

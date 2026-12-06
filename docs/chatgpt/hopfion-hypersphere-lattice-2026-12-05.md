@@ -140,3 +140,13 @@ Connection to PHY-83: PHY-83's flat-space knot released by a smooth tilt (pitchf
 2. A lattice Hopf invariant (preimage linking) instead of the A proxy.
 3. Full-field ramps on a lattice where Q = 1 survives, with a physically motivated torque (e.g. the PHY-83 push).
 4. Alternative "crystal" placements: crystal in the target sphere (anisotropy in n), or in an extra dimension.
+
+## Addendum (7:05 PM CST): final background runs
+
+All three background runs finished; raw lines copied verbatim from /tmp/hyper_s3.
+
+- Symmetric N=7200, R=0.5: E 402.442 -> 268.348 after 29,999 steps, alignment 0.987, Hopf-like local minimum kept. R=1.0: UNWOUND (E -> 0).
+- Random N=9600: R=0.5 kept (E 308.307, alignment 0.993); R=1.0 kept (E 260.664, alignment 0.891).
+- Symmetric N=7200 orientation landscape (R=1): relative anisotropy 1.009e-05 (vs 4.49e-03 at N=600, 5.73e-03 at N=1440); E4 range 0.0032 out of ~315.8.
+
+Conclusion (DERIVED from these runs): the first lattices where the Q=1 knot survives (N=7200 symmetric at R=0.5, N=9600 random) have crystal orientation pull of order 1e-5 of the knot energy, about 500x weaker than on the coarse lattices that showed strong steps. In this discretization, crystal-locked stepwise tilting and a surviving knot do not coexist. Caveats from the main write-up still apply (equal-weight discretization, alignment stand-in for Q, unconverged flows).
