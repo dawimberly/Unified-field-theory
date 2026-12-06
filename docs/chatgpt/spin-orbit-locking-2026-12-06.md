@@ -333,3 +333,129 @@ Initialisations (ASSUMED): unperturbed; random noise 0.01; and two symmetry-brea
 - Grid-B seeded string; grid B with K = 18; grid C.
 - Climbing image (the top is resolved by K = 18 plus a parabolic estimate instead).
 - Ramps with a physical drive; underdamped ramps; ramps on grid B.
+
+## 7. Physical drive and grid convergence (2026-12-06, second follow-up)
+
+Scripts: [`physics/spin_orbit_drive.py`](physics/spin_orbit_drive.py) (drive),
+[`physics/spin_orbit_gridconv.py`](physics/spin_orbit_gridconv.py) (grid helpers) and
+[`physics/spin_orbit_drive_report.py`](physics/spin_orbit_drive_report.py) (analysis). Results:
+[`physics/spin_orbit_drive_results.txt`](physics/spin_orbit_drive_results.txt). Plots:
+[`physics/spin_orbit_drive_ramp.png`](physics/spin_orbit_drive_ramp.png) and
+[`physics/spin_orbit_barrier_grid.png`](physics/spin_orbit_barrier_grid.png). All runs use κ = 0.5 and overdamped
+dynamics.
+
+### 7.1 Drive: chosen and fixed before any run
+
+**Option (a): the DMI's internal frame rotates about the vacuum axis by α(t)**, so E_α[n] = E₀[R_α n]. Physically, the
+chiral (spin–orbit) environment that sets the knot's handedness slowly turns.
+- **Exact transformation (DERIVED):** in the frame co-rotating with the DMI, the dynamics is the same G-metric flow plus
+  a uniform rigid rotation Ω e₃ × n, with Ω = α̇.
+- **Why it is physical:** this is the symmetry generator applied pointwise. Unlike the PHY-87 phase torque −τc, it has
+  no 1/|S| singularity and does not wind the measured phase directly; the knot has to lag the frame and climb the
+  landscape.
+- **Collective estimate (DERIVED):** ċ = Ω − (dE/dc)/I with I = ⟨v, Gv⟩h³ = 110.21, where v = e₃ × n₀ is the rigid
+  rotation mode. This gives Ω_c(est) = F_c/(NORM·I) = 0.3323 from the string threshold F_c = 0.0820.
+- **Strength set a priori (ASSUMED):** Ω ramps 0 → 1.5 Ω_c(est) → 0 over a total time T, with T = 40, 80, 120, 160,
+  240, 400 and 800 (a 20× span).
+- **Criterion (from the brief):** release is the moment the lag passes 180° (the saddle position); a genuine slip is
+  the lag passing 360°. E − E₀, coherence and Q are recorded at those moments.
+
+### 7.2 True static threshold (DERIVED, constant-drive bracket over 150 time units)
+
+| Ω / Ω_c(est) | 0.85 | 0.95 | 1.05 | 1.15 | 1.20 | 1.25 | 1.35 |
+|---|---|---|---|---|---|---|---|
+| outcome | locked, lag 50.5° | locked, 58.5° | locked, 68.4° | locked, 85.9° | slips (first 180° at t = 72.8) | slips (t = 38.8) | slips (t = 23.4) |
+
+- **Ω_c,true = 1.175 ± 0.025 Ω_c(est).** The rigid-mode friction I underestimates the real (deforming) knot's
+  resistance by about 18 %.
+- As a cross-check, Ω/sin(lag) from the locked runs gives 1.10–1.13 (ASSUMED sinusoidal well).
+
+### 7.3 Ramps: genuine releases over the barrier
+
+| T | rate dΩ/dt (Ω_c(est) per unit time) | released? | release Ω/Ω_c(est) (lag 180°) | on | max E − E₀ before release | min coherence | 2π slips | last slip on the down-ramp | Q range |
+|---|---|---|---|---|---|---|---|---|---|
+| 40 | 0.075 | **no** (max lag 96°) | — | — | 0.093 | 0.79 | 0 | — | 1.00000 |
+| 80 | 0.0375 | yes | 1.162 | down | 0.1695 | 0.67 | 1 | 1.162 | 0.99998–1.00000 |
+| 120 | 0.025 | yes | 1.385 | down | 0.1704 | 0.64 | 1 | 1.385 | 1.00000 |
+| 160 | 0.0187 | yes | 1.466 | down | 0.1723 | 0.62 | 1 | 1.466 | 0.99999–1.00000 |
+| 240 | 0.0125 | yes | **1.448** | up | 0.1756 | 0.59 | 2 | 1.227 | 1.00000 |
+| 400 | 0.0075 | yes | **1.364** | up | 0.1763 | 0.58 | 3 | 1.273 | 0.99999–1.00000 |
+| 800 | 0.00375 | yes | **1.290** | up | 0.1764 | 0.58 | 6 | 1.214 | 1.00000 |
+
+- **A genuine release over the barrier happens (DERIVED).**
+  - In every run with T ≥ 80, E − E₀ climbs to 0.170–0.176. That is above the grid-A string upper bound (0.169) and
+    above the grid-B/C saddle estimates (0.155 and 0.161).
+  - The orientation then really advances by 2π, Q stays at 0.99998–1.00000, and the knot relocks into the same well
+    after each slip.
+  - Switching is **step-like: discrete 2π slips**, from 1 at fast ramps up to 6 at T = 800.
+- **Coherence > 0.8 is never met during a slip** (minimum 0.58–0.67). This cannot be met by any over-the-barrier path:
+  the saddle itself has coherence 0.66–0.69 (string and pinned point). The criterion as written is too strict. The knot
+  stays knotted, with min n₃ ≈ −1, and is not unwinding.
+- At fast ramps (T ≤ 160) the release comes after the drive peak, on the down-ramp. Those runs are not quasi-static.
+
+### 7.4 Delay exponent (FITTED)
+
+Delay is measured from the moment the drive crosses Ω_c,true on the up-ramp to the moment the lag passes 180°, and fitted
+as delay = B r^(−β) over all 6 releasing rates:
+
+| threshold used (Ω_c(est) units) | β | vs fold 1/3 | vs pitchfork 1/2 |
+|---|---|---|---|
+| 1.175 (mid) | **0.258 ± 0.024** | −3.2σ | −10σ |
+| 1.15 (low end) | 0.326 ± 0.028 | −0.3σ | −6σ |
+| 1.20 (high end) | 0.171 ± 0.020 | −8σ | −17σ |
+
+- The 3 up-ramp releases alone, against the mid threshold, give β ≈ 0.28 (overshoot slope ≈ 0.72; computed by hand
+  from the table).
+- **Verdict:** β = 0.26 ± 0.02 (stat) +0.07/−0.09 (threshold). Fold-like, and within the threshold bracket of 1/3.
+  **The pitchfork (1/2) is excluded at ≥ 6σ for every threshold in the bracket.**
+- This is consistent with a saddle-node (washboard) depinning of a single well, the fold law assumed in premise P1.
+  The bracket on the static threshold dominates the error.
+- Caveats: grid A only, overdamped dynamics, no noise.
+
+### 7.5 Hysteresis vs lag
+
+- Release on the up-ramp minus the last slip on the down-ramp gives a gap of 0.221, 0.091 and 0.076 Ω_c(est) at
+  r = 0.0125, 0.0075 and 0.00375.
+- Both ends stay **above** Ω_c,true = 1.175 and approach it from above as the ramp slows, as overdamped
+  saddle-node depinning predicts with no bistability.
+- **No true hysteresis is seen. The behaviour is consistent with ramp lag** (gap shrinking toward 0). An extrapolated
+  g₀ is not fitted: there are only 3 up-ramp points.
+- The underdamped set, where real hysteresis would be expected, was **not run** (time).
+
+### 7.6 Barrier vs grid (κ = 0.5)
+
+| grid | h | rigid barrier | string saddle | phase pinned at c₀+180°, relaxed | pinned / rigid |
+|---|---|---|---|---|---|
+| A | 0.20 | 0.1839 | 0.1692 (plain-gradient string, upper bound) | 0.1424 plateau (iterations 500–1500, coherence 0.66), then rolls off to 0.135 at coherence 0.50 (not converged) | 0.77 (plateau) |
+| B | 0.16 | 0.1955 | **0.1540** (seeded, 18 images, 600 iterations, drift 7×10⁻⁴); 0.1547 (unperturbed, 12 images) | **0.1547** (residual 1.1×10⁻³, coherence 0.66, Q = 1.0000) | **0.791** |
+| C | 0.13 | 0.2018 | — | **0.1609** (3000 iterations, residual 3.5×10⁻⁴, coherence 0.665, Q = 1.0000) | **0.797** |
+
+Bases: A residual 2.7×10⁻³; B refined to 2.3×10⁻³ (6000 iterations); C started from B, 4000 iterations, residual
+2.0×10⁻³, Q = 1.0000.
+
+- **Correction to Sec. 6.** The grid-A string value 0.1692 was not converged. Its plain gradient flow is slow, and the
+  heavy-ball phase-pinned relaxation reaches 0.142 at the same symmetric point. On grid B the pinned point and the string
+  agree (0.1547 vs 0.1540). So the grid-A "0.92 of rigid" ratio is withdrawn; the better estimate is about 0.77–0.79.
+- **Trend:** the barrier/rigid ratio settles at **0.79–0.80 on B and C**. The absolute barrier rises with refinement
+  (0.142 → 0.155 → 0.161, as does the rigid barrier). So the absolute height is **not converged**, but it is positive
+  and growing.
+- On grid A, the phase-pinned state at c₀ + 180° loses coherence (0.5) and keeps falling. This is the coarse-grid
+  low-coherence channel seen before. It does not appear on B within 3000 iterations.
+
+### 7.7 Updated verdict
+
+- With a physical drive (the chiral frame rotating), **the DMI-locked knot does what the target needs**: it stays
+  trapped below a static threshold Ω_c,true; releases over a real barrier in discrete 2π steps with Q = 1; and relocks
+  into the same well.
+- The release delay follows a **fold-like law: β = 0.26 ± 0.02 (+0.07/−0.09), pitchfork excluded**.
+- What it does **not** give: several distinct locked directions (one handedness only), true hysteresis in overdamped
+  dynamics, or a converged absolute barrier.
+- Grid-A drive numbers carry the grid-A barrier error, which is about 10 % below grid B/C.
+
+**Not run:**
+- Underdamped ramps.
+- Drive ramps on grid B.
+- A finer threshold bracket (between 1.15 and 1.20).
+- A heavy-ball string or climbing image.
+- A grid-C string (only the phase-pinned single point was run).
+- κ = 0.25 and 0.75 drives.

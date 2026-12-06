@@ -1,0 +1,69 @@
+PHY-87 physical drive (rotating DMI frame) and grid convergence -- results (spin_orbit_drive_report.py)
+saddle (grid A string, a2aeeea) = 0.1692; Omega_c = F_c/(NORM I) DERIVED rigid-collective estimate
+drive ramps (Omega 0 -> 1.5 Omega_c -> 0 over T; overdamped):
+   T=40 r=0.0750/t  max lag=95.9deg  max E-E0=0.0925  min coh=0.786  slips=0  Q 1.00000..1.00000
+   T=80 r=0.0375/t  max lag=400.5deg  max E-E0=0.1695  min coh=0.666  slips=1  Q 0.99998..1.00000
+      release (lag 180) at Omega/Oc=1.162 (up=False) t=49.0  E max before=0.1695 min coh before=0.667
+      full 2pi (lag 360) at Omega/Oc=0.952 t=54.6  min coh during slip=0.666
+      last slip crossing at Omega/Oc=1.162 (down-ramp=True)
+   T=120 r=0.0250/t  max lag=425.0deg  max E-E0=0.1704  min coh=0.644  slips=1  Q 1.00000..1.00000
+      release (lag 180) at Omega/Oc=1.385 (up=False) t=64.6  E max before=0.1704 min coh before=0.645
+      full 2pi (lag 360) at Omega/Oc=1.265 t=69.4  min coh during slip=0.644
+      last slip crossing at Omega/Oc=1.385 (down-ramp=True)
+   T=160 r=0.0187/t  max lag=440.5deg  max E-E0=0.1723  min coh=0.617  slips=1  Q 0.99999..1.00000
+      release (lag 180) at Omega/Oc=1.466 (up=False) t=81.8  E max before=0.1723 min coh before=0.618
+      full 2pi (lag 360) at Omega/Oc=1.380 t=86.4  min coh during slip=0.617
+      last slip crossing at Omega/Oc=1.466 (down-ramp=True)
+   T=240 r=0.0125/t  max lag=784.0deg  max E-E0=0.1756  min coh=0.587  slips=2  Q 1.00000..1.00000
+      release (lag 180) at Omega/Oc=1.448 (up=True) t=115.8  E max before=0.1756 min coh before=0.587
+      full 2pi (lag 360) at Omega/Oc=1.497 t=120.2  min coh during slip=0.587
+      last slip crossing at Omega/Oc=1.227 (down-ramp=True)
+   T=400 r=0.0075/t  max lag=1156.2deg  max E-E0=0.1763  min coh=0.581  slips=3  Q 0.99999..1.00000
+      release (lag 180) at Omega/Oc=1.364 (up=True) t=181.8  E max before=0.1763 min coh before=0.581
+      full 2pi (lag 360) at Omega/Oc=1.398 t=186.4  min coh during slip=0.581
+      last slip crossing at Omega/Oc=1.273 (down-ramp=True)
+   T=800 r=0.0037/t  max lag=2237.1deg  max E-E0=0.1764  min coh=0.580  slips=6  Q 1.00000..1.00000
+      release (lag 180) at Omega/Oc=1.290 (up=True) t=344.0  E max before=0.1764 min coh before=0.580
+      full 2pi (lag 360) at Omega/Oc=1.308 t=348.8  min coh during slip=0.580
+      last slip crossing at Omega/Oc=1.214 (down-ramp=True)
+   constant drive _k0.5_O0.85_T150 (done): max lag=50.5deg, final lag=50.5, never passes 180, Q=1.00000
+   constant drive _k0.5_O0.95_T150 (done): max lag=58.5deg, final lag=58.5, never passes 180, Q=1.00000
+   constant drive _k0.5_O1.05_T150 (done): max lag=68.4deg, final lag=68.4, never passes 180, Q=1.00000
+   constant drive _k0.5_O1.15_T150 (done): max lag=85.9deg, final lag=85.9, never passes 180, Q=1.00000
+   constant drive _k0.5_O1.20_T150 (done): max lag=789.2deg, final lag=789.2, first passes 180 at t=72.8, Q=1.00000
+   constant drive _k0.5_O1.25_T150 (done): max lag=1176.5deg, final lag=1176.5, first passes 180 at t=38.8, Q=0.99999
+   constant drive _k0.5_O1.35_T150 (done): max lag=1886.9deg, final lag=1886.9, first passes 180 at t=23.4, Q=0.99999
+DERIVED static threshold bracket: locked up to 1.15, slips from 1.2 -> Omega_c,true = 1.175 +- 0.025 Omega_c(est)
+   Adler-form estimate from steady lag (ASSUMED sinusoidal well): Omega_c ~ 0.85/sin(50.5) = 1.102
+   Adler-form estimate from steady lag (ASSUMED sinusoidal well): Omega_c ~ 0.95/sin(58.5) = 1.115
+   Adler-form estimate from steady lag (ASSUMED sinusoidal well): Omega_c ~ 1.05/sin(68.4) = 1.129
+   Adler-form estimate from steady lag (ASSUMED sinusoidal well): Omega_c ~ 1.15/sin(85.9) = 1.153
+FITTED delay t_rel - t_c = B r^(-beta) vs DERIVED Omega_c (all 6 releasing rates): beta = 0.554 +- 0.036; fold 1/3 -> +6.1 sigma, pitchfork 1/2 -> +1.5 sigma
+      T=80: delay=22.33 (release on down-ramp)
+      T=120: delay=24.60 (release on down-ramp)
+      T=160: delay=28.47 (release on down-ramp)
+      T=240: delay=35.80 (release on up-ramp)
+      T=400: delay=48.47 (release on up-ramp)
+      T=800: delay=77.33 (release on up-ramp)
+FITTED delay vs TRUE threshold (mid=1.175, 6 rates): beta = 0.258 +- 0.024; fold 1/3 -> -3.2 sigma, pitchfork 1/2 -> -10.2 sigma; delays 17.7, 17.6, 19.1, 21.8, 25.1, 30.7
+FITTED delay vs TRUE threshold (low=1.150, 6 rates): beta = 0.326 +- 0.028; fold 1/3 -> -0.3 sigma, pitchfork 1/2 -> -6.2 sigma; delays 18.3, 18.6, 20.5, 23.8, 28.5, 37.3
+FITTED delay vs TRUE threshold (high=1.200, 6 rates): beta = 0.171 +- 0.020; fold 1/3 -> -8.2 sigma, pitchfork 1/2 -> -16.6 sigma; delays 17.0, 16.6, 17.8, 19.8, 21.8, 24.0
+FITTED delay, up-ramp releases only (3 rates): beta = 0.642 +- 0.023
+FITTED overshoot (Omega_rel/Omega_c - 1) = A r^p vs DERIVED Omega_c: p = 0.358 +- 0.023 (fold, overdamped: 2/3 -> delay T^(1/3); pitchfork: 1/2 -> delay T^(1/2)); delay exponent 1-p = 0.642
+   [stringsym_A_k0.5_K12] it=500 top image=0.16925 drift last3=8.1e-06
+   [stringsym_A_k0.5_K18] it=300 top image=0.16923 drift last3=2.6e-02
+   [string_A_k0.5_K12] it=700 top image=0.16925 drift last3=2.0e-06
+   [stringseedrho_A_k0.5_K12] it=1000 top image=0.16587 drift last3=5.5e-05
+   [stringseedrho_A_k0.5_K18] it=1000 top image=0.16917 drift last3=5.9e-05
+   [stringseedz_A_k0.5_K12] it=300 top image=0.16924 drift last3=1.6e-03
+   [pin180 A] dE=0.13512 Q=0.99990 coh=0.501 it=3000 res=1.9e-01
+   [base A] E=1.18956 res=2.7e-03 it=3500 ED=-0.09643 Q=1.00000
+grid A h=0.2: rigid barrier=0.18386, string saddle=0.16924522371574335, pinned-180 single point=0.1351191937403875
+   [stringseedrho_B_k0.5_K18] it=600 top image=0.15405 drift last3=6.6e-04
+   [string_B_k0.5_K12] it=400 top image=0.15468 drift last3=1.2e-04
+   [pin180 B] dE=0.15469 Q=1.00000 coh=0.657 it=3000 res=1.1e-03
+   [base B] E=1.20250 res=2.3e-03 it=6000 ED=-0.10328 Q=1.00000
+grid B h=0.16: rigid barrier=0.19551273768744148, string saddle=0.15405374498411106, pinned-180 single point=0.15468777504479836
+   [pin180 C] dE=0.16090 Q=1.00000 coh=0.665 it=3000 res=3.5e-04
+   [base C] E=1.20967 res=2.0e-03 it=4000 ED=-0.10702 Q=1.00000
+grid C h=0.13: rigid barrier=0.20180762744844527, string saddle=None, pinned-180 single point=0.16090464363490176

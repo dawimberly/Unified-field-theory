@@ -50,8 +50,31 @@ for r in rows:
     if "relock_Om" in r:
         s += f"\n      last slip crossing at Omega/Oc={r['relock_Om']:.3f} (down-ramp={r['relock_down']})"
     L.append(s)
+# ---- static threshold bracket from constant-drive runs ----
+CB = []
+for f in sorted(glob.glob(os.path.join(OUT, "driveconst_A_k0.5_O*.json"))):
+    o = json.load(open(f))
+    h = np.array(o["hist"]); lag = h[:, 2]; i = np.where(lag >= 180)[0]
+    x = float(os.path.basename(f).split("_O")[1].split("_T")[0]); locked = (len(i) == 0) and o.get("done")
+    if o.get("done") or len(i):
+        CB.append((x, locked, lag[-1]))
+    L.append(f"   constant drive {os.path.basename(f)[12:-5]} ({'done' if o.get('done') else 'PARTIAL t=%.0f' % h[-1,0]}): max lag={lag.max():.1f}deg, "
+             f"final lag={lag[-1]:.1f}, " + (f"first passes 180 at t={h[i[0],0]:.1f}" if len(i) else "never passes 180")
+             + f", Q={o['Q'][-1][1]:.5f}")
+lk = [x for x, l, _ in CB if l]; sl = [x for x, l, _ in CB if not l]
+if lk and sl and max(lk) < min(sl):
+    OCT = 0.5 * (max(lk) + min(sl)); OCE = 0.5 * (min(sl) - max(lk))
+    L.append(f"DERIVED static threshold bracket: locked up to {max(lk)}, slips from {min(sl)} -> Omega_c,true = {OCT:.3f} +- {OCE:.3f} Omega_c(est)")
+else:
+    OCT, OCE = None, None
+    L.append(f"static threshold not bracketed: locked {lk}, slipping {sl}")
+for x, l, lg in CB:
+    if l:
+        L.append(f"   Adler-form estimate from steady lag (ASSUMED sinusoidal well): Omega_c ~ {x}/sin({lg:.1f}) = {x/math.sin(math.radians(lg)):.3f}")
 # delay from the moment the drive first reaches Omega_c (t_c = T/3) to release (lag 180), all releasing runs
 dl = [r for r in rows if "rel_t" in r]
+def delays(oc):
+    return np.array([r["rel_t"] - oc * r["T"] / 3 for r in dl])
 for r in dl:
     r["delay"] = r["rel_t"] - r["T"] / 3
 if len(dl) >= 3:
@@ -61,17 +84,19 @@ if len(dl) >= 3:
              f"fold 1/3 -> {(be-1/3)/sb:+.1f} sigma, pitchfork 1/2 -> {(be-0.5)/sb:+.1f} sigma")
     for r in dl:
         L.append(f"      T={r['T']:g}: delay={r['delay']:.2f} (release on {'up' if r['rel_up'] else 'down'}-ramp)")
+    if OCT:
+        for lab, oc in (("mid", OCT), ("low", OCT - OCE), ("high", OCT + OCE)):
+            d2 = delays(oc); ok = d2 > 0
+            if ok.sum() >= 3:
+                p2, c2 = np.polyfit(np.log(x[ok]), np.log(d2[ok]), 1, cov=True)
+                L.append(f"FITTED delay vs TRUE threshold ({lab}={oc:.3f}, {ok.sum()} rates): beta = {-p2[0]:.3f} +- {math.sqrt(c2[0,0]):.3f}; "
+                         f"fold 1/3 -> {(-p2[0]-1/3)/math.sqrt(c2[0,0]):+.1f} sigma, pitchfork 1/2 -> {(-p2[0]-0.5)/math.sqrt(c2[0,0]):+.1f} sigma; delays " +
+                         ", ".join(f"{v:.1f}" for v in d2))
     upd = [r for r in dl if r["rel_up"]]
     if len(upd) >= 3:
         x = np.array([r["rate"] for r in upd]); d = np.array([r["delay"] for r in upd])
         p, cv = np.polyfit(np.log(x), np.log(d), 1, cov=True)
         L.append(f"FITTED delay, up-ramp releases only ({len(upd)} rates): beta = {-p[0]:.3f} +- {math.sqrt(cv[0,0]):.3f}")
-for f in sorted(glob.glob(os.path.join(OUT, "driveconst_A_k0.5_O*.json"))):
-    o = json.load(open(f))
-    h = np.array(o["hist"]); lag = h[:, 2]; i = np.where(lag >= 180)[0]
-    L.append(f"   constant drive {os.path.basename(f)[12:-5]} ({'done' if o.get('done') else 'PARTIAL t=%.0f' % h[-1,0]}): max lag={lag.max():.1f}deg, "
-             f"final lag={lag[-1]:.1f}, " + (f"first passes 180 at t={h[i[0],0]:.1f}" if len(i) else "never passes 180")
-             + f", Q={o['Q'][-1][1]:.5f}")
 rel = [r for r in rows if "rel_Om" in r and r["rel_up"]]
 if len(rel) >= 3:
     x = np.array([r["rate"] for r in rel]); y = np.array([r["rel_Om"] for r in rel])
