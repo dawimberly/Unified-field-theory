@@ -61,8 +61,11 @@ def run(kappa, K, maxit, grid="A", dt=None, chk=100):
     for k in range(1, K):
         imgs[k] = H.normalize(imgs[k] + noise * rng.normal(size=imgs[k].shape), lat)
     tag = f"string{os.environ.get('STAG', '')}_{grid}_k{kappa}_K{K}"
-    hist = []; t0 = time.time()
-    for it in range(maxit + 1):
+    hist = []; t0 = time.time(); it0 = 0
+    if os.environ.get("RESUME"):     # continue a previous run from its saved images and history
+        imgs = list(np.load(os.path.join(OUT, tag + "_images.npy")))
+        hist = json.load(open(os.path.join(OUT, tag + ".json")))["hist"]; it0 = hist[-1]["it"]
+    for it in range(it0 + (1 if it0 else 0), it0 + maxit + 1):
         Es = [E0]; res = []
         for k in range(1, K):
             E, parts, g = mod.eg(imgs[k])
@@ -72,11 +75,11 @@ def run(kappa, K, maxit, grid="A", dt=None, chk=100):
             imgs[k] = H.normalize(imgs[k] + dt * u, lat)
         Es.append(E0)
         imgs, Ltot = reparam(imgs, lat)
-        if it % chk == 0 or it == maxit:
+        if it % chk == 0 or it == it0 + maxit:
             prof = [dict(k=k, dE=Es[k] - E0, c_deg=math.degrees(mod.c(imgs[k])), coh=float(abs(mod.S(imgs[k])) / S0))
                     for k in range(K + 1)]
             row = dict(it=it, sec=time.time() - t0, Ltot=Ltot, dEmax=max(Es) - E0, kmax=int(np.argmax(Es)), prof=prof)
-            if it % (5 * chk) == 0 or it == maxit:
+            if it % (5 * chk) == 0 or it == it0 + maxit:
                 for p in prof:
                     p["Q"] = H.hopf_charge(imgs[p["k"]], lat.h)
                     p["min_n3"] = float(imgs[p["k"]][2].min())

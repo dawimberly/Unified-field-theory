@@ -98,11 +98,15 @@ Full numbers are in [`physics/spin_orbit_locking_results.txt`](physics/spin_orbi
 
 ### Rigid rotation (DERIVED)
 
-Rotating the relaxed knot rigidly in internal space gives exactly **E(c) − E₀ = |E_DMI|(1 − cos(c − c₀))**, a pure
-first harmonic as predicted in Sec. 1:
-- the barrier at c₀ + 180° is 0.0782, 0.1839 and 0.3408 for κ = 0.25, 0.5 and 0.75, which is 2|E_DMI| to four digits;
-- that is 6–30 % of the knot energy;
-- the maximum restoring torque is τ_ref = |E_DMI|.
+Rotating the relaxed knot rigidly in internal space gives exactly **E(c) − E₀ = A(1 − cos(c − c₀))**, a pure
+first harmonic as predicted in Sec. 1 (the 90° value is exactly half the 180° value):
+- the barrier 2A at c₀ + 180° is 0.0782, 0.1839 and 0.3408 for κ = 0.25, 0.5 and 0.75;
+- the maximum rigid restoring torque is A = 0.0391, 0.0919 and 0.1704.
+- **Erratum (2026-12-06 follow-up):** the first version of this section said 2A = 2|E_DMI| "to four digits" and that the
+  rigid threshold is |E_DMI|. That is wrong: |E_DMI| = 0.0375, 0.0964 and 0.1951, so A/|E_DMI| = 1.04, 0.953 and
+  0.873. The difference is the rotation-invariant Im ψ*∂₃ψ part of the DMI identified in Sec. 1. The ramps keep
+  τ_ref ≡ |E_DMI| = 0.09643 (κ = 0.5) as a fixed unit, chosen before any ramp. The true rigid threshold is
+  0.953 τ_ref.
 
 Control: at κ = 0 the rigid and relaxed curves are flat to 10⁻¹⁶. Internal rotation is an exact symmetry there, even on
 the lattice.
@@ -141,7 +145,7 @@ the lattice.
 Setup:
 - Overdamped G-metric gradient flow, the same dynamics as PHY-83 (ASSUMED overdamped). The drive is −τ(t)·c(n), a
   torque on the internal phase.
-- τ is ramped linearly 0 → 1.5 τ_ref → 0 over a total time T. τ_ref = |E_DMI| is the rigid threshold, fixed before
+- τ is ramped linearly 0 → 1.5 τ_ref → 0 over a total time T. τ_ref = |E_DMI| is a fixed unit (≈ the rigid threshold; 0.953 τ_ref exactly, see erratum), fixed before
   any ramp (DERIVED).
 - Runs: κ = 0.5 at T = 60 and 180; κ = 0.25 at T = 60. Grid A.
 - Plot: [`physics/spin_orbit_locking_ramp.png`](physics/spin_orbit_locking_ramp.png).
@@ -211,3 +215,121 @@ rigid one, through an internal-twist redistribution channel, and its height is n
   second strength ratio. Choosing that ratio to get multiple minima would be tuning unless something fixes it.
 - **Not run:** tilt-axis scan, grid B, κ = 0.75 ramp, underdamped ramp, path-method barrier, constrained points at
   90°, 135° and 180°.
+
+## 6. Follow-up (2026-12-06): barrier top by the string method, and ramps at six rates
+
+Scripts: [`physics/spin_orbit_string.py`](physics/spin_orbit_string.py) (string method) and
+[`physics/spin_orbit_followup.py`](physics/spin_orbit_followup.py) (analysis). Results:
+[`physics/spin_orbit_followup_results.txt`](physics/spin_orbit_followup_results.txt). Plots:
+[`physics/spin_orbit_path.png`](physics/spin_orbit_path.png) and
+[`physics/spin_orbit_ramp_rates.png`](physics/spin_orbit_ramp_rates.png). All runs use κ = 0.5. The κ = 0.25 path was not
+run (time).
+
+### 6.1 Why a closed loop has a real barrier
+
+**CITED:** Krusch & Speight hep-th/0503067 (fetched 2026-12-06). π₁ of the Q-sector configuration space is Z₂, and the
+2π rotation loop is noncontractible for odd Q.
+
+**DERIVED:** for the axial knot, internal rotation by a equals spatial rotation by −a. So the 2π internal-phase slip
+(the minimum back to itself) is a noncontractible loop for Q = 1. Its lowest possible maximum is a genuine min-max saddle
+with E > E₀, because the set of minima (translations) is contractible. The string runs therefore look for the lowest
+loop in that class. On the lattice this topology holds only approximately.
+
+### 6.2 String method
+
+Method:
+- Closed path from n₀ to n₀, with images started from the rigid phase rotation 2πk/K.
+- Each step is a G-metric gradient step per image, then the images are re-spaced to equal L² arclength.
+- Nothing else is constrained.
+- The algorithm is the simplified string method of E, Ren and Vanden-Eijnden (2007, not fetched; only the algorithm is
+  used).
+
+Initialisations (ASSUMED): unperturbed; random noise 0.01; and two symmetry-breaking seeds, a(x) = 2πk/K +
+(π/2) sin(πk/K) g(x), with g = tanh(z/0.7) or g = tanh((ρ − ρ_ring)/0.7).
+
+| run (grid A unless noted) | K | iterations | barrier (top image) | parabolic top | / rigid barrier 0.18386 | coherence at saddle | Q along path |
+|---|---|---|---|---|---|---|---|
+| unperturbed | 12 | 500 | 0.16925 | 0.16925 | 0.921 | 0.690 | 0.99998–1.00000 |
+| unperturbed | 18 | 300 | 0.16923 | 0.16923 | 0.920 | 0.690 | (checked at start only) |
+| noise 0.01 | 12 | 700 | 0.16925 | 0.16925 | 0.921 | 0.690 | 0.99998–1.00000 |
+| seed z | 12 | 300 | 0.16924 | 0.16926 | 0.920 | 0.690 | (start only) |
+| seed ρ | 12 | 1000 | 0.16587 | 0.16924 | 0.902 (top falls between images) | 0.681 | 0.99998–1.00000 |
+| **seed ρ** | **18** | **1000** | **0.16917** | **0.16930** | **0.920** | **0.687** | **0.99998–1.00000** |
+| **grid B (63³, h = 0.16)**, unperturbed | 12 | 400 | **0.15468** | 0.15468 | **0.791** (rigid B = 0.19548) | 0.659 | 1.00000 |
+
+- **Relaxed barrier (DERIVED, grid A): ΔE = 0.1692 ± 0.0001 = 0.920 of the rigid barrier.** This holds across image
+  count (K = 12 → 18) and all four starting paths. The last-checkpoint drift is ≤ 6×10⁻⁵, though the residual is not
+  driven to a tolerance.
+- **Q stays 1** (≥ 0.99998) at every image.
+- **Saddle character: a coherent rotation.**
+  - The saddle sits at c ≈ c₀ + 180°, the opposite handedness.
+  - The phase advances smoothly through 360° along the path.
+  - Phase coherence |S|/|S₀| falls only to 0.68–0.69, because the twist spreads moderately.
+  - There is no localized twist, no |S| → 0, and no partial unwinding (min n₃ ≈ −1 at every image).
+  - The asymmetric seeds relaxed back onto the same symmetric saddle.
+- **Grid convergence: not converged.** Grid B gives 0.1547 (0.79 of its rigid 0.1955), which is −8.6 % in barrier
+  height. The barrier is positive on both grids. The continuum value is UNVERIFIED; a grid-C run is needed.
+- **Rule check:** the barrier is positive and converged in image count, with Q ≈ 1, so it **counts on grid A**. It is
+  **not grid-converged**.
+- **Correction to Sec. 2:** the low "escape" energies there (0.054 at κ = 0.5) came from states with |S| ≈ 0. None of
+  the string runs, including the seeded ones, found a 2π loop through such states. Those states are not on a lower
+  noncontractible loop; they are a failure of the global-phase constraint.
+
+### 6.3 Torque ramps at six rates (protocol and running criterion unchanged from fd6e40c)
+
+| T | rate r = 3/T (τ_ref per unit time) | release, up (τ/τ_ref) | relock, down | gap | sampling ± | Q at end |
+|---|---|---|---|---|---|---|
+| 20 | 0.150 | 0.975 | 0.300 | 0.675 | 0.075 | 1.000000 |
+| 40 | 0.075 | 0.787 | 0.337 | 0.450 | 0.037 | 1.000001 |
+| 60 | 0.050 | 0.700 | 0.325 | 0.375 | 0.025 | 1.000001 |
+| 120 | 0.025 | 0.612 | 0.400 | 0.212 | 0.013 | 1.000000 |
+| 180 | 0.0167 | 0.583 | 0.383 | 0.200 | 0.008 | 1.000000 |
+| 360 | 0.0083 | 0.542 | 0.013 | 0.529 | 0.004 | 1.000002 |
+
+τ_ref = |E_DMI| = 0.09643 (fixed unit). The rates span 18×.
+
+- **Threshold from the path (DERIVED):** the maximum finite-difference dE/dc along the K = 18 string is
+  F_c = 0.0820 = 0.851 τ_ref.
+  - **Release happens below this threshold for 5 of 6 rates** (0.54–0.79 τ_ref).
+  - The fold-law overshoot (F_release − F_c) is therefore negative, and **no fold fit against the path threshold is
+    possible.**
+- **What actually releases (DERIVED from the ramp histories):**
+  - The running criterion is triggered by coherence falling below 0.6 |S₀|, not by passing the saddle.
+  - The energy above E₀ never exceeds 0.094–0.100 during any run, which is well below the 0.169 saddle.
+  - By the Z₂ argument (6.1), none of these "slips" can be a genuine noncontractible 2π rotation (conditional on the
+    string saddle being the global min-max).
+  - They are the drive −τc winding the measured phase around the |S| = 0 singularity of the global-phase coordinate,
+    while the knot deforms (|S| ≈ 0.2–0.3) and keeps Q = 1.
+  - **The global-phase torque does not drive the physical slip.** The ramp tests a deformation instability of the driven
+    knot.
+- **FITTED (free threshold):** release = F + A r^p gives F = 0.482 ± 0.007 τ_ref and p = 0.734 ± 0.039 (leave-one-out
+  range 0.707–0.799).
+  - The delay exponent (release − F)/r ∝ T^(1−p) is **0.27 ± 0.04**.
+  - The fold expectation (overdamped, delay ∝ T^(1/3), overshoot ∝ r^(2/3)) is 1.7σ away.
+  - The pitchfork expectation (delay ∝ T^(1/2)) is 6σ away.
+  - So it is fold-like within 2σ, but the "fold" belongs to the deformation branch at F ≈ 0.48 τ_ref, not to the 0.85
+    τ_ref rotation saddle. It is **not** a test of the barrier-switch premise P1.
+- **Hysteresis vs lag:**
+  - From T = 20 to 180 the gap shrinks (0.68 → 0.20) and relock rises (0.30 → 0.40), which looks like ramp lag.
+  - At T = 360 the knot stays in a low-coherence running state (|S| ≈ 0.2) on the way down until τ ≈ 0.1 τ_ref, so the
+    gap jumps back up to 0.53.
+  - The 3-parameter fit gap = g₀ + B r^q does not converge (g₀ is unconstrained). A pure power law with g₀ = 0 gives
+    q = 0.21 ± 0.21 (FITTED), which is not significant.
+  - **Verdict: undetermined.** Relock is non-monotonic in rate, so the gap neither extrapolates cleanly to zero (lag)
+    nor to a fixed nonzero value. The T = 360 behaviour suggests a long-lived deformed driven state (UNVERIFIED), and it
+    is again tied to the ill-posed drive.
+
+### 6.4 Updated verdict
+
+- **The DMI lock is real on grid A:** a coherent-rotation saddle at 0.169 (92 % of rigid), image-count converged, with
+  Q = 1 along the whole slip path.
+- On grid B the barrier is 0.155 (79 % of rigid). It is still positive, but its height is not converged.
+- The torque-ramp protocol is unsuitable for measuring release from this barrier. It releases a deformation mode at
+  about 0.5 τ_ref instead, so its fold-like exponent (0.27 ± 0.04, FITTED) and hysteresis say nothing about the lock.
+- A physical drive is needed: a rotating DMI axis, or a rotating in-plane field, which couples to the knot as a whole.
+
+**Not run:**
+- κ = 0.25 path.
+- Grid-B seeded string; grid B with K = 18; grid C.
+- Climbing image (the top is resolved by K = 18 plus a parabolic estimate instead).
+- Ramps with a physical drive; underdamped ramps; ramps on grid B.
