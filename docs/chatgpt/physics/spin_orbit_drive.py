@@ -15,6 +15,7 @@ A-priori strength (ASSUMED, fixed before any drive run): Omega ramps linearly 0 
   (drive spans 0..1.5x the path threshold).  Rates T = 40, 80, 160, 400 (10x).
 Release criterion (from the brief, ASSUMED): lag c' - c0 passes 180 deg (the string saddle position) and then 360 deg;
   recorded with E - E0 (saddle 0.169), coherence |S|/|S0| and Q.
+Constant-drive bracket: OMC=<x> ramp <kappa> <T> holds Omega = x Omega_c for time T.
 Stage: ramp <kappa> <T> [regime]   (regime 'od' overdamped; 'ud' underdamped not run unless stated)
 """
 import sys, os, math, json, time
@@ -37,10 +38,11 @@ def ramp(kappa, T, grid="A"):
     Oc = FC_PATH / S.NORM / I
     dt = S.DT[grid]; steps = int(round(T / dt)); hist = []; Qs = []
     cun = 0.0; cprev = c0; t0 = time.time()
-    name = f"drive_{grid}_k{kappa}_T{T:g}.json"
+    omc = os.environ.get("OMC")            # constant drive Omega = OMC * Omega_c (static-threshold bracket), no ramp
+    name = f"drive_{grid}_k{kappa}_T{T:g}.json" if not omc else f"driveconst_{grid}_k{kappa}_O{omc}_T{T:g}.json"
     for s in range(steps + 1):
         t = s * dt
-        Om = OMEGA_MAX_FRAC * Oc * (2 * t / T if t < T / 2 else 2 * (T - t) / T)
+        Om = OMEGA_MAX_FRAC * Oc * (2 * t / T if t < T / 2 else 2 * (T - t) / T) if not omc else float(omc) * Oc
         E, parts, g = mod.eg(n)
         gt = H.tang(g, n); gt[:, lat.mask] = 0
         u = H.tang(lat.Ginv(-gt), n); u[:, lat.mask] = 0

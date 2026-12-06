@@ -12,7 +12,15 @@ OUT = S.OUT
 def refine(grid, kappa, maxit):
     S.GRID = grid; lat = S.lattice(grid); mod = S.Model(lat, kappa)
     p = os.path.join(OUT, f"base_{grid}_k{kappa}.npy")
-    if os.path.exists(p):
+    src = os.environ.get("FROM_GRID")
+    if src:      # trilinear interpolation of the coarser-grid minimum onto this grid (start only)
+        from scipy.interpolate import RegularGridInterpolator
+        ls = S.lattice(src); ns = np.load(os.path.join(OUT, f"base_{src}_k{kappa}.npy"))
+        X = np.stack(np.meshgrid(lat.x, lat.x, lat.x, indexing="ij"), -1)
+        Xc = np.clip(X, ls.x[0], ls.x[-1])
+        n = np.stack([RegularGridInterpolator((ls.x, ls.x, ls.x), ns[c])(Xc) for c in range(3)])
+        n = S.H.normalize(n, lat)
+    elif os.path.exists(p):
         shutil.copy(p, p + ".prev"); n = np.load(p)
     else:
         n = S.H.normalize(S.H.hopfion_ansatz(lat.N, lat.h), lat)
