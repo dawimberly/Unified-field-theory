@@ -68,8 +68,8 @@ plots: [Q/E/size vs λ](physics/hopfion_internal_crystal_scan.png),
 | 0.1 | 1.0000, 2.17, 1.2247 | 1.0000, 2.21, 1.2402 | – |
 | 0.3 | 1.0000, 1.97, 1.2516 | 1.0000, 2.01, 1.2689 | – |
 | 1 | 1.0000, 1.62, 1.3108 | 1.0000, 1.67, 1.3332 | 1.0000, 1.70 |
-| 3 | 0.9992, 1.30, 1.3993 | 1.0000, 1.37, 1.4322 | see results txt |
-| 10 | **0 (unwound)**, — | **1.0000**, 1.07, 1.5991 | see results txt |
+| 3 | 0.9992, 1.30, 1.3993 | 1.0000, 1.37, 1.4322 | not finished (box restart) |
+| 10 | **0 (unwound)**, — | **1.0000**, 1.07, 1.5991 | not finished (box restart) |
 
 - The knot shrinks smoothly with λ, as Derrick says. The fitted size exponent on B between λ=3 and 10
   is R ∝ λ^(−0.20) (FITTED), approaching the predicted −1/4 (DERIVED asymptote).
@@ -107,7 +107,7 @@ period is fixed by the crystal's symmetry. On its own it would look exactly like
 | oct, 3, A | 30° / 40.5° | +7.8 / +10.0×10⁻⁴ | −3.69 / −4.30×10⁻⁵ | 33.3° / 41.6° |
 | oct, 1, B | 30° | +3.51×10⁻⁴ | **−0.89×10⁻⁵** | 30.11° (stays) |
 | oct, 10, B | 30° | +2.44×10⁻³ | −5.86×10⁻⁵ | 31.4° |
-| ico, 1, A | 24° | +6.27×10⁻⁴ | **−6.5×10⁻⁷** (at 1400 it, still running) | 23.87° (stays) |
+| ico, 1, A | 24° | +6.27×10⁻⁴ | **−6.5×10⁻⁷** (at 1400 it; run then cut off) | 23.87° (stays) |
 | control: oct, 1, A | 0° | 0 | −4×10⁻¹⁴ (res 2×10⁻⁶) | 0° |
 
 - The rigid excess (≈3–24×10⁻⁴) disappears within about 200 iterations. The knot does **not** go back to
@@ -128,7 +128,7 @@ ramped linearly 0→0.04 and back over T=150 (overdamped, grid A, λ=1). Locking
 phase c follow the crystal with stick-slip jumps of 90°. **Observed (partial, up to a crystal angle of
 21.5° at commit time): c stays at 0 ± 0.2°, and the energy stays constant to 7.9×10⁻⁶**, compared with
 1.2×10⁻⁴ for a rigid misalignment of 21.5°. There are no steps, and nothing to show hysteresis. The knot
-simply lets the crystal turn through it. The full up/down ramp is in the results txt if it finished.
+simply lets the crystal turn through it. The run was cut off at that point by a box restart, so the down-ramp (hysteresis) half was not reached; it needs a rerun (§6).
 
 ### 3d. Refinement survival (the key verdict)
 
@@ -183,8 +183,10 @@ terms, so their barriers would not vanish with h. That is the natural next test 
 - The relaxed orientation runs are capped at 1600–3000 iterations along a near-flat direction (residual
   10⁻³–10⁻²), so the relaxed ΔE values are upper bounds on any barrier, which is what the verdict needs.
 - The rotating-crystal run was partial at commit time and uses grid A only.
-- The icosahedral relaxed-orientation test (separating grid C₄ from crystal C₅), C at λ=3 and 10, and
-  B-grid icosahedral were still running or not run. See the results txt or the next commit.
+- A box restart at about 19:40 CST killed the follow-up runs: grid C at λ=3 and 10, the rest of the
+  icosahedral relaxed-orientation test (a=32.4°), the full rotating-crystal ramp, and B-grid icosahedral.
+  Their partial numbers above come from the run logs, and the results txt holds only what had finished at
+  commit 3e28ab9. Rerun with `hopfion_internal_crystal.py` (stages scan/orient/rotate; use RDT=0.005 for rotate).
 
 ## 7. Labels summary
 
