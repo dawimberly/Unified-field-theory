@@ -459,3 +459,42 @@ Bases: A residual 2.7×10⁻³; B refined to 2.3×10⁻³ (6000 iterations); C s
 - A heavy-ball string or climbing image.
 - A grid-C string (only the phase-pinned single point was run).
 - κ = 0.25 and 0.75 drives.
+
+## 8. Inertia test: does a true up/down gap survive at low rate? (lean run, PRELIMINARY)
+
+Script [`physics/spin_orbit_inertia.py`](physics/spin_orbit_inertia.py), results
+[`physics/spin_orbit_inertia_results.txt`](physics/spin_orbit_inertia_results.txt), plot
+[`physics/spin_orbit_inertia.png`](physics/spin_orbit_inertia.png). One question, one pass, grid A, κ = 0.5, M = 1.
+
+- **Model (DERIVED):** same rotating-DMI-frame drive as Sec. 7, but second-order dynamics n_tt = −P∇E_α − η n_t (mass
+  density 1, plain gradient, dt = 0.02, as PHY-83 underdamped).
+- **Damping (ASSUMED, one value, not scanned):** η = 0.2. The rotor has I₀ = 71.2 and stiffness ≈ F_c/NORM = 25.9, so
+  ω₀ ≈ 0.6 and η = ω₀/3 gives Q ≈ 3: clearly underdamped, but not ringing indefinitely.
+- **Drive scale (a priori, ASSUMED):** Ω ramps 0 → 1.5 Ω_ud → 0, with Ω_ud = (F_c/NORM)/(η I₀) the rigid-friction estimate.
+  The true inertial threshold turned out lower (see below). Ramp times T = 50, 100, 200, 400.
+- **Release** = first time the lag passes 180° on the up-ramp. **Recapture** = Ω at the last odd-multiple-of-180° crossing
+  on the down-ramp. Both definitions are fixed from Sec. 7.
+
+| T | rate (Ω_ud per time) | release Ω/Ω_ud | recapture | gap | 2π slips | Q range |
+|---|---|---|---|---|---|---|
+| 50 | 0.0600 | 0.744 | 0.720 | 0.024 | 11 | 1.00000 |
+| 100 | 0.0300 | 0.708 | 0.336 | 0.372 | 24 | 1.00000 |
+| 200 | 0.0150 | 0.675 | 0.447 | 0.228 | 48 | 1.00000 |
+| 400 | 0.0075 | 0.643 | 0.387 | 0.257 | 98 | 0.99998–1.00001 |
+
+- Q stays 1 throughout, and the energy exceeds the saddle (max E − E₀ = 0.25–0.33). Every run slips many times.
+- **Extrapolation (FITTED, preliminary):**
+  - A linear fit in rate over all four gives gap(0) = 0.34 ± 0.11 Ω_ud, but the T = 50 point is a fast-ramp outlier that
+    leverages the fit.
+  - Over the three slowest rates the gap is flat, not shrinking: mean 0.29 ± 0.04 (standard error of three
+    points, FITTED). The overdamped runs went 0.22 → 0.09 → 0.08.
+  - Release still falls slowly with rate (0.74 → 0.64), while recapture sits near 0.34–0.45.
+- **Verdict: preliminary, leaning true hysteresis.** With inertia, the up/down gap stays at about 0.25–0.35 Ω_ud as the rate
+  falls 8×, as a Stewart–McCumber-type retrapping gap would. It is not proven, because:
+  - the recapture values are noisy (0.34, 0.45, 0.39), with no monotone trend;
+  - the lowest rate is only 8× below the fastest;
+  - one damping value was tried;
+  - rates this low still have release drifting down, so an exact zero-rate gap is not established.
+- **Caveats:** grid A only (barrier ~10 % low vs B/C); no noise; the true inertial threshold is below the Ω_ud estimate
+  (release at 0.64–0.74); grid B was **not** run because the result is promising but not clean enough to justify it.
+  **Not run:** a second η, a quasi-static recapture scan with constant-Ω holds, noise.

@@ -1,0 +1,6 @@
+PHY-87 inertia test (underdamped rotating-DMI drive), grid A, kappa=0.5, ETA=0.2 ASSUMED -- PRELIMINARY
+T=50 r=0.0600: release=0.744 (up=True) recapture=0.720 (down=True) gap=0.024 slips=11 maxlag=4138 maxdE=0.246 Q 1.00000..1.00000
+T=100 r=0.0300: release=0.708 (up=True) recapture=0.336 (down=True) gap=0.372 slips=24 maxlag=8705 maxdE=0.288 Q 1.00000..1.00000
+T=200 r=0.0150: release=0.675 (up=True) recapture=0.447 (down=True) gap=0.228 slips=48 maxlag=17418 maxdE=0.321 Q 1.00000..1.00000
+T=400 r=0.0075: release=0.643 (up=True) recapture=0.387 (down=True) gap=0.257 slips=98 maxlag=35399 maxdE=0.332 Q 0.99998..1.00001
+FITTED linear extrapolation gap(r->0) over 4 clean rates (up-release & down-recapture): 0.339 +- 0.112 Om_ud units (slope -4.22); gap values [0.024, 0.372, 0.228, 0.257]
