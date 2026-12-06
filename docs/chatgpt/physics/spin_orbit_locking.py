@@ -31,8 +31,8 @@ import hopfion_unlocking_3d as H
 
 NORM = H.NORM
 HERE = os.path.dirname(os.path.abspath(__file__))
-GRIDS = {"A": (51, 0.20), "B": (63, 0.16)}
-DT = {"A": 0.02, "B": 0.0128}
+GRIDS = {"A": (51, 0.20), "B": (63, 0.16), "C": (77, 0.13)}   # C as PHY-85 (box +-4.94)
+DT = {"A": 0.02, "B": 0.0128, "C": 0.0085}
 GRID = os.environ.get("GRID", "A")
 MZ = 1.0                                   # ASSUMED Zeeman stabiliser
 KAPPAS = [0.0, 0.25, 0.5, 0.75]            # ASSUMED fractions of DERIVED bound sqrt(M); 0 = control
