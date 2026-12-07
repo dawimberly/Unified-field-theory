@@ -1,0 +1,17 @@
+PHY-114 FeGe skyrmion-tube LLG modes (PRELIMINARY; 2D cross-section proxy, no demag)
+Zheng 2023 params: l = A/D = 5.57 nm, B_D = 199.5 mT, frequency unit gamma B_D/2pi = 5.590 GHz, L_D = 4 pi A/D = 70.0 nm
+Turgut 2017 near-Tc sim params (277 K): B_D = 66.8 mT, unit = 1.873 GHz (Turgut SM quotes f_c = 1.87 GHz from the saturation field)
+
+h = B/B_D = 0.5 (100 mT internal field): skyrmion radius sqrt(N/2pi) = 5.74 l = 31.9 nm (diameter 64 nm); helicity <m.phi> = +0.823; alpha_sim = 0.001; magnon gap omega = h -> 2.79 GHz
+  kick rot signal Ncore: w'=+0.424 -> 2.37 GHz [near-Tc units 0.79] (rel 1.00), w'=-0.424 -> 2.37 GHz [near-Tc units 0.79] (rel 1.00), w'=-0.607 -> 3.40 GHz [near-Tc units 1.14] (rel 0.05), w'=+0.607 -> 3.40 GHz [near-Tc units 1.14] (rel 0.05)
+  kick rot signal az   : w'=+0.424 -> 2.37 GHz [near-Tc units 0.79] (rel 1.00), w'=-0.424 -> 2.37 GHz [near-Tc units 0.79] (rel 1.00), w'=-0.780 -> 4.36 GHz [near-Tc units 1.46] (rel 0.05), w'=+0.780 -> 4.36 GHz [near-Tc units 1.46] (rel 0.05)
+  kick oop signal Ncore: w'=+0.424 -> 2.37 GHz [near-Tc units 0.79] (rel 1.00), w'=-0.424 -> 2.37 GHz [near-Tc units 0.79] (rel 1.00), w'=-0.607 -> 3.40 GHz [near-Tc units 1.14] (rel 0.05), w'=+0.607 -> 3.40 GHz [near-Tc units 1.14] (rel 0.05)
+  kick ip  signal M+   : w'=+0.508 -> 2.84 GHz [near-Tc units 0.95] (rel 1.00), w'=+0.615 -> 3.44 GHz [near-Tc units 1.15] (rel 0.28), w'=+0.558 -> 3.12 GHz [near-Tc units 1.04] (rel 0.20), w'=+0.770 -> 4.30 GHz [near-Tc units 1.44] (rel 0.06)
+
+h = B/B_D = 1.0 (199 mT internal field): skyrmion radius sqrt(N/2pi) = 2.73 l = 15.2 nm (diameter 30 nm); helicity <m.phi> = +0.847; alpha_sim = 0.001; magnon gap omega = h -> 5.59 GHz
+  kick rot signal Ncore: w'=+0.833 -> 4.65 GHz [near-Tc units 1.56] (rel 1.00), w'=-0.833 -> 4.65 GHz [near-Tc units 1.56] (rel 1.00)
+  kick rot signal az   : w'=-0.833 -> 4.65 GHz [near-Tc units 1.56] (rel 1.00), w'=+0.833 -> 4.65 GHz [near-Tc units 1.56] (rel 1.00)
+  kick oop signal Ncore: w'=-0.833 -> 4.65 GHz [near-Tc units 1.56] (rel 1.00), w'=+0.833 -> 4.65 GHz [near-Tc units 1.56] (rel 1.00)
+  kick ip  signal M+   : w'=+1.003 -> 5.60 GHz [near-Tc units 1.88] (rel 1.00), w'=+1.094 -> 6.12 GHz [near-Tc units 2.05] (rel 0.27), w'=+1.045 -> 5.84 GHz [near-Tc units 1.96] (rel 0.20), w'=+1.233 -> 6.89 GHz [near-Tc units 2.31] (rel 0.20)
+
+Sign convention for M+ = Mx + i My: positive w' = counterclockwise viewed from +z (the field direction), same sense as free Larmor precession.
