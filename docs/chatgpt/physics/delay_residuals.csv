@@ -1,0 +1,16 @@
+id,source,system,pair_oriented(less_bound_minus_more_bound),photon_eV,measured_as,sigma_meas_as,calc_Wigner_plus_CC_as,theory_label,residual_as,sigma_resid_as,dIE_eV,notes
+1,Jain+ Opt.Express 26 28604 (2018) Table 2,Ar3p-Ne2p RABBITT,Ar3p-Ne2p,90.0,15.8,3.4,-3.9,RPAE W + CC (Kheifets),19.7,3.4,-5.8049,relative; theory error not quantified
+2,Jain+ Opt.Express 26 28604 (2018) Table 2,Ar3p-He1s RABBITT,Ar3p-He1s,90.0,7.9,1.5,-0.3,RPAE W + CC,8.2,1.5,-8.8278,relative
+3,same Table 2 (low-E rows quoted from Guenot+ 2014),Ar3p-Ne2p,Ar3p-Ne2p,37.2,52,25,23.6,RPAE W + CC,28.4,25,-5.8049,measured value identical in Ar-Ne and Ar-He rows: not independent
+4,same,Ar3p-Ne2p,Ar3p-Ne2p,34.1,70,12,38.0,RPAE W + CC,32.0,12,-5.8049,
+5,same,Ar3p-Ne2p,Ar3p-Ne2p,31.0,68,15,46.8,RPAE W + CC,21.2,15,-5.8049,
+6,same,Ar3p-He1s,Ar3p-He1s,37.2,52,25,37.8,RPAE W + CC,14.2,25,-8.8278,same measured numbers as row 3
+7,same,Ar3p-He1s,Ar3p-He1s,34.1,70,12,55.0,RPAE W + CC,15.0,12,-8.8278,
+8,same,Ar3p-He1s,Ar3p-He1s,31.0,68,15,71.4,RPAE W + CC,-3.4,15,-8.8278,
+9,Jain+ Opt.Lett. 43 4510 (2018) Table 1,Xe 4d5/2-4d3/2 RABBITT,4d5/2-4d3/2,90,-4.0,4.1,-3.7,RPAE W + CC,-0.3,4.1,NA,within-atom (spin-orbit); stated error as quoted
+10,same,Xe 5p-5s,5p-5s,90,3.6,5.3,2.6,RPAE W + CC,1.0,5.3,NA,sign of measured 3.6 read as + (glyph garbled in text extraction)
+11,same,Xe 5p3/2-5p1/2,5p3/2-5p1/2,90,14.5,9.3,-0.6,RPAE W + CC,15.1,9.3,NA,authors flag disagreement
+12,Guenot+ arXiv:1204.4009 Table I + Kheifets arXiv:1302.4495 Table I (3p-3s orientation: sign flipped),Ar 3p-3s RABBITT SB22,3p-3s,34.1,-70,50,-76,RPAE tau_W (CC already removed from expt),6,50,NA,exp tau_W(3s)-tau_W(3p)=+70 in source; RPA +76; sign flipped to 3p-3s
+13,same,Ar 3p-3s SB24,3p-3s,37.2,30,50,-53,RPAE,83,50,NA,source: expt -30 vs RPA +53
+14,same,Ar 3p-3s SB26,3p-3s,40.3,-50,50,-215,RPAE,165,50,NA,source: expt +50 vs RPA +215
+15,Schultze+ Science 328 1658 (2010) as quoted in Kheifets arXiv:1302.4495,Ne 2p-2s streaking,2p-2s,106,21,5,11.9,HF/RPA W 8.4 + CLC 3.5 (Kheifets),9.1,5,NA,streaking; TDSE alternatives 10.2+-1.3 (Moore) and ~12 (Dahlstrom)
