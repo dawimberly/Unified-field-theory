@@ -1,5 +1,7 @@
 # PHY-104: is the release/relock hysteresis just the textbook driven pendulum? (lean, PRELIMINARY)
 
+> **Erratum 2026-12-07 (Claude review 2):** "matches" (η_c vs RCSJ) → within 14% (η_c ≈ 0.82 vs ω₀ = 0.717). See [claude-review-2-errata-2026-12-07.md](claude-review-2-errata-2026-12-07.md).
+
 **One question:** does the PHY-87 gap (0.18–0.23 of Ω_ud at η = 0.2, Sec. 8–8.3 of
 [spin-orbit-locking-2026-12-06.md](spin-orbit-locking-2026-12-06.md)) follow the generic underdamped driven-pendulum (RCSJ,
 Stewart–McCumber) behaviour, so that it is set by the assumed η, or is it knot-specific? Raised by the external (Claude) review.

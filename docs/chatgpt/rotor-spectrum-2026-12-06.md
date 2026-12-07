@@ -1,5 +1,7 @@
 # How close to a pure J = 1/2 is the fermionic ground state? (PHY-100, 2026-12-06, PRELIMINARY)
 
+> **Erratum 2026-12-07 (Claude review 2):** J = ½ dominance is DERIVED given the ASSUMED Π-odd sector choice (imposed; no Hopf term). Open: ħ̃ω_rot ≈ 0.18 at ħ̃ = 0.5 exceeds the relaxed barrier 0.142–0.161, so the single-well/adiabatic treatment is shaky. (The 12% residual erratum below was resolved by PHY-102.) See [claude-review-2-errata-2026-12-07.md](claude-review-2-errata-2026-12-07.md).
+
 Builds on PHY-99 ([`fermionic-quantization-2026-12-06.md`](fermionic-quantization-2026-12-06.md), 3adcb67). Scripts:
 [`physics/rotor_spectrum.py`](physics/rotor_spectrum.py) (inertia, DMI tensor), [`physics/rotor_spectrum_solve.py`](physics/rotor_spectrum_solve.py)
 (SU(2) spectrum); outputs `physics/rotor_spectrum_inertia_results.txt`, `physics/rotor_spectrum_results.txt`, `physics/rotor_spectrum_inputs.json`.

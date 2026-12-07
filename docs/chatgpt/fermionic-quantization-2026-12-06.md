@@ -1,5 +1,7 @@
 # Can the DMI + Zeeman hopfion be quantized as a fermion? (PHY-99, 2026-12-06, PRELIMINARY)
 
+> **Erratum 2026-12-07 (Claude review 2):** The Π-odd FR sector is ASSUMED (imposed; no Hopf term); results are DERIVED given that choice. Open: ħ̃ω_rot ≈ 0.18 at ħ̃ = 0.5 exceeds the relaxed barrier 0.142–0.161, so the single-well/adiabatic language is shaky. See [claude-review-2-errata-2026-12-07.md](claude-review-2-errata-2026-12-07.md).
+
 Script: [`physics/fermionic_symmetry_check.py`](physics/fermionic_symmetry_check.py), results
 [`physics/fermionic_symmetry_check_results.txt`](physics/fermionic_symmetry_check_results.txt). Model: as in
 [`spin-orbit-locking-2026-12-06.md`](spin-orbit-locking-2026-12-06.md) (Skyrme–Faddeev + isotropic DMI κ = 0.5 + Zeeman M = 1).

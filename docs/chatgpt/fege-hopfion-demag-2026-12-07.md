@@ -1,5 +1,7 @@
 # PHY-116: FeGe hopfion ring with demag, thick free-surface slab, 100–200 mT (PRELIMINARY)
 
+> **Erratum 2026-12-07 (Claude review 2):** "S1 FITTED" → two-point extrapolation. "Field-flat" R1 → field dependence not resolved (0.23 GHz shift vs 0.4–0.67 GHz resolution). The masked Hopf integral is not a topological invariant with free surfaces. The 1.14/2.23/3.32 GHz equal spacing (Δ ≈ 1.09 GHz) is flagged as a possible window/sinc artifact (tested in PHY-118). The object changed between PHY-114/115/116. See [claude-review-2-errata-2026-12-07.md](claude-review-2-errata-2026-12-07.md).
+
 Goal of the whole task: breathing-line frequencies (and the B1/B2 splitting from PHY-115, 8dc62d2) of a FeGe hopfion ring under realistic conditions. Staged run, approved by Dan ("do it as you think is best").
 
 ## Stage 1: can a Q = 1 hopfion be relaxed and stay stable in that setup?

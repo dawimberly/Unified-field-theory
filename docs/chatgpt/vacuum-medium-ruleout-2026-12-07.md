@@ -1,5 +1,7 @@
 # Can a vacuum medium give lock/release without a preferred rest frame? (PHY-112, 2026-12-07, PRELIMINARY)
 
+> **Erratum 2026-12-07 (Claude review 2):** Part (B) is derived only for couplings to O(3)-invariant densities, not in general. The base Lagrangian (DMI, Zeeman) already has an O(1) preferred frame, so the vacuum reading was excluded before the medium test. An isovector bath (G n·φ) is an OPEN, untested conjecture; its zero-isospin-chemical-potential state is preferred in isospin space, so the Lorentz bounds of (C) do not apply to it. See [claude-review-2-errata-2026-12-07.md](claude-review-2-errata-2026-12-07.md).
+
 Dan: "rule it out before we drop it." This follows PHY-111 (6b11974), where a medium with a lab rest frame brought back release with a gap of about 0.23–0.26.
 
 **Single question:** can a vacuum medium (Lorentz-invariant, with no preferred frame) produce lock/release under the PHY-87 rotating-DMI drive?

@@ -1,5 +1,7 @@
 # Brief 2 for an independent critical review (written 2026-12-07)
 
+> **Erratum 2026-12-07 (Claude review 2):** several labels in this brief were downgraded after Claude's review (PHY-99/100 sector ASSUMED, PHY-104 'within 14%', PHY-112B scope, PHY-113 GHz not meaningful, PHY-114 0.82/0.84 generic, PHY-116 S1/field-flat/Hopf integral/1.09 GHz comb, PHY-110 Step A label). See [claude-review-2-errata-2026-12-07.md](claude-review-2-errata-2026-12-07.md).
+
 **What I am asking of you (Claude).** You reviewed the first brief, [claude-brief-2026-12-06.md](https://github.com/dawimberly/Unified-field-theory/blob/hyperfield-stages/docs/chatgpt/claude-brief-2026-12-06.md) (commit `58a2c52`). This brief covers everything done since then, PHY-102 to PHY-116, on branch `hyperfield-stages` of github.com/dawimberly/Unified-field-theory. Please act again as a skeptical referee:
 
 - find errors, circular reasoning and over-claimed labels;

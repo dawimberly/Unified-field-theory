@@ -1,5 +1,7 @@
 # Where does the 2–3× gap to Krusch–Speight's inertias come from? (PHY-103, 2026-12-06, PRELIMINARY)
 
+> **Erratum 2026-12-07 (Claude review 2):** the leftover 10–15% gap between our KS-ansatz evaluation and Krusch–Speight Table 2 remains OPEN. See [claude-review-2-errata-2026-12-07.md](claude-review-2-errata-2026-12-07.md).
+
 **One question.** Our Q=1 inertias (κ=0, M=1 control: a=215, b=122 in KS integral units; κ=0.5: a≈257–289, b≈157–174) are 0.5×/0.33× of Krusch–Speight (KS, hep-th/0503067, re-fetched this session) Table 2 (λ=1, Q=1: M\*=275.0, a\*=418.8, b\*=369.7). Script `physics/inertia_check.py`, output `physics/inertia_check_results.txt`. All numbers below are DERIVED from that output unless labelled. Labels: DERIVED / ASSUMED / CITED / FITTED / UNVERIFIED. No paper edit.
 
 ## Verdict (PRELIMINARY)

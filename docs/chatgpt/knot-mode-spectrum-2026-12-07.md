@@ -1,4 +1,6 @@
-# Knot small-oscillation spectrum: harmonics, ratios, resonances (PHY-111, 2026-12-07, PRELIMINARY)
+# Knot small-oscillation spectrum: harmonics, ratios, resonances (PHY-110 Step A, 2026-12-07, PRELIMINARY)
+
+> **Erratum 2026-12-07 (Claude review 2):** this note is PHY-110 Step A, not PHY-111 (duplicate label fixed; PHY-111 is the shear-thickening medium, 6b11974). See [claude-review-2-errata-2026-12-07.md](claude-review-2-errata-2026-12-07.md).
 
 **Question.** What are the lowest internal mode frequencies of the κ=0.5, M=1 hopfion (grid A, full kinetic term)? Do they form a harmonic, simple-ratio or golden/geometric series? Are there resonance conditions?
 

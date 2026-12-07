@@ -1,5 +1,7 @@
 # Does a real FeGe knot have a rotor mode, and where does it land? (PHY-114, 2026-12-07, PRELIMINARY)
 
+> **Erratum 2026-12-07 (Claude review 2):** "0.82 vs 0.84 of the gap" is generic and not like-for-like: the FeGe gaps are γB with k_z excluded, not DMI-reduced; the model sits at h = 4 vs the Q = 1 window h ≤ 0.2 (PHY-115); sub-gap shape modes at 0.8–0.9 of the gap are generic (φ⁴ kink: √3/2). Rotor → breathing is an interpretation (ṅ² inertia vs LLG gyrotropy), not a derived equivalence. See [claude-review-2-errata-2026-12-07.md](claude-review-2-errata-2026-12-07.md).
+
 **Question.** Does a real-size FeGe ring/hopfion have a mode corresponding to the model's rotor (ω ≈ 0.354–0.36)? Where does its frequency fall relative to the measured FeGe microwave lines?
 
 Files: `physics/fege_rotor_llg.py` (2D LLG solver, relaxation and ringdowns), `physics/fege_rotor_report.py`, and `physics/fege_rotor_results.txt`.

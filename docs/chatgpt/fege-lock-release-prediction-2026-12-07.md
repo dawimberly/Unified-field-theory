@@ -1,5 +1,7 @@
 # FeGe lock/release prediction with measured Gilbert damping (PHY-113, 2026-12-07, PRELIMINARY)
 
+> **Erratum 2026-12-07 (Claude review 2):** The GHz conversions are not meaningful (model knot 11 nm vs ≥ 70 nm FeGe hopfions); the 240–5300 GHz range only reflects the α spread; in LLG a lattice rotation is a Barnett field plus advection, not a pendulum torque. See [claude-review-2-errata-2026-12-07.md](claude-review-2-errata-2026-12-07.md).
+
 **Question.** Take FeGe's MEASURED damping α as the allowed drag (PHY-112 found that the lattice is the rest frame). Would a hopfion in FeGe lock to a rotating drive and then release with hysteresis? If so, at what frequency (in GHz) and what field?
 
 Files: script `physics/fege_lock_release.py`; results `physics/fege_lock_release_results.txt`. The full-field runs use the existing PHY-104 code `physics/pendulum_pde.py`, unchanged.
