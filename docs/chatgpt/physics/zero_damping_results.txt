@@ -1,0 +1,78 @@
+PHY-109 zero/tiny-damping drive, full kinetic term, grid A (PRELIMINARY). Energies normalised (Sutcliffe units, E_knot ≈ 1.19).
+budget: W = drive work = ΔH_lab + sponge loss + eta loss. rotor = whole-field rotor-mode kinetic energy (projection of v on e3×n) + lock potential U(φ)=A(1-cosφ);
+        radiated = cumulative sponge absorption (energy that has left; lower bound on radiation); non-rotor = ΔH_lab - rotor = internal modes + centrifugal deformation + radiation still in flight;
+        dE_out = change of energy outside r>3 (diagnostic only: includes the spinning knot's own tail).
+
+== eta0.002: eta=0.002 T=100.0 OMAX=0.8 done=True t_end=100.0; max|lag| = 51.4 deg; min coherence 0.545
+  NO RELEASE (lag stays < 180 deg)
+  at drive peak t=50.0 Omega=0.800: knot rotor rate Omega_k=-0.772 (follows frame if ≈ -Omega), lag=29.1
+  [peak t=50.0] W=+0.70093 | rotor +0.42491 (+60.6%) | non-rotor in box +0.11778 (+16.8%) | radiated (sponge) +0.06598 (+9.4%) | dE_out(r>3) +0.49946 | eta-loss +0.02214 (+3.2%) | closure W-(ΔH+D) = +7.01e-02
+  [end t=100.0] W=+0.55112 | rotor +0.00630 (+1.1%) | non-rotor in box +0.01802 (+3.3%) | radiated (sponge) +0.25300 (+45.9%) | dE_out(r>3) +0.05363 | eta-loss +0.05684 (+10.3%) | closure W-(ΔH+D) = +2.17e-01
+  max W +1.01707 at t=58.0; max non-rotor +0.18616 at t=56.8; cumulative sponge loss at end 2.53e-01
+  sponge absorption rate dD_sp/dt on the up-ramp vs Ω (gap 0.433): Ω∈[0.0,0.2): 1.28e-05; Ω∈[0.2,0.3): 1.03e-04; Ω∈[0.3,0.4): 1.47e-04; Ω∈[0.4,0.45): 3.06e-04; Ω∈[0.45,0.5): 5.60e-04; Ω∈[0.5,0.6): 1.25e-03; Ω∈[0.6,0.7): 2.74e-03; Ω∈[0.7,0.8): 5.80e-03
+  non-rotor energy in box vs Ω (up-ramp): [0.0,0.2): -0.0000; [0.2,0.3): +0.0016; [0.3,0.4): +0.0019; [0.4,0.45): +0.0056; [0.45,0.5): +0.0109; [0.5,0.6): +0.0256; [0.6,0.7): +0.0497; [0.7,0.8): +0.0884
+  probe spectra (proxy: near field + radiation mixed):
+    t 0-16 <Ω>=0.12: P(Ω±0.2)=0.16 P(2Ω±0.2)=0.75 P(ω_g±0.1)=0.75 peak ω=0.39 (probe r≈3.2, n1+i n2 lab frame; total power 3.65e+01)
+    t 16-32 <Ω>=0.38: P(Ω±0.2)=0.67 P(2Ω±0.2)=0.15 P(ω_g±0.1)=0.67 peak ω=0.39 (probe r≈3.2, n1+i n2 lab frame; total power 4.21e+02)
+    t 32-48 <Ω>=0.64: P(Ω±0.2)=0.48 P(2Ω±0.2)=0.04 P(ω_g±0.1)=0.43 peak ω=0.79 (probe r≈3.2, n1+i n2 lab frame; total power 9.83e+02)
+    t 48-64 <Ω>=0.70: P(Ω±0.2)=0.63 P(2Ω±0.2)=0.00 P(ω_g±0.1)=0.20 peak ω=0.79 (probe r≈3.2, n1+i n2 lab frame; total power 1.34e+03)
+    t 64-80 <Ω>=0.45: P(Ω±0.2)=0.64 P(2Ω±0.2)=0.13 P(ω_g±0.1)=0.64 peak ω=0.39 (probe r≈3.2, n1+i n2 lab frame; total power 3.36e+02)
+    t 80-96 <Ω>=0.20: P(Ω±0.2)=0.55 P(2Ω±0.2)=0.49 P(ω_g±0.1)=0.49 peak ω=0.39 (probe r≈3.2, n1+i n2 lab frame; total power 3.75e+01)
+
+== eta0.01: eta=0.01 T=100.0 OMAX=0.8 done=True t_end=100.0; max|lag| = 44.8 deg; min coherence 0.584
+  NO RELEASE (lag stays < 180 deg)
+  at drive peak t=50.0 Omega=0.800: knot rotor rate Omega_k=-0.772 (follows frame if ≈ -Omega), lag=31.7
+  [peak t=50.0] W=+0.78323 | rotor +0.42337 (+54.1%) | non-rotor in box +0.11629 (+14.8%) | radiated (sponge) +0.06450 (+8.2%) | dE_out(r>3) +0.49836 | eta-loss +0.10962 (+14.0%) | closure W-(ΔH+D) = +6.95e-02
+  [end t=100.0] W=+0.74696 | rotor +0.00469 (+0.6%) | non-rotor in box +0.01293 (+1.7%) | radiated (sponge) +0.24040 (+32.2%) | dE_out(r>3) +0.12733 | eta-loss +0.27853 (+37.3%) | closure W-(ΔH+D) = +2.10e-01
+  max W +1.14550 at t=58.4; max non-rotor +0.17966 at t=56.8; cumulative sponge loss at end 2.40e-01
+  sponge absorption rate dD_sp/dt on the up-ramp vs Ω (gap 0.433): Ω∈[0.0,0.2): 1.24e-05; Ω∈[0.2,0.3): 9.97e-05; Ω∈[0.3,0.4): 1.49e-04; Ω∈[0.4,0.45): 3.04e-04; Ω∈[0.45,0.5): 5.47e-04; Ω∈[0.5,0.6): 1.20e-03; Ω∈[0.6,0.7): 2.66e-03; Ω∈[0.7,0.8): 5.70e-03
+  non-rotor energy in box vs Ω (up-ramp): [0.0,0.2): -0.0000; [0.2,0.3): +0.0015; [0.3,0.4): +0.0019; [0.4,0.45): +0.0054; [0.45,0.5): +0.0105; [0.5,0.6): +0.0244; [0.6,0.7): +0.0486; [0.7,0.8): +0.0871
+  probe spectra (proxy: near field + radiation mixed):
+    t 0-16 <Ω>=0.12: P(Ω±0.2)=0.16 P(2Ω±0.2)=0.76 P(ω_g±0.1)=0.76 peak ω=0.39 (probe r≈3.2, n1+i n2 lab frame; total power 3.55e+01)
+    t 16-32 <Ω>=0.38: P(Ω±0.2)=0.67 P(2Ω±0.2)=0.15 P(ω_g±0.1)=0.67 peak ω=0.39 (probe r≈3.2, n1+i n2 lab frame; total power 4.21e+02)
+    t 32-48 <Ω>=0.64: P(Ω±0.2)=0.47 P(2Ω±0.2)=0.04 P(ω_g±0.1)=0.43 peak ω=0.79 (probe r≈3.2, n1+i n2 lab frame; total power 9.70e+02)
+    t 48-64 <Ω>=0.70: P(Ω±0.2)=0.63 P(2Ω±0.2)=0.00 P(ω_g±0.1)=0.20 peak ω=0.79 (probe r≈3.2, n1+i n2 lab frame; total power 1.30e+03)
+    t 64-80 <Ω>=0.45: P(Ω±0.2)=0.65 P(2Ω±0.2)=0.13 P(ω_g±0.1)=0.65 peak ω=0.39 (probe r≈3.2, n1+i n2 lab frame; total power 3.81e+02)
+    t 80-96 <Ω>=0.20: P(Ω±0.2)=0.63 P(2Ω±0.2)=0.55 P(ω_g±0.1)=0.55 peak ω=0.39 (probe r≈3.2, n1+i n2 lab frame; total power 5.64e+01)
+
+== eta0: eta=0.0 T=100.0 OMAX=0.8 done=True t_end=100.0; max|lag| = 52.4 deg; min coherence 0.547
+  NO RELEASE (lag stays < 180 deg)
+  at drive peak t=50.0 Omega=0.800: knot rotor rate Omega_k=-0.772 (follows frame if ≈ -Omega), lag=28.4
+  [peak t=50.0] W=+0.67990 | rotor +0.42521 (+62.5%) | non-rotor in box +0.11809 (+17.4%) | radiated (sponge) +0.06633 (+9.8%) | dE_out(r>3) +0.49941 | eta-loss +0.00000 (+0.0%) | closure W-(ΔH+D) = +7.03e-02
+  [end t=100.0] W=+0.50199 | rotor +0.00673 (+1.3%) | non-rotor in box +0.01959 (+3.9%) | radiated (sponge) +0.25694 (+51.2%) | dE_out(r>3) +0.03723 | eta-loss +0.00000 (+0.0%) | closure W-(ΔH+D) = +2.19e-01
+  max W +0.98515 at t=57.6; max non-rotor +0.18783 at t=56.8; cumulative sponge loss at end 2.57e-01
+  sponge absorption rate dD_sp/dt on the up-ramp vs Ω (gap 0.433): Ω∈[0.0,0.2): 1.29e-05; Ω∈[0.2,0.3): 1.03e-04; Ω∈[0.3,0.4): 1.47e-04; Ω∈[0.4,0.45): 3.07e-04; Ω∈[0.45,0.5): 5.63e-04; Ω∈[0.5,0.6): 1.26e-03; Ω∈[0.6,0.7): 2.76e-03; Ω∈[0.7,0.8): 5.82e-03
+  non-rotor energy in box vs Ω (up-ramp): [0.0,0.2): -0.0000; [0.2,0.3): +0.0017; [0.3,0.4): +0.0019; [0.4,0.45): +0.0056; [0.45,0.5): +0.0110; [0.5,0.6): +0.0259; [0.6,0.7): +0.0500; [0.7,0.8): +0.0886
+  probe spectra (proxy: near field + radiation mixed):
+    t 0-16 <Ω>=0.12: P(Ω±0.2)=0.16 P(2Ω±0.2)=0.75 P(ω_g±0.1)=0.75 peak ω=0.39 (probe r≈3.2, n1+i n2 lab frame; total power 3.68e+01)
+    t 16-32 <Ω>=0.38: P(Ω±0.2)=0.67 P(2Ω±0.2)=0.15 P(ω_g±0.1)=0.67 peak ω=0.39 (probe r≈3.2, n1+i n2 lab frame; total power 4.21e+02)
+    t 32-48 <Ω>=0.64: P(Ω±0.2)=0.48 P(2Ω±0.2)=0.04 P(ω_g±0.1)=0.43 peak ω=0.79 (probe r≈3.2, n1+i n2 lab frame; total power 9.86e+02)
+    t 48-64 <Ω>=0.70: P(Ω±0.2)=0.63 P(2Ω±0.2)=0.00 P(ω_g±0.1)=0.20 peak ω=0.79 (probe r≈3.2, n1+i n2 lab frame; total power 1.34e+03)
+    t 64-80 <Ω>=0.45: P(Ω±0.2)=0.63 P(2Ω±0.2)=0.13 P(ω_g±0.1)=0.63 peak ω=0.39 (probe r≈3.2, n1+i n2 lab frame; total power 3.24e+02)
+    t 80-96 <Ω>=0.20: P(Ω±0.2)=0.53 P(2Ω±0.2)=0.48 P(ω_g±0.1)=0.48 peak ω=0.39 (probe r≈3.2, n1+i n2 lab frame; total power 3.36e+01)
+
+== eta0_T40: eta=0.0 T=40.0 OMAX=0.8 done=True t_end=40.0; max|lag| = 283.8 deg; min coherence 0.414
+  RELEASE at t=35.2, Omega=0.192 (down-ramp); 2pi slips: 0
+  last odd-180 crossing (relock) at t=34.8, Omega=0.208
+  at drive peak t=20.0 Omega=0.800: knot rotor rate Omega_k=-0.769 (follows frame if ≈ -Omega), lag=43.7
+  [peak t=20.0] W=+0.55609 | rotor +0.40652 (+73.1%) | non-rotor in box +0.10058 (+18.1%) | radiated (sponge) +0.02191 (+3.9%) | dE_out(r>3) +0.34012 | eta-loss +0.00000 (+0.0%) | closure W-(ΔH+D) = +2.71e-02
+  [end t=40.0] W=+0.59521 | rotor +0.25592 (+43.0%) | non-rotor in box +0.02759 (+4.6%) | radiated (sponge) +0.16376 (+27.5%) | dE_out(r>3) +0.12469 | eta-loss +0.00000 (+0.0%) | closure W-(ΔH+D) = +1.48e-01
+  max W +0.87570 at t=25.6; max non-rotor +0.21297 at t=26.4; cumulative sponge loss at end 1.64e-01
+  sponge absorption rate dD_sp/dt on the up-ramp vs Ω (gap 0.433): Ω∈[0.0,0.2): 9.51e-07; Ω∈[0.2,0.3): 2.16e-05; Ω∈[0.3,0.4): 9.31e-05; Ω∈[0.4,0.45): 2.28e-04; Ω∈[0.45,0.5): 4.33e-04; Ω∈[0.5,0.6): 1.05e-03; Ω∈[0.6,0.7): 2.55e-03; Ω∈[0.7,0.8): 4.57e-03
+  non-rotor energy in box vs Ω (up-ramp): [0.0,0.2): -0.0001; [0.2,0.3): -0.0007; [0.3,0.4): -0.0010; [0.4,0.45): +0.0016; [0.45,0.5): +0.0080; [0.5,0.6): +0.0236; [0.6,0.7): +0.0504; [0.7,0.8): +0.0796
+  probe spectra (proxy: near field + radiation mixed):
+    t 0-16 <Ω>=0.31: P(Ω±0.2)=0.69 P(2Ω±0.2)=0.14 P(ω_g±0.1)=0.69 peak ω=0.39 (probe r≈3.2, n1+i n2 lab frame; total power 1.97e+02)
+    t 16-32 <Ω>=0.60: P(Ω±0.2)=0.61 P(2Ω±0.2)=0.20 P(ω_g±0.1)=0.18 peak ω=0.79 (probe r≈3.2, n1+i n2 lab frame; total power 1.40e+03)
+
+== eta0_T40_dt0.02: eta=0.0 T=40.0 OMAX=0.8 done=True t_end=40.0; max|lag| = 305.9 deg; min coherence 0.442
+  RELEASE at t=34.6, Omega=0.216 (down-ramp); 2pi slips: 0
+  last odd-180 crossing (relock) at t=34.4, Omega=0.224
+  at drive peak t=20.0 Omega=0.800: knot rotor rate Omega_k=-0.773 (follows frame if ≈ -Omega), lag=42.7
+  [peak t=20.0] W=+0.55349 | rotor +0.41384 (+74.8%) | non-rotor in box +0.10357 (+18.7%) | radiated (sponge) +0.02268 (+4.1%) | dE_out(r>3) +0.35057 | eta-loss +0.00000 (+0.0%) | closure W-(ΔH+D) = +1.34e-02
+  [end t=40.0] W=+0.56981 | rotor +0.25129 (+44.1%) | non-rotor in box +0.06633 (+11.6%) | radiated (sponge) +0.17305 (+30.4%) | dE_out(r>3) +0.16222 | eta-loss +0.00000 (+0.0%) | closure W-(ΔH+D) = +7.91e-02
+  max W +0.85612 at t=25.6; max non-rotor +0.22263 at t=26.4; cumulative sponge loss at end 1.73e-01
+  sponge absorption rate dD_sp/dt on the up-ramp vs Ω (gap 0.433): Ω∈[0.0,0.2): 8.84e-07; Ω∈[0.2,0.3): 2.23e-05; Ω∈[0.3,0.4): 9.90e-05; Ω∈[0.4,0.45): 2.29e-04; Ω∈[0.45,0.5): 4.20e-04; Ω∈[0.5,0.6): 1.02e-03; Ω∈[0.6,0.7): 2.64e-03; Ω∈[0.7,0.8): 4.84e-03
+  non-rotor energy in box vs Ω (up-ramp): [0.0,0.2): -0.0001; [0.2,0.3): -0.0007; [0.3,0.4): -0.0010; [0.4,0.45): +0.0016; [0.45,0.5): +0.0076; [0.5,0.6): +0.0231; [0.6,0.7): +0.0517; [0.7,0.8): +0.0832
+  probe spectra (proxy: near field + radiation mixed):
+    t 0-16 <Ω>=0.32: P(Ω±0.2)=0.69 P(2Ω±0.2)=0.14 P(ω_g±0.1)=0.69 peak ω=0.39 (probe r≈3.2, n1+i n2 lab frame; total power 8.40e+02)
+    t 16-32 <Ω>=0.60: P(Ω±0.2)=0.62 P(2Ω±0.2)=0.20 P(ω_g±0.1)=0.18 peak ω=0.79 (probe r≈3.2, n1+i n2 lab frame; total power 5.73e+03)
