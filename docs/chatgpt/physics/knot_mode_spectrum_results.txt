@@ -1,0 +1,52 @@
+PHY-111 knot small-oscillation spectrum (PRELIMINARY), kappa=0.5, M=1, grid A 51^3 h=0.2 (box ±5, fixed boundary), full kinetic term.
+Magnon gap omega_g = sqrt(M-kappa^2)/2 = 0.4330 (DERIVED, vacuum dispersion minimum).
+k  omega     B-normalised overlaps^2 >= 0.05 with symmetry generators        frac(r<3)  frac(r>4)  part.ratio
+ 0 0.0286 BOUND  [Tz 1.00]  0.94 0.01 0.055
+ 1 0.0501 BOUND  [Ty 0.56, Tx 0.44]  0.94 0.01 0.039
+ 2 0.0501 BOUND  [Tx 0.56, Ty 0.44]  0.94 0.01 0.039
+ 3 0.1812 BOUND  [Ly 0.81, Lx 0.14, Ly+isoY 0.09]  0.90 0.02 0.070
+ 4 0.1812 BOUND  [Lx 0.81, Ly 0.14, Lx+isoX 0.09]  0.90 0.02 0.070
+ 5 0.3542 BOUND  [isoZ(rotor) 0.99, Lz-isoZ 0.99, Lz 0.98]  0.80 0.04 0.152
+ 6 0.5710 above gap  [breathing r.grad 0.97]  0.70 0.07 0.184
+ 7 0.6928 above gap  [isoX 0.41, Lx+isoX 0.39, isoY 0.05, Ly+isoY 0.05]  0.50 0.15 0.347
+ 8 0.6928 above gap  [isoY 0.41, Ly+isoY 0.39, isoX 0.05, Lx+isoX 0.05]  0.50 0.15 0.347
+ 9 0.8898 above gap  [none]  0.38 0.25 0.376
+10 0.9162 above gap  [none]  0.32 0.28 0.361
+11 0.9162 above gap  [none]  0.32 0.28 0.361
+12 0.9744 above gap  [none]  0.22 0.38 0.426
+13 0.9807 above gap  [none]  0.23 0.36 0.484
+14 0.9833 above gap  [none]  0.17 0.41 0.513
+15 0.9956 above gap  [none]  0.23 0.36 0.393
+16 0.9956 above gap  [none]  0.23 0.36 0.393
+17 1.0588 above gap  [none]  0.14 0.47 0.443
+
+Distinct internal frequencies (translations, omega<0.1, dropped; degenerate pairs merged): [0.1812, 0.3542, 0.571, 0.6928, 0.8898, 0.9162, 0.9744, 0.9807, 0.9833, 0.9956, 1.0588]
+Below gap (genuinely bound): [0.1812, 0.3542]; above-gap entries are box-quantised continuum / resonances (grid- and box-dependent).
+
+[all distinct (11)] ratio matches within 1% of {integers 2-4, p/q with q<=4, phi, phi^2}: 6
+   w2/w1 = 0.5710/0.3542 = 1.6120 ~ phi
+   w4/w1 = 0.8898/0.3542 = 2.5120 ~ 5/2
+   w10/w1 = 1.0588/0.3542 = 2.9892 ~ 3
+   w5/w2 = 0.9162/0.5710 = 1.6045 ~ phi
+   w9/w2 = 0.9956/0.5710 = 1.7436 ~ 7/4
+   w5/w3 = 0.9162/0.6928 = 1.3224 ~ 4/3
+   random baseline (uniform spectra, same count & range, 20000 draws): mean 8.93 matches, P(>= 6) = 0.892
+   resonance conditions within 2% (2w_i~w_j, w_i+w_j~w_k): 4
+     0.1812+0.6928 = 0.8740 ~ 0.8898
+     0.1812+0.8898 = 1.0710 ~ 1.0588
+     0.3542+0.5710 = 0.9252 ~ 0.9162
+     0.3542+0.6928 = 1.0471 ~ 1.0588
+   random baseline: mean 8.62, P(>= 4) = 0.905
+
+[bound + first two resonances (omega<0.75)] ratio matches within 1% of {integers 2-4, p/q with q<=4, phi, phi^2}: 1
+   w2/w1 = 0.5710/0.3542 = 1.6120 ~ phi
+   random baseline (uniform spectra, same count & range, 20000 draws): mean 1.01 matches, P(>= 1) = 0.667
+   resonance conditions within 2% (2w_i~w_j, w_i+w_j~w_k): 0
+   random baseline: mean 0.44, P(>= 0) = 1.000
+
+Rotor mode omega_r = 0.3542 (overlap with e3 x n > 0.9; PHY-105 rigid estimate ~0.36).
+omega_r / omega_doublet = 1.9552 (2:1 within 2.2%); i.e. 2 x omega_doublet = 0.3623 vs omega_r = 0.3542.
+   look-elsewhere: two random bound frequencies in [0.1, gap]: P(ratio within 2.2% of some target) = 0.366
+2 omega_r = 0.7084 > gap 0.4330: the rotor's second harmonic lies IN the magnon continuum (radiates), cf. PHY-109 2nd-harmonic flux; nearest listed mode 0.6928 (box-dependent).
+2 omega_doublet = 0.3623 < gap: the doublet's 2nd harmonic is below the gap and lands 2.3% from the rotor (possible parametric/2:1 internal resonance, symmetry permitting).
+Drive check: the PHY-87/109 drive frame rate Omega crosses omega_doublet=0.181, omega_r=0.354, gap=0.433 during the 0->0.8 ramp.
