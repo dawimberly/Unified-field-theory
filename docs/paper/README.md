@@ -4,7 +4,7 @@
 
 - Source: [`release_time_bounds.tex`](release_time_bounds.tex), [`refs.bib`](refs.bib)
 - Figures: [`figures/`](figures/)
-- Compiled PDF: [`release_time_bounds.pdf`](release_time_bounds.pdf) (letter; compile for page count)
+- Compiled PDF: [`release_time_bounds.pdf`](release_time_bounds.pdf) (letter; 24 pages)
 - The title page carries the label **Working paper v5.9, 5 December 2026** and **Built from source commit de8a094b5693a501a08e019b31931a401ca055c8**. That hash is the source commit (tex, bib, figures, and scripts); a PDF cannot contain the hash of the commit that adds it, so the commit that adds the PDF is the next one and its hash is not printed.
 - **Provenance note.** In a source commit, `\sourcecommit` in `release_time_bounds.tex` necessarily still holds the *previous* source hash, because a commit cannot contain its own hash. It is updated only in the following stamp commit, which also adds the PDF. To check a release, read the stamp commit's `.tex` and PDF: both show the source hash of the commit just before it. (Checked for v5.3: stamp `7e3d4a2` shows `c9fdeee` in both the `.tex` and the PDF title page; the source commit `c9fdeee` itself still held `ab2a2ed`, as expected.)
 
@@ -12,7 +12,7 @@ This is a working paper, not a journal or arXiv submission. Every numerical clai
 
 ## Revision history
 
-- **v5.10** (`SOURCE`, 6 December 2026; PDF stamped in the follow-up commit if compiled): PHY-88. Adds a preliminary hopfion lock/release subsection (PHY-83--87) to Sec. 9, a short pointer at the end of Sec. 8, and an update of Sec. 10: physical rotating-DMI-frame drive, fold-like $\beta=0.26\pm0.02$ (FITTED, pitchfork excluded), barrier ratio $\approx0.79$--$0.80$ not grid-converged, inertial gap $0.180\pm0.033$ deterministic and about $0.19\pm0.04$ under rotor-mode noise; limits (grid A, one $\eta$, rotor-only noise, one handedness, no SI time map) stated. P1 and the ``no 3D hopfion was simulated'' caveat updated. Erratum recorded: rigid well amplitude $A=0.953|E_{\mathrm{DMI}}|$ at $\kappa=0.5$. Companion note: [`candidate-predictions-2026-12-06.md`](../chatgpt/candidate-predictions-2026-12-06.md). No email or message was drafted or sent.
+- **v5.10** (`d941c301fc6a443d824bfe39f91f6ff40a080dfc`, 6 December 2026: PDF stamped in the follow-up commit): PHY-88. Adds a preliminary hopfion lock/release subsection (PHY-83--87) to Sec. 9, a short pointer at the end of Sec. 8, and an update of Sec. 10: physical rotating-DMI-frame drive, fold-like $\beta=0.26\pm0.02$ (FITTED, pitchfork excluded), barrier ratio $\approx0.79$--$0.80$ not grid-converged, inertial gap $0.180\pm0.033$ deterministic and about $0.19\pm0.04$ under rotor-mode noise; limits (grid A, one $\eta$, rotor-only noise, one handedness, no SI time map) stated. P1 and the ``no 3D hopfion was simulated'' caveat updated. Erratum recorded: rigid well amplitude $A=0.953|E_{\mathrm{DMI}}|$ at $\kappa=0.5$. Companion note: [`candidate-predictions-2026-12-06.md`](../chatgpt/candidate-predictions-2026-12-06.md). No email or message was drafted or sent.
 
 - **v1** (`af3a1fe`, 1 December 2026): first draft.
 - **v2** (`3a96327`, 1 December 2026): one sign convention throughout; causal all-pass restated as a delay; 0.35–0.9 as restated as a motivating range; incoherent branch restated as a global clock offset; Margolus–Levitin thresholds reported using the photon energy. Magnitudes unchanged.
