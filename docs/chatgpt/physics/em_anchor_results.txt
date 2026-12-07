@@ -1,0 +1,59 @@
+PHY-91 emergent-EM anchor (em_anchor.py).  Committed relaxed kappa=0.5 knot, grids A, B.
+
+== grid A (N=51, h=0.2): E_norm = 1.18956 (committed), Q = 1.00000
+  E4 recomputed from B = 0.59728 vs committed 0.66470 (identity check); max|div B|*h/max|B| = 1.90e-02
+  n3 at centre = 1.000, core ring (min n3 = -0.964) at rho = 1.08: n goes +e3 -> -e3 -> +e3 along z=0 (degree-0 plane)
+  flux through full z=0 plane = -0.0949 x 4pi ; max |plane flux| over all z-planes = 0.0981 x 4pi (topologically each plane has degree 0 -> 0; residual = discretisation)
+  flux through the disc rho < core ring at z=0 = +0.8623 x 4pi (expected +-1: one flux unit, DERIVED up to discretisation)
+  int B_z d^3x = I = -1.7402, int |B_z| d^3x = 49.63, |I|/int|B_z| = 0.0351
+  I = int B_z d^3x = 1.7402 (Bx,By integrals 4.55e-16, 3.64e-15); int |B|^2 d^3x = 266.771
+  helicity int A.B d^3x (Coulomb gauge, periodic box) = -135.10 = -0.8555 x 16 pi^2 (Hopf Q = 1.0000; topological identity expects 1; box-truncation error)
+  [Mode B: 3 unknowns E0, L0, q ; 3 equations I4, I1+I2, I3+I5] emergent alpha_q^2 = E_norm I/(128 pi^2 NORM)*... = 0.7319; alpha_q = 0.8555; 1/alpha_q = 1.1689; measured alpha = 7.297353e-03 (1/alpha = 137.036); alpha_q/alpha = 117.2
+      (alpha_q > 1 would be a non-perturbative coupling: the matched 'charge' is q = 10.83 e)
+  [Mode A: alpha inserted (CITED) -> g = 1/(32 pi alpha) = 1.3631] E0 = 961.7621 eV, L0 = 2.7967e-10 m = 724.248 lamC_bar = 5.285e+00 a0; t0 = L0/c = 0.9329 as; rms knot size R = 2.185 L0 = 6.112e-10 m
+      emergent moment / mu_B(e) = L0 I/(4 pi alpha lamC) = 13743.9801  [(vs 1 for g=2; the measured |mu_e|/mu_B = 1.001160)] ; mismatch factor 1.374e+04
+      emergent-flux check: flux quantum h/e = 4.1357e-15 Wb; peak B_phys = 3.583e+04 T
+      delay (low threshold, beta=0.327): T_model(200 as)=214; D(200)=21.86 as, D(600)=31.3 as, dD=9.436 as  (fit range T 80-800)
+      delay (mid threshold, beta=0.258): T_model(200 as)=214; D(200)=19.93 as, D(600)=26.46 as, dD=6.533 as  (fit range T 80-800)
+      delay (high threshold, beta=0.171): T_model(200 as)=214; D(200)=17.93 as, D(600)=21.63 as, dD=3.7 as  (fit range T 80-800)
+
+== grid B (N=63, h=0.16): E_norm = 1.20250 (committed), Q = 1.00000
+  E4 recomputed from B = 0.61700 vs committed 0.65775 (identity check); max|div B|*h/max|B| = 8.39e-03
+  n3 at centre = 1.000, core ring (min n3 = -0.976) at rho = 1.15: n goes +e3 -> -e3 -> +e3 along z=0 (degree-0 plane)
+  flux through full z=0 plane = -0.0565 x 4pi ; max |plane flux| over all z-planes = 0.0579 x 4pi (topologically each plane has degree 0 -> 0; residual = discretisation)
+  flux through the disc rho < core ring at z=0 = +0.9153 x 4pi (expected +-1: one flux unit, DERIVED up to discretisation)
+  int B_z d^3x = I = -1.0636, int |B_z| d^3x = 52.19, |I|/int|B_z| = 0.0204
+  I = int B_z d^3x = 1.0636 (Bx,By integrals 4.66e-16, 0.00e+00); int |B|^2 d^3x = 275.580
+  helicity int A.B d^3x (Coulomb gauge, periodic box) = -143.99 = -0.9118 x 16 pi^2 (Hopf Q = 1.0000; topological identity expects 1; box-truncation error)
+  [Mode B: 3 unknowns E0, L0, q ; 3 equations I4, I1+I2, I3+I5] emergent alpha_q^2 = E_norm I/(128 pi^2 NORM)*... = 0.4522; alpha_q = 0.6724; 1/alpha_q = 1.4871; measured alpha = 7.297353e-03 (1/alpha = 137.036); alpha_q/alpha = 92.1
+      (alpha_q > 1 would be a non-perturbative coupling: the matched 'charge' is q = 9.60 e)
+  [Mode A: alpha inserted (CITED) -> g = 1/(32 pi alpha) = 1.3631] E0 = 951.4160 eV, L0 = 2.8272e-10 m = 732.124 lamC_bar = 5.343e+00 a0; t0 = L0/c = 0.943 as; rms knot size R = 2.185 L0 = 6.178e-10 m
+      emergent moment / mu_B(e) = L0 I/(4 pi alpha lamC) = 8491.1774  [(vs 1 for g=2; the measured |mu_e|/mu_B = 1.001160)] ; mismatch factor 8491
+      emergent-flux check: flux quantum h/e = 4.1357e-15 Wb; peak B_phys = 3.387e+04 T
+      delay (low threshold, beta=0.327): T_model(200 as)=212; D(200)=22.02 as, D(600)=31.53 as, dD=9.505 as  (fit range T 80-800)
+      delay (mid threshold, beta=0.258): T_model(200 as)=212; D(200)=20.09 as, D(600)=26.68 as, dD=6.585 as  (fit range T 80-800)
+      delay (high threshold, beta=0.171): T_model(200 as)=212; D(200)=18.09 as, D(600)=21.82 as, dD=3.733 as  (fit range T 80-800)
+
+== grid C (N=77, h=0.13): E_norm = 1.20967 (committed), Q = 1.00000
+  E4 recomputed from B = 0.62826 vs committed 0.65446 (identity check); max|div B|*h/max|B| = 4.19e-03
+  n3 at centre = 1.000, core ring (min n3 = -0.983) at rho = 1.16: n goes +e3 -> -e3 -> +e3 along z=0 (degree-0 plane)
+  flux through full z=0 plane = -0.0361 x 4pi ; max |plane flux| over all z-planes = 0.0367 x 4pi (topologically each plane has degree 0 -> 0; residual = discretisation)
+  flux through the disc rho < core ring at z=0 = +0.9454 x 4pi (expected +-1: one flux unit, DERIVED up to discretisation)
+  int B_z d^3x = I = -0.6864, int |B_z| d^3x = 53.63, |I|/int|B_z| = 0.0128
+  I = int B_z d^3x = 0.6864 (Bx,By integrals 0.00e+00, 0.00e+00); int |B|^2 d^3x = 280.611
+  helicity int A.B d^3x (Coulomb gauge, periodic box) = -148.93 = -0.9431 x 16 pi^2 (Hopf Q = 1.0000; topological identity expects 1; box-truncation error)
+  [Mode B: 3 unknowns E0, L0, q ; 3 equations I4, I1+I2, I3+I5] emergent alpha_q^2 = E_norm I/(128 pi^2 NORM)*... = 0.2936; alpha_q = 0.5418; 1/alpha_q = 1.8456; measured alpha = 7.297353e-03 (1/alpha = 137.036); alpha_q/alpha = 74.2
+      (alpha_q > 1 would be a non-perturbative coupling: the matched 'charge' is q = 8.62 e)
+  [Mode A: alpha inserted (CITED) -> g = 1/(32 pi alpha) = 1.3631] E0 = 945.7791 eV, L0 = 2.8440e-10 m = 736.487 lamC_bar = 5.374e+00 a0; t0 = L0/c = 0.9487 as; rms knot size R = 2.185 L0 = 6.215e-10 m
+      emergent moment / mu_B(e) = L0 I/(4 pi alpha lamC) = 5512.9551  [(vs 1 for g=2; the measured |mu_e|/mu_B = 1.001160)] ; mismatch factor 5513
+      emergent-flux check: flux quantum h/e = 4.1357e-15 Wb; peak B_phys = 3.295e+04 T
+      delay (low threshold, beta=0.327): T_model(200 as)=211; D(200)=22.11 as, D(600)=31.65 as, dD=9.543 as  (fit range T 80-800)
+      delay (mid threshold, beta=0.258): T_model(200 as)=211; D(200)=20.18 as, D(600)=26.79 as, dD=6.614 as  (fit range T 80-800)
+      delay (high threshold, beta=0.171): T_model(200 as)=211; D(200)=18.18 as, D(600)=21.93 as, dD=3.752 as  (fit range T 80-800)
+
+Convergence of the emergent dipole integral I = |int B_z d^3x| with h = 0.20, 0.16, 0.13: 1.740, 1.064, 0.686; local exponents I ~ h^p: p = 2.21, 2.11 (-> 0 as h -> 0; the continuum value is 0 by flux topology).
+Mode B alpha_q (formula alpha_q^2 = E_norm I/(128 pi^2 NORM...)) therefore tracks I and is a discretisation artefact: 0.856, 0.672, 0.542; it has no continuum limit except 0 (the moment equation cannot be satisfied with finite L0).
+Grid sensitivity (A,B,C) Mode A: L0 2.797e-10, 2.827e-10, 2.844e-10 m; t0 0.9329, 0.9430, 0.9487 as (these use only E_norm, so they converge)
+Unknown/equation count: unknowns (E0, L0, q) [A,B -> (E0,L0); q = emergent-photon coupling].  Equations: I4 (mass), I1+I2 (field energy normalisation), I3+I5 (moment) = 3.
+Mode B (nothing measured except m_e c^2 inserted): the moment equation needs I = int B_z != 0, but I -> 0 as h -> 0 (zero flux through every plane), so it has NO finite solution: alpha does not emerge.  Mode A inserts measured alpha (hence e, mu0, g = 1/(32 pi alpha)), fixes L0 from I2+I4 alone, and the emergent moment (0 in the continuum) cannot match mu_B.
+Every identification I1-I5 is ASSUMED; changing a factor (e.g. flux convention h/q vs h/2q, 2/3 vs 1 in the moment, g=2 vs 2.0023) rescales alpha_q or the check by that factor.
