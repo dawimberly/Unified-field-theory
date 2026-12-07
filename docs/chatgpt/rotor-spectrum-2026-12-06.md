@@ -40,13 +40,12 @@ Basis convergence: J_max 13/2 vs 21/2 agrees to 5 digits in E₀ and J-weights. 
 **Inertia (DERIVED, rigid rotations; kinetic term ASSUMED).** Kinetic energy T = NORM ∫ [|ṅ|² + Σᵢ|ṅ × ∂ᵢn|²], i.e. KS eq. 5.1 at λ = 1 (CITED form, fetched this
 session; applying it to our model with DMI and Zeeman is ASSUMED, neither term has time derivatives). I = 2T/ω². Generators: spatial rotation Sₐ, isospin about e₃ (I_z).
 
-| | I_xx = I_yy (a) | I_zz (b) | I_z,I_z | mixed S_z,I_z | off-diagonal xy | norm of (S_z + I_z) / norm S_z |
+| | I_xx = I_yy (a) | I_zz (b) | I_z,I_z | mixed S_z,I_z | off-diagonal xy | (S_z + I_z) vs S_z: squared T-norm ratio (amplitude ratio) |
 |---|---|---|---|---|---|---|
-| grid A | 1.152 | 0.703 | 0.712 | −0.702 | < 1e-16 | 1.5 % |
-| grid C | 1.293 | 0.780 | 0.778 | −0.773 | < 1e-16 | 1.4 % |
+| grid A | 1.152 | 0.703 | 0.712 | −0.702 | < 1e-16 | 1.5 % (12 %) |
+| grid C | 1.293 | 0.780 | 0.778 | −0.773 | < 1e-16 | 1.4 % (12 %) |
 
-(κ = 0 control, grid A: a = 0.963, b = 0.547.) Spatial, isospin and mixed entries are consistent with K = diagonal rotation S_z + I_z leaving the knot invariant to 1.4–1.5 %.
-That small residual is the lattice generator error; PHY-93's "17 %" used a different measure (its cause is still unresolved, so I do not claim to explain it).
+(κ = 0 control, grid A: a = 0.963, b = 0.547.) The diagonal generator S_z + I_z should annihilate the knot. In the kinetic norm its squared ratio is 1.4–1.5 %, i.e. a **12 % amplitude residual**. That is the same size as PHY-93's 17 % generator residual, so the two measures agree and the residual is a real feature of the lattice fields' continuum generator (cause still unresolved; the exact lattice C₂/C₄ invariance of PHY-99 is a different test). **Erratum:** an earlier draft of this note called it 1.4 % and said PHY-93 used a different measure; that was wrong, 1.4 % was a squared ratio.
 A and C differ by 12 % (a) and 11 % (b); C is the better estimate.
 **Check against KS Table 2 (CITED, λ = 1, rational-map ansatz, Q = 1): a* = 418.8, b* = 369.7, M* = 275.0.** In the same integral units ours at κ = 0 are a = 215, b = 122 (E = 282.7
 vs M* = 275.0 agrees). So our inertias are 2× (a) and 3× (b) smaller than KS's. Likely reasons: KS's Hopf-image knot is a different, more extended configuration, and our Zeeman mass
