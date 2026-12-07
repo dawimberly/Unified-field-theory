@@ -87,3 +87,65 @@ Figures: `physics/fege_hopfion_demag_isolated.png` (isolated-ring runs) and `phy
 - `physics/fege_hopfion_demag_results.txt`: all run tables.
 - Run example: `FLIPH=1 STR=1 STRH=1 fege_hopfion_oommf.py 200 pol 64 36 320 180 <tag>` (≈ 1–2 min per fine run, 1 core).
 - Raw `.omf`/`.npy` files are kept in /workspace/uft-work/runs/phy116/ and are not committed.
+
+## Stage 2: breathing lines of ring + skyrmion string (PRELIMINARY)
+
+**Status:** 200 mT is complete (rotor, out-of-plane pulse, in-plane tilt, time-step check). 150 mT results are in the subsection below.
+
+### Footprint check: 400 nm (negative result)
+- I relaxed ring + 1 string in a 400 × 400 × 180 nm block (80×80×36 cells, 5 nm) at 150 and 200 mT, starting from the same ansatz.
+- **The ring unwound at both fields, leaving only the string** (`physics/fege_hopfion_demag_400nm_relax.png`).
+- So the stage-1 ring + string in the 320-nm block is **stabilized partly by lateral confinement** at this grid. This qualifies the stage-1 "stable" claim.
+- The dynamics below therefore use the 320-nm relaxed states. A 400-nm ringdown would also have cost about 60 min per kick.
+
+### Method
+- **Solver:** OOMMF Oxs_RungeKuttaEvolve (rkf54), α = 0.005, gamma_G = μ0·γ_e (NIST), the same energy terms as stage 1, free surfaces.
+- **Starting states:** the relaxed 320 × 320 × 180 nm ring + string states at 64×64×36 cells (5 nm).
+- **Kicks (ASSUMED small-amplitude):**
+  - rot: rigid rotation of the in-plane magnetization by 0.05 rad;
+  - oop: +2 mT along z for t < 20 ps (Oxs_ScriptUZeeman);
+  - ip: uniform 0.02 rad tilt about y.
+- **Snapshots** every 10 ps; ringdown 2.5 ns (rot), 2.0 ns (oop), 1.5 ns (ip).
+- **Signals:**
+  - mean mz in a torus mask around the ring (tube radius 40 nm about R0 = 98 nm, z = 0);
+  - mean mz in the string mask (ρ < 25 nm, all z);
+  - ring radius, weighted by (1 − mz) for ρ > 50 nm and |z| < 50 nm;
+  - azimuthal m in the ring mask;
+  - global M+ = Mx + iMy.
+- **Analysis:** the first 0.2 ns (kick transient) is dropped, then Hann window and 8× zero padding. Spatial mode maps come from per-cell FFTs at chosen frequencies.
+- **Time-step check:** 0.5 ns of the rotor run repeated at error_rate 0.1 °/ns (default 1). Every signal agreed to within 2e-7, which is about 1e-5 of the signal amplitude, so integration error is negligible. This checks the integrator only, not the grid.
+
+### Lines at 200 mT (320-nm block; resolution ≈ 0.4–0.5 GHz)
+
+| line | f (GHz) | where it lives (mode map) | excited by | id |
+|---|---|---|---|---|
+| R1 | **≈ 2.0** (1.85 rot / 2.15 oop / 2.21 ip-weak) | ring, both tube edges, axisymmetric in the mid-plane | rot, oop; ip only weakly | **ring breathing** (the B1 analogue) |
+| R0 | ≈ 1.0 (0.97 oop) | ring outer edge, four lobes toward the box edges | oop, ip (in the ring radius) | ring mode hybridized with the box; confinement-sensitive (UNVERIFIED) |
+| R2 | ≈ 3.1 | ring, four lobes | oop (shoulder) | ring mode with four-fold box modulation (UNVERIFIED) |
+| S1 | ≈ 6.2 | string wall only | rot, oop, ip | string breathing |
+| S2 | ≈ 8.4 | string (dominant) plus weak ring and background | rot, oop | second string mode; hybridizes with the ring's azimuthal-m signal (8.5–8.6 GHz) |
+| — | 9–11, 12–14 | background / box | all | continuum and box modes |
+
+- **Split:** there is no clean intrinsic B1/B2-like doublet. The ring's dominant breathing line R1 ≈ 2.0 GHz is flanked by R0 ≈ 1.0 and R2 ≈ 3.1 GHz. Their four-lobed maps follow the square box, so they look confinement-induced rather than intrinsic to the ring (UNVERIFIED). The PHY-115 B2 (+0.49 GHz) is below this run's resolution.
+- **Selection rule (DERIVED from symmetry, confirmed numerically):**
+  - The rotor and out-of-plane kicks leave M+ at about 1e-9, numerical zero; they excite only axisymmetric (m=0 and box-C4) modes.
+  - The in-plane tilt produces M+ about 1e-3, with in-plane lines at +6.15, +9.6 and +12.3 GHz (Larmor sense) and −8.6 GHz (anti-Larmor).
+  - The ring's 2.2-GHz line appears in the in-plane run at about 1/30 of its rotor-kick amplitude, about 1/12 per unit kick angle. That is second-order or box-symmetry leakage.
+  - So the ring breathing line needs **out-of-plane rf**.
+- **Linewidth / Q (ASSUMED Q ≈ 1/(2α), linewidth ≈ 2αf):**
+  - at 2.0 GHz: α = 0.003 → Q ≈ 170, linewidth ≈ 12 MHz; α = 0.066 → Q ≈ 7.6, linewidth ≈ 0.26 GHz;
+  - at 6.2 and 8.4 GHz: linewidths ≈ 37 / 50 MHz (α = 0.003) and 0.82 / 1.1 GHz (α = 0.066).
+  - These ringdowns are too short to measure the intrinsic width; the resolution limit is about 0.4 GHz.
+- **Comparison:**
+  - PHY-114 2D proxy (no demag): 4.65 GHz at 200 mT, i.e. 0.84 of the gap.
+  - The bare Larmor scale is γB/2π = 5.60 GHz at 200 mT. R1 ≈ 2.0 GHz is about 0.36 of that and about 0.43 of the 2D-proxy value. Demag lowers the internal field (canted background, mean mz ≈ 0.54), and the 3D ring is a different object.
+  - PHY-115 pinned toy slab (40 mT): 2.62 / 3.11 GHz. The realistic R1 sits about 0.6 GHz lower, and its satellites are about 1 GHz either side.
+
+### Files (stage 2)
+- **Scripts:**
+  - `physics/fege_hopfion_oommf_dyn.py` (kick + RK ringdown + signals)
+  - `physics/fege_hopfion_oommf_spectrum.py` (FFT, peaks, PNG)
+  - `physics/fege_hopfion_oommf_modemap.py` (per-cell FFT maps)
+- **Spectrum and results:** `physics/fege_hopfion_demag_spectrum_200mT.png`, `physics/fege_hopfion_demag_stage2_results_200mT.txt`.
+- **Mode maps:** `physics/fege_hopfion_demag_modemap_200mT_rot.png` and `_oop.png`.
+- **Raw data** (binary snapshots, about 0.5 GB per run) is kept in /workspace/uft-work/runs/phy116/d200_*, d150_*.
