@@ -1,0 +1,97 @@
+PHY-107 moving-knot emergent E-field (PRELIMINARY; rigid translation ASSUMED). Source CITED: Schulz et al. arXiv:1202.1176 eq.(1): B_i=(hbar/2)eps n.(dj n x dk n), E_i=hbar n.(di n x dt n), q_e(minority)=+1/2, q_e(majority)=-1/2, skyrmion flux -4 pi hbar, E=-v x B.
+
+=== grid A (N=51, h=0.2, box ±5.00), kappa=0.5 ===
+B^e (hbar=1): max|B|=8.515; max|div B|=8.089e-01 (relative 9.5e-02); total |B|-integral=104.53
+flux of B_z through disc rho<R at z=0 (units hbar; skyrmion quantum would be ±4pi=±12.57): R=1.0:+10.481, R=1.5:+8.920, R=2.0:+4.613, R=3.0:-0.247, R=4.0:-1.075; whole plane -1.192 (expect ≈0: closed field lines)
+  ∫B d^3x over r<3.0: +0.000 +0.000 +2.001   (conditionally convergent: dipole-tail, shape-dependent)
+  ∫B d^3x over r<4.0: -0.000 +0.000 -1.061   (conditionally convergent: dipole-tail, shape-dependent)
+  ∫B d^3x over r<4.5: +0.000 +0.000 -1.509   (conditionally convergent: dipole-tail, shape-dependent)
+  ∫B d^3x over r<99: +0.000 +0.000 -1.740   (conditionally convergent: dipole-tail, shape-dependent)
+
+ -- translation v || z (unit v) --
+  |E| max=5.239, rms over r<4: 0.815; E=-vxB identity (same derivative operator): rel err 0.0e+00; E from interpolated-shift d_t n vs analytic: rel L2 diff 0.024
+  r<3.0: ∫E d^3x = (+0.000,-0.000,+0.000);  ∫rho_e d^3x (rho_e=div E) = -2.434;  dipole ∫x rho_e = (+0.000,+0.000,-0.818);  ∫|E| = 81.24
+  r<4.0: ∫E d^3x = (+0.000,+0.000,+0.000);  ∫rho_e d^3x (rho_e=div E) = +0.027;  dipole ∫x rho_e = (+0.000,+0.000,-0.061);  ∫|E| = 83.80
+  r<4.5: ∫E d^3x = (+0.000,+0.000,+0.000);  ∫rho_e d^3x (rho_e=div E) = +0.098;  dipole ∫x rho_e = (+0.000,+0.000,-0.005);  ∫|E| = 84.12
+  ∫E over x>0 half of r<4.5: (-22.158,+0.008,+0.000)
+  ∫E over y>0 half of r<4.5: (-0.008,-22.158,+0.000)
+  ∫E over z>0 half of r<4.5: (+0.000,-0.000,+0.000)
+  ∫E.dl (emergent EMF per unit v; ×q_e=±1/2 for spin down/up, hbar=1) along lines |s|<4.5, offsets 0 / ~1.0 / ~2.0 transverse (index step) : along x: -0.000/-0.886/-0.180; along y: +0.000/+0.886/+0.180; along z: +0.000/+0.000/+0.000
+  circle rho=1.0 at z=0: circulation ∮E.dl = +2.8712; mean E_rho = -4.1446
+  circle rho=1.5 at z=0: circulation ∮E.dl = +2.1479; mean E_rho = -2.0211
+  circle rho=2.0 at z=0: circulation ∮E.dl = +1.0516; mean E_rho = -0.6688
+  circle rho=3.0 at z=0: circulation ∮E.dl = +0.1181; mean E_rho = -0.0272
+
+ -- translation v || x (unit v) --
+  |E| max=8.515, rms over r<4: 0.817; E=-vxB identity (same derivative operator): rel err 0.0e+00; E from interpolated-shift d_t n vs analytic: rel L2 diff 0.047
+  r<3.0: ∫E d^3x = (+0.000,+2.001,+0.000);  ∫rho_e d^3x (rho_e=div E) = +0.000;  dipole ∫x rho_e = (+0.409,-12.911,+0.000);  ∫|E| = 76.07
+  r<4.0: ∫E d^3x = (+0.000,-1.061,+0.000);  ∫rho_e d^3x (rho_e=div E) = +0.000;  dipole ∫x rho_e = (+0.030,-1.899,-0.000);  ∫|E| = 80.06
+  r<4.5: ∫E d^3x = (+0.000,-1.509,+0.000);  ∫rho_e d^3x (rho_e=div E) = -0.000;  dipole ∫x rho_e = (+0.002,+0.118,+0.000);  ∫|E| = 80.60
+  ∫E over x>0 half of r<4.5: (+0.000,-2.435,+22.158)
+  ∫E over y>0 half of r<4.5: (+0.000,-2.435,+0.008)
+  ∫E over z>0 half of r<4.5: (+0.000,-0.804,+0.000)
+  ∫E.dl (emergent EMF per unit v; ×q_e=±1/2 for spin down/up, hbar=1) along lines |s|<4.5, offsets 0 / ~1.0 / ~2.0 transverse (index step) : along x: +0.000/+0.000/+0.000; along y: +7.723/-2.250/-1.922; along z: +0.000/+8.065/+1.389
+
+=== grid A (N=51, h=0.2, box ±5.00), kappa=0.0 ===
+B^e (hbar=1): max|B|=10.802; max|div B|=1.573e+00 (relative 1.5e-01); total |B|-integral=93.02
+flux of B_z through disc rho<R at z=0 (units hbar; skyrmion quantum would be ±4pi=±12.57): R=1.0:+10.555, R=1.5:+6.645, R=2.0:+2.276, R=3.0:-1.201, R=4.0:-1.642; whole plane -1.698 (expect ≈0: closed field lines)
+  ∫B d^3x over r<3.0: +0.000 +0.000 -0.152   (conditionally convergent: dipole-tail, shape-dependent)
+  ∫B d^3x over r<4.0: +0.000 +0.000 -1.706   (conditionally convergent: dipole-tail, shape-dependent)
+  ∫B d^3x over r<4.5: +0.000 +0.000 -1.911   (conditionally convergent: dipole-tail, shape-dependent)
+  ∫B d^3x over r<99: -0.000 +0.000 -2.011   (conditionally convergent: dipole-tail, shape-dependent)
+
+ -- translation v || z (unit v) --
+  |E| max=6.834, rms over r<4: 0.856; E=-vxB identity (same derivative operator): rel err 0.0e+00; E from interpolated-shift d_t n vs analytic: rel L2 diff 0.032
+  r<3.0: ∫E d^3x = (+0.000,-0.000,+0.000);  ∫rho_e d^3x (rho_e=div E) = -2.592;  dipole ∫x rho_e = (+0.000,+0.000,-0.000);  ∫|E| = 75.43
+  r<4.0: ∫E d^3x = (+0.000,+0.000,+0.000);  ∫rho_e d^3x (rho_e=div E) = -0.378;  dipole ∫x rho_e = (+0.000,-0.000,-0.000);  ∫|E| = 77.27
+  r<4.5: ∫E d^3x = (+0.000,+0.000,+0.000);  ∫rho_e d^3x (rho_e=div E) = -0.142;  dipole ∫x rho_e = (+0.000,+0.000,-0.000);  ∫|E| = 77.48
+  ∫E over x>0 half of r<4.5: (-20.744,+0.000,+0.000)
+  ∫E over y>0 half of r<4.5: (-0.000,-20.744,+0.000)
+  ∫E over z>0 half of r<4.5: (+0.000,+0.000,+0.000)
+  ∫E.dl (emergent EMF per unit v; ×q_e=±1/2 for spin down/up, hbar=1) along lines |s|<4.5, offsets 0 / ~1.0 / ~2.0 transverse (index step) : along x: -0.000/+0.000/-0.000; along y: -0.000/+0.000/+0.000; along z: +0.000/+0.000/+0.000
+  circle rho=1.0 at z=0: circulation ∮E.dl = +0.0000; mean E_rho = -4.5959
+  circle rho=1.5 at z=0: circulation ∮E.dl = +0.0000; mean E_rho = -1.9073
+  circle rho=2.0 at z=0: circulation ∮E.dl = +0.0000; mean E_rho = -0.6137
+  circle rho=3.0 at z=0: circulation ∮E.dl = +0.0000; mean E_rho = -0.0414
+
+ -- translation v || x (unit v) --
+  |E| max=10.802, rms over r<4: 0.847; E=-vxB identity (same derivative operator): rel err 0.0e+00; E from interpolated-shift d_t n vs analytic: rel L2 diff 0.064
+  r<3.0: ∫E d^3x = (+0.000,-0.152,+0.000);  ∫rho_e d^3x (rho_e=div E) = -0.000;  dipole ∫x rho_e = (+0.000,-5.714,+0.000);  ∫|E| = 68.42
+  r<4.0: ∫E d^3x = (+0.000,-1.706,-0.000);  ∫rho_e d^3x (rho_e=div E) = +0.000;  dipole ∫x rho_e = (+0.000,+0.331,+0.000);  ∫|E| = 70.55
+  r<4.5: ∫E d^3x = (+0.000,-1.911,+0.000);  ∫rho_e d^3x (rho_e=div E) = +0.000;  dipole ∫x rho_e = (+0.000,+1.293,+0.000);  ∫|E| = 70.81
+  ∫E over x>0 half of r<4.5: (+0.000,-2.551,+20.744)
+  ∫E over y>0 half of r<4.5: (+0.000,-2.551,+0.000)
+  ∫E over z>0 half of r<4.5: (+0.000,-0.787,-0.000)
+  ∫E.dl (emergent EMF per unit v; ×q_e=±1/2 for spin down/up, hbar=1) along lines |s|<4.5, offsets 0 / ~1.0 / ~2.0 transverse (index step) : along x: +0.000/+0.000/+0.000; along y: +8.551/-3.444/-1.430; along z: -0.000/+7.478/+1.153
+
+=== grid C (N=77, h=0.13, box ±4.94), kappa=0.5 ===
+B^e (hbar=1): max|B|=8.099; max|div B|=2.608e-01 (relative 3.2e-02); total |B|-integral=112.55
+flux of B_z through disc rho<R at z=0 (units hbar; skyrmion quantum would be ±4pi=±12.57): R=1.0:+11.433, R=1.5:+10.428, R=2.0:+5.815, R=3.0:+0.637, R=4.0:-0.316; whole plane -0.453 (expect ≈0: closed field lines)
+  ∫B d^3x over r<3.0: +0.000 +0.000 +3.684   (conditionally convergent: dipole-tail, shape-dependent)
+  ∫B d^3x over r<4.0: -0.000 +0.000 +0.119   (conditionally convergent: dipole-tail, shape-dependent)
+  ∫B d^3x over r<4.5: -0.000 +0.000 -0.406   (conditionally convergent: dipole-tail, shape-dependent)
+  ∫B d^3x over r<99: +0.000 +0.000 -0.686   (conditionally convergent: dipole-tail, shape-dependent)
+
+ -- translation v || z (unit v) --
+  |E| max=4.931, rms over r<4: 0.833; E=-vxB identity (same derivative operator): rel err 0.0e+00; E from interpolated-shift d_t n vs analytic: rel L2 diff 0.009
+  r<3.0: ∫E d^3x = (+0.000,-0.000,+0.000);  ∫rho_e d^3x (rho_e=div E) = -3.029;  dipole ∫x rho_e = (+0.000,+0.000,-0.739);  ∫|E| = 87.13
+  r<4.0: ∫E d^3x = (+0.000,+0.000,+0.000);  ∫rho_e d^3x (rho_e=div E) = -0.008;  dipole ∫x rho_e = (+0.000,-0.000,-0.061);  ∫|E| = 90.17
+  r<4.5: ∫E d^3x = (+0.000,+0.000,+0.000);  ∫rho_e d^3x (rho_e=div E) = +0.100;  dipole ∫x rho_e = (-0.000,-0.000,-0.008);  ∫|E| = 90.53
+  ∫E over x>0 half of r<4.5: (-24.164,+0.007,+0.000)
+  ∫E over y>0 half of r<4.5: (-0.007,-24.164,+0.000)
+  ∫E over z>0 half of r<4.5: (+0.000,-0.000,+0.000)
+  ∫E.dl (emergent EMF per unit v; ×q_e=±1/2 for spin down/up, hbar=1) along lines |s|<4.5, offsets 0 / ~1.0 / ~2.0 transverse (index step) : along x: +0.000/-0.646/-0.476; along y: +0.000/+0.646/+0.476; along z: +0.000/+0.000/+0.000
+  circle rho=1.0 at z=0: circulation ∮E.dl = +1.9045; mean E_rho = -4.2582
+  circle rho=1.5 at z=0: circulation ∮E.dl = +1.6126; mean E_rho = -2.2327
+  circle rho=2.0 at z=0: circulation ∮E.dl = +0.8619; mean E_rho = -0.7962
+  circle rho=3.0 at z=0: circulation ∮E.dl = +0.1037; mean E_rho = -0.0368
+
+ -- translation v || x (unit v) --
+  |E| max=8.099, rms over r<4: 0.837; E=-vxB identity (same derivative operator): rel err 0.0e+00; E from interpolated-shift d_t n vs analytic: rel L2 diff 0.017
+  r<3.0: ∫E d^3x = (+0.000,+3.684,+0.000);  ∫rho_e d^3x (rho_e=div E) = +0.000;  dipole ∫x rho_e = (+0.369,-16.235,+0.000);  ∫|E| = 81.63
+  r<4.0: ∫E d^3x = (+0.000,+0.119,+0.000);  ∫rho_e d^3x (rho_e=div E) = +0.000;  dipole ∫x rho_e = (+0.031,-3.586,+0.000);  ∫|E| = 86.27
+  r<4.5: ∫E d^3x = (+0.000,-0.406,-0.000);  ∫rho_e d^3x (rho_e=div E) = +0.000;  dipole ∫x rho_e = (+0.004,-1.251,+0.000);  ∫|E| = 86.91
+  ∫E over x>0 half of r<4.5: (+0.000,-1.349,+24.164)
+  ∫E over y>0 half of r<4.5: (+0.000,-1.349,+0.007)
+  ∫E over z>0 half of r<4.5: (+0.000,-0.212,+0.000)
+  ∫E.dl (emergent EMF per unit v; ×q_e=±1/2 for spin down/up, hbar=1) along lines |s|<4.5, offsets 0 / ~1.0 / ~2.0 transverse (index step) : along x: +0.000/+0.000/+0.000; along y: +8.053/+2.100/-3.175; along z: -0.000/+9.372/+6.159
