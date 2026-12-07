@@ -1,0 +1,16 @@
+PHY-112 vacuum-medium rule-out (PRELIMINARY).  Signed Omega: + = up-ramp, - = down-ramp.
+
+(A) PHY-111 rest-frame medium, dt robustness (T=100, Omega 0->0.8->0, G=8)
+  newt_nu1.0 dt=0.04: done=True t_end=100; release Ω=-0.774, last slip Ω=-0.541, slips 2, gap=0.234; lag at Ω=0.4/0.8 up: 48/161°; closure end -0.2815 (max W 1.727, rel -16.3%)
+  newt_nu1.0 dt=0.02: done=True t_end=100; release Ω=+0.794, last slip Ω=-0.605, slips 2, gap=0.189; lag at Ω=0.4/0.8 up: 51/187°; closure end -0.1327 (max W 1.730, rel -7.7%)
+  thick_nu0.3_sc0.3_p2 dt=0.04: done=True t_end=100; release Ω=-0.781, last slip Ω=-0.518, slips 2, gap=0.262; lag at Ω=0.4/0.8 up: 30/162°; closure end -0.3092 (max W 1.534, rel -20.2%)
+  thick_nu0.3_sc0.3_p2 dt=0.02: done=True t_end=100; release Ω=-0.776, last slip Ω=-0.504, slips 2, gap=0.272; lag at Ω=0.4/0.8 up: 31/159°; closure end -0.1546 (max W 1.539, rel -10.0%)
+
+(B) frame-free DBI medium (c=1, K=(1-sqrt(1-2bX))/b, coupling -G chi (rho-rho0)), T=40 ramp, vs medium-free PHY-109 eta=0 T=40
+  baseline (no medium, no damping): release Ω=-0.192, last slip Ω=-0.192, slips 1; max|lag| 284°
+  DBI G=0.25 b=20.0: done=True t_end=40; release Ω=-0.240, last slip Ω=-0.240, slips 1; max|lag| 314°
+    up-ramp Ω=0.19: lag DBI   20.7°  vs baseline   20.8°;  E_chi=2.03e-05, E_int=-3.82e-05, absorbed 3.94e-11, W=0.0079
+    up-ramp Ω=0.40: lag DBI   39.6°  vs baseline   39.8°;  E_chi=2.43e-04, E_int=-3.37e-04, absorbed 2.11e-07, W=0.0830
+    up-ramp Ω=0.59: lag DBI   39.5°  vs baseline   40.0°;  E_chi=4.01e-04, E_int=-3.11e-04, absorbed 2.09e-05, W=0.2344
+    up-ramp Ω=0.80: lag DBI   41.9°  vs baseline   43.7°;  E_chi=1.67e-03, E_int=-2.30e-03, absorbed 9.14e-05, W=0.5597
+    end: W=0.5411, dHn=+0.4902, E_chi=6.12e+07, E_int=-3.11e-01, absorbed 7.47e-03
