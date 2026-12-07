@@ -1,0 +1,12 @@
+Sources fetched 2026-12-06 (this session), cited verbatim or closely:
+[K] KATRIN, Direct neutrino-mass measurement based on 259 days of KATRIN data, arXiv:2406.13516 (Science 388, 180 (2025), doi:10.1126/science.adq9592):
+    "best-fit value of m_nu^2 = -0.14 (+0.13 -0.15) eV^2, resulting in an upper limit of m_nu < 0.45 eV at 90 % confidence level."  (effective electron antineutrino mass; direct, model-independent)
+    Cosmological bounds were not fetched => dropped.
+[GS] C. Giunti, A. Studenikin, Neutrino electromagnetic properties, arXiv:0812.3646v5 (HTML fetched; Sec. 3.3-3.4):
+    - "in the case of Majorana neutrinos only the anapole [form factor can be nonzero]" (diagonal; charge, magnetic and electric dipoles vanish).
+    - electron-neutrino charge radius from a combined fit of nu_e-electron scattering: -1.3e-32 cm^2 < <r^2_nu_e> < 3.32e-32 cm^2 (Eq. 102).  (older compilation; later limits not fetched => UNVERIFIED if tighter)
+    - massless Dirac neutrino in the Standard Model: a_nu = f_A(0) = (1/6) <r^2_nu>  (Eq. 105), "in general model dependent".  (arXiv:2102.05468 quotes a = -<r^2>/6, i.e. the opposite sign convention.)
+    - interaction: H_int proportional to f_A(0) ( sigma . curl B - dE/dt ) (Eq. 104): the anapole is the coupling to curl B, as for a toroidal moment.
+[W] https://en.wikipedia.org/wiki/Toroidal_moment (fetched): T_i = 1/(10c) int [r_i (r.J) - 2 r^2 J_i] d^3x (Gaussian); H ~ -a (sigma . curl B).
+CODATA 2022 (NIST allascii, fetched 2026-12-06 18:38 CST): c, e, hbar, alpha, mu0, m_e c^2 as in em_anchor_inputs_2026-12-06.txt.
+Bridge used (ASSUMED, O(1) factor UNVERIFIED): a toroidal moment T (A m^3, SI) and the anapole form factor a (m^2, defined with the coupling e) are related by T = e c a.  Not given with an exact factor in the fetched sources.

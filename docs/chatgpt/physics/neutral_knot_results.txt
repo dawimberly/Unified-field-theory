@@ -1,0 +1,26 @@
+PHY-94 neutral-knot test (neutral_knot.py).
+Inputs: m_nu < 0.45 eV (KATRIN, CITED); <r^2> in [-1.30e-32, 3.32e-32] cm^2 (CITED, Giunti-Studenikin Eq.102); a = <r^2>/6 (CITED, SM, model dependent) -> |a| < 5.53e-33 cm^2 = 5.53e-37 m^2; bridge T = e c a (ASSUMED) -> |T| < 2.66e-47 A m^3.  hbar/(m c) at 0.45 eV = 4.385e-07 m.
+
+|T_code| = 48.64714 (grid C):
+   alpha_q = 0.007297: L0 = 3.230e-04 m, |T| = 1.329e-15 A m^3 ; a = T/(e c) = 2.77e-01 cm^2 ; ratio to bound = 5.00e+31
+   alpha_q = 0.01: L0 = 2.357e-04 m, |T| = 6.045e-16 A m^3 ; a = T/(e c) = 1.26e-01 cm^2 ; ratio to bound = 2.27e+31
+   alpha_q = 0.1: L0 = 2.357e-05 m, |T| = 1.912e-18 A m^3 ; a = T/(e c) = 3.98e-04 cm^2 ; ratio to bound = 7.19e+28
+   alpha_q = 1: L0 = 2.357e-06 m, |T| = 6.045e-21 A m^3 ; a = T/(e c) = 1.26e-06 cm^2 ; ratio to bound = 2.27e+26
+   alpha_q = 12.57: L0 = 1.875e-07 m, |T| = 1.080e-23 A m^3 ; a = T/(e c) = 2.25e-09 cm^2 ; ratio to bound = 4.06e+23
+   |T| = bound requires alpha_q = 3.489e+10 (= 4.78e+12 x alpha; |T| ~ alpha_q^(-5/2)), i.e. q = 2.19e+06 e, L0 = 6.75e-17 m (1.54e-10 x hbar/(m c))
+|T_code| = 51.454 (Richardson p=2.5):
+   alpha_q = 0.007297: L0 = 3.230e-04 m, |T| = 1.405e-15 A m^3 ; a = T/(e c) = 2.93e-01 cm^2 ; ratio to bound = 5.29e+31
+   alpha_q = 0.01: L0 = 2.357e-04 m, |T| = 6.394e-16 A m^3 ; a = T/(e c) = 1.33e-01 cm^2 ; ratio to bound = 2.41e+31
+   alpha_q = 0.1: L0 = 2.357e-05 m, |T| = 2.022e-18 A m^3 ; a = T/(e c) = 4.21e-04 cm^2 ; ratio to bound = 7.61e+28
+   alpha_q = 1: L0 = 2.357e-06 m, |T| = 6.394e-21 A m^3 ; a = T/(e c) = 1.33e-06 cm^2 ; ratio to bound = 2.41e+26
+   alpha_q = 12.57: L0 = 1.875e-07 m, |T| = 1.142e-23 A m^3 ; a = T/(e c) = 2.38e-09 cm^2 ; ratio to bound = 4.30e+23
+   |T| = bound requires alpha_q = 3.569e+10 (= 4.89e+12 x alpha; |T| ~ alpha_q^(-5/2)), i.e. q = 2.21e+06 e, L0 = 6.60e-17 m (1.51e-10 x hbar/(m c))
+
+Mass dependence (alpha_q = alpha, grid C): T ~ L0^2 ~ m^(-2), so the bound mass 0.45 eV gives the SMALLEST T over the allowed masses (lighter neutrinos make it larger):
+   m = 0.45 eV: L0 = 3.230e-04 m, |T| = 1.329e-15 A m^3, ratio to bound = 5.00e+31  (m = 0.1, 0.05 eV are illustrative, not sourced)
+   m = 0.1 eV: L0 = 1.453e-03 m, |T| = 2.691e-14 A m^3, ratio to bound = 1.01e+33  (m = 0.1, 0.05 eV are illustrative, not sourced)
+   m = 0.05 eV: L0 = 2.907e-03 m, |T| = 1.076e-13 A m^3, ratio to bound = 4.05e+33  (m = 0.1, 0.05 eV are illustrative, not sourced)
+
+Count: unknowns E0, L0, q.  Equations: knot energy = m_nu c^2 (m_nu only an UPPER bound, not a value) and I1+I2.  The bounds are inequalities, so they fix no equation; at most they exclude a range of alpha_q.  The scale is not fixed.
+Natural-case check (alpha_q = alpha, i.e. the emergent photon is the real one, ASSUMED): L0 ~ 0.3 mm and |T| ~ 1e-15 A m^3, about 1e32 times the bound.
+Otherwise the bound is met only for alpha_q ~ 3.5e10 (q ~ 2e6 e) and L0 ~ 7e-17 m, about 1e-10 of hbar/(m c): a coupling ~1e12 times alpha and a knot far smaller than its own Compton wavelength, i.e. not a sensible regime.
