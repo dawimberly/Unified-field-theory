@@ -1,0 +1,31 @@
+PHY-108 chiral-magnet mapping (PRELIMINARY). Inputs CITED: FeGe A=4.75 pJ/m, D=0.853 mJ/m^2, Ms=384 kA/m (Zheng et al. Nature 2023); gamma_e=1.76085962784e11 s^-1 T^-1 (CODATA/NIST); kB, e exact (NIST).
+L_unit = kappa A/D = 2.784 nm   (helix period L_D = 4 pi A/D = 70.0 nm; L_D/L_unit = 4 pi/kappa = 25.13)
+Field: B = (M/kappa^2) B_D = 0.798 T ; B_D = D^2/(2 Ms A) = 0.1995 T. Vacuum stability kappa^2<M  <=>  B > B_D (DERIVED: same condition).
+E_unit (unnormalised) = A L = 1.323e-20 J = 82.5 meV ; one NORM-energy unit = A L/NORM = 36.87 eV = 4.278e+05 K
+t_unit (LL precession) = Ms L^2/(gamma A) = 3.559 ps ; 1/(2 pi t_unit) = 44.72 GHz
+Quartic coefficient that the model needs: C4 = A L^2/2 = 1.841e-29 J m  (no measured FeGe counterpart; ASSUMED)
+knot size grid A: <r^2>^1/2 of (1-n3)/2 = 2.19 -> 6.08 nm ; ring of n3<-0.9 at rho = 1.12 -> 3.12 nm ; n3<0 region: outer rho 1.90 (5.28 nm, diameter 10.6 nm), half-height 1.00 (2.78 nm)
+knot size grid C: <r^2>^1/2 of (1-n3)/2 = 2.23 -> 6.21 nm ; ring of n3<-0.9 at rho = 1.18 -> 3.29 nm ; n3<0 region: outer rho 1.99 (5.54 nm, diameter 11.1 nm), half-height 1.04 (2.90 nm)
+
+SI conversions:
+  knot total energy E(κ=0.5) grid A/C           model 1.18956/1.20967 -> 43.86 eV = 5.09e+05 K, 44.60 eV = 5.18e+05 K [DERIVED (PHY-87 saved fields)]
+  rigid phase-slip barrier 2A                   model 0.18386        -> 6.78 eV = 7.87e+04 K                     [DERIVED PHY-87]
+  relaxed barrier (string, grid A)              model 0.1692         -> 6.24 eV = 7.24e+04 K                     [DERIVED PHY-87 §6]
+  relaxed barrier (string, grid B)              model 0.15468        -> 5.70 eV = 6.62e+04 K                     [DERIVED PHY-87 §6]
+  thermal: barrier/kT at 95 K = 697 (grid B relaxed barrier) -> thermal release rate ~ f0 exp(-that): none
+  thermal: barrier/kT at 180 K = 368 (grid B relaxed barrier) -> thermal release rate ~ f0 exp(-that): none
+  thermal: barrier/kT at 200 K = 331 (grid B relaxed barrier) -> thermal release rate ~ f0 exp(-that): none
+  magnon gap, LL (k=kappa/2 minimum)            model (M-κ²)/2=0.375 -> 16.77 GHz = gamma(B-B_D)/2pi = 16.77 GHz [DERIVED]
+  uniform (k=0) mode, LL = Larmor               model M/2=0.5        -> 22.36 GHz = gamma B/2pi                  [DERIVED]
+  relativistic-model gap 0.433 (c=1 convention) model 0.433          -> naive 0.433/t_unit: 19.36 GHz; Hessian map 2ω²/t_unit: 16.77 GHz (= LL gap) [ASSUMED map]
+  rotor ω≈0.36 (PHY-105)                        model 0.36           -> naive ω/t_unit: 16.10 GHz; Hessian map 2ω²/t_unit: 11.59 GHz [ASSUMED map, UNVERIFIED]
+
+Release threshold (PHY-87 §7.2): Ω_c,true = 1.175 × 0.3323 = 0.390 per model time (overdamped G-flow). Ramp rates span r = 0.00375–0.0375 Ω_c(est)/model time; delay exponent β = 0.26 (dimensionless).
+  Ω_c, α=0.066 (FeGe single crystal 264 K (Turgut 2017)) model 0.390          -> 7.209e+09 rad/s = 1147.4 MHz frame rotation; Larmor-equivalent ΔB = Ω/γ = 40.94 mT; model time unit = 54.2 ps; slowest ramp 0.00375 Ω_c(est)/unit -> 4.25e+17 rad/s^2 [ASSUMED (overdamped, G≈1)]
+  Ω_c, α=0.021 (sputtered FeGe film 263 K (Turgut 2017, quoted)) model 0.390          -> 2.303e+09 rad/s = 366.5 MHz frame rotation; Larmor-equivalent ΔB = Ω/γ = 13.08 mT; model time unit = 169.6 ps; slowest ramp 0.00375 Ω_c(est)/unit -> 4.33e+16 rad/s^2 [ASSUMED (overdamped, G≈1)]
+  Ω_c, α=0.0036 (FeGe/MgO film 310 K (Zhang, quoted in Turgut 2017)) model 0.390          -> 3.949e+08 rad/s = 62.9 MHz frame rotation; Larmor-equivalent ΔB = Ω/γ = 2.24 mT; model time unit = 988.7 ps; slowest ramp 0.00375 Ω_c(est)/unit -> 1.27e+15 rad/s^2 [ASSUMED (overdamped, G≈1)]
+
+Comparisons with measurements (CITED, fetched this session):
+  * FeGe hopfion rings (Zheng 2023): observed in 180-nm-thick plates, images ~450×450 nm², fields ~150–450 mT (rings at 200 mT), T=95–200 K; L_D = 70 nm.
+  * Ir/Co/Pt hopfions (Kent 2021): 400-nm-diameter, 95-nm-thick disks.
+  * FeGe resonances (Turgut et al., J. Appl. Phys. 122, 183902 (2017), search excerpt): skyrmion CW 2–4 GHz, CCW 1–2 GHz; simulated 1.925/2.55/3.55 GHz; α = 0.066 (crystal, 264 K).
