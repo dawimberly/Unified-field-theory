@@ -1,0 +1,15 @@
+== grid A, kappa=0.0, E0=565.30503, hopf Q=1.0000
+  invariance under spatial z-rotation 90deg: beta=0: 1.096e+00; beta=+theta: 1.130e-16; beta=-theta: 1.550e+00   (relative L2 distance; 0 = exact symmetry)
+  invariance under spatial z-rotation 180deg: beta=0: 1.550e+00; beta=+theta: 1.520e-16; beta=-theta: 1.520e-16   (relative L2 distance; 0 = exact symmetry)
+  rigid spatial-only rotation about x by 90deg (axis tilt): E - E0 = +0.0000 unnormalised = +0.00000 in Sutcliffe units (Q=+1.000)
+  rigid spatial-only rotation about x by 180deg (axis tilt): E - E0 = +0.0000 unnormalised = +0.00000 in Sutcliffe units (Q=+1.000)
+== grid A, kappa=0.5, E0=531.31533, hopf Q=1.0000
+  invariance under spatial z-rotation 90deg: beta=0: 1.085e+00; beta=+theta: 5.553e-16; beta=-theta: 1.534e+00   (relative L2 distance; 0 = exact symmetry)
+  invariance under spatial z-rotation 180deg: beta=0: 1.534e+00; beta=+theta: 5.912e-16; beta=-theta: 5.912e-16   (relative L2 distance; 0 = exact symmetry)
+  rigid spatial-only rotation about x by 90deg (axis tilt): E - E0 = +22.5395 unnormalised = +0.05046 in Sutcliffe units (Q=+1.000)
+  rigid spatial-only rotation about x by 180deg (axis tilt): E - E0 = +45.0790 unnormalised = +0.10093 in Sutcliffe units (Q=+1.000)
+== grid C, kappa=0.5, E0=540.29419, hopf Q=1.0000
+  invariance under spatial z-rotation 90deg: beta=0: 1.077e+00; beta=+theta: 3.737e-16; beta=-theta: 1.524e+00   (relative L2 distance; 0 = exact symmetry)
+  invariance under spatial z-rotation 180deg: beta=0: 1.524e+00; beta=+theta: 3.866e-16; beta=-theta: 3.866e-16   (relative L2 distance; 0 = exact symmetry)
+  rigid spatial-only rotation about x by 90deg (axis tilt): E - E0 = +25.2656 unnormalised = +0.05657 in Sutcliffe units (Q=+1.000)
+  rigid spatial-only rotation about x by 180deg (axis tilt): E - E0 = +50.5312 unnormalised = +0.11313 in Sutcliffe units (Q=+1.000)
