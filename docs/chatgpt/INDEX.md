@@ -6,6 +6,7 @@
 
 ## Latest checkpoint — December 1, 2026
 
+- [Spectral flow along trivial -> Hopf knot texture (PHY-96, 2026-12-06, PRELIMINARY)](spectral-flow-2026-12-06.md): FAIL, no level crosses E = 0 at g = 2 (min |E| 0.87 at h=0.6, 0.66 at h=0.4, at s = 1); control has no bound state; script: [spectral flow](physics/spectral_flow.py), [plot script](physics/spectral_flow_plot.py), [results](physics/spectral_flow_results.txt), [plot](physics/spectral_flow.png).
 - [Dirac fermion bound to the hopfion? (PHY-95, 2026-12-06, PRELIMINARY)](fermion-binding-2026-12-06.md): PASS on binding: localized in-gap ± pair (|E| down to 0.33 g, 94-100 % inside the knot for g >= 2), none in the vacuum control; no zero crossing for g = 0.5-4; script: [fermion binding](physics/fermion_binding.py), [plot script](physics/fermion_binding_plot.py), [results](physics/fermion_binding_results.txt), [plot](physics/fermion_binding.png).
 - [Neutral (neutrino-like) knot? (PHY-94, 2026-12-06)](neutral-knot-2026-12-06.md): FAIL, predicted anapole ~1e31 x the bound at alpha_q = alpha; bounds are upper limits so no scale is fixed; script: [neutral knot](physics/neutral_knot.py), [results](physics/neutral_knot_results.txt), [inputs](physics/neutral_knot_inputs_2026-12-06.txt).
 - [Spinning knot: emergent electric charge? (PHY-93, 2026-12-06)](spinning-charge-2026-12-06.md): FAIL, net charge 0 by Gauss (any omega), dipole/quadrupole -> 0 with h; still 2 equations for 3 unknowns, alpha does not emerge; script: [spinning charge](physics/spinning_charge.py), [results](physics/spinning_charge_results.txt).
