@@ -1,0 +1,115 @@
+PHY-103 inertia check (PRELIMINARY). KS Table 2 (lambda=1, rational-map ansatz, fetched this session): Q=1: M*=275.0, a*=418.8, b*=369.7; KS also writes 'yielding a*/2 and b*/2' for the kinetic energy at unit rotation, i.e. a = 2T.
+
+== (i) normalisation tests
+  grid A k=0.0: translation integral mean = 260.772; algebraic (E2+2E4)/3 = 260.772; E2=202.6, E4=289.9 (E2/E4=0.699)
+        interpolated-rotation vs generator: relative L2 diff 0.0308 (r<3.5: 0.0265); b via generator 122.12, via interpolation 126.31
+        a=214.97, b=122.12, b_iso=125.30, mix=-123.06; KS-convention E_KS = E_un/2 = 246.2
+  grid A k=0.5: translation integral mean = 257.470; algebraic (E2+2E4)/3 = 257.470; E2=238.5, E4=266.9 (E2/E4=0.894)
+        interpolated-rotation vs generator: relative L2 diff 0.0301 (r<3.5: 0.0219); b via generator 156.91, via interpolation 161.16
+        a=257.18, b=156.91, b_iso=159.00, mix=-156.79; KS-convention E_KS = E_un/2 = 252.7
+  grid C k=0.5: translation integral mean = 273.320; algebraic (E2+2E4)/3 = 273.320; E2=258.7, E4=280.6 (E2/E4=0.922)
+        interpolated-rotation vs generator: relative L2 diff 0.0198 (r<3.5: 0.0089); b via generator 174.16, via interpolation 176.12
+        a=288.68, b=174.16, b_iso=173.66, mix=-172.65; KS-convention E_KS = E_un/2 = 269.7
+
+== (ii-a) KS rational-map ansatz, M=0, κ=0, f(r) optimised on the lattice (N=81, h=0.25, box ±10.1, 900 evals, 84s): E_norm=1.3262 (true minimum ≈1.204 CITED Sutcliffe)
+  mask r<None: M_KS=(E2+E4)/2=97.6  a=16.3  b=15.4  b/a=0.948
+  mask r<8.0: M_KS=(E2+E4)/2=97.6  a=16.2  b=15.4  b/a=0.948
+  mask r<6.0: M_KS=(E2+E4)/2=97.6  a=16.2  b=15.3  b/a=0.945
+  mask r<4.5: M_KS=(E2+E4)/2=97.6  a=16.1  b=15.1  b/a=0.937
+  mask r<3.5: M_KS=(E2+E4)/2=97.5  a=15.9  b=14.7  b/a=0.924
+  profile f(r): 1.12@0.5, 0.11@1.0, 0.10@1.5, 0.09@2.0, 0.04@3.0, 0.03@4.0, 0.01@6.0
+  KS Table 2 Q=1: M*=275.0, a*=418.8, b*=369.7 (b/a = 0.883)
+
+
+== (ii-b) relax κ=0.0, N=71, h=0.2, box ±7.1, spherical Dirichlet r>=6.5, dt=0.02, chunks 4x1200 it
+
+== (ii-c) kappa=0.5, M=1 saved minimisers: inertias with spherical mask r<R (KS-convention integrals; normalised a_n = 2*NORM*a_un is the PHY-100 'a')
+  grid A (h=0.2) mask  2.5: a_un=237.1 b_un=119.8 | normalised a=1.0617 b=0.5367 | Pm_perp=-0.01853 Pm_zz=-0.00365 | E_grad_KS=232.0
+  grid A (h=0.2) mask  3.0: a_un=247.7 b_un=138.7 | normalised a=1.1092 b=0.6212 | Pm_perp=-0.02249 Pm_zz=-0.00347 | E_grad_KS=242.5
+  grid A (h=0.2) mask  3.5: a_un=252.5 b_un=148.2 | normalised a=1.1306 b=0.6634 | Pm_perp=-0.02671 Pm_zz=-0.00383 | E_grad_KS=247.7
+  grid A (h=0.2) mask  4.0: a_un=254.6 b_un=152.4 | normalised a=1.1400 b=0.6822 | Pm_perp=-0.03089 Pm_zz=-0.00417 | E_grad_KS=250.1
+  grid A (h=0.2) mask None: a_un=257.2 b_un=156.9 | normalised a=1.1516 b=0.7026 | Pm_perp=-0.04597 Pm_zz=-0.00450 | E_grad_KS=252.7
+  grid B (h=0.16) mask  2.5: a_un=254.6 b_un=125.7 | normalised a=1.1401 b=0.5628 | Pm_perp=-0.01967 Pm_zz=-0.00476 | E_grad_KS=240.2
+  grid B (h=0.16) mask  3.0: a_un=267.1 b_un=147.7 | normalised a=1.1959 b=0.6614 | Pm_perp=-0.02404 Pm_zz=-0.00447 | E_grad_KS=252.3
+  grid B (h=0.16) mask  3.5: a_un=272.3 b_un=158.0 | normalised a=1.2192 b=0.7074 | Pm_perp=-0.02838 Pm_zz=-0.00481 | E_grad_KS=257.9
+  grid B (h=0.16) mask  4.0: a_un=274.7 b_un=162.8 | normalised a=1.2299 b=0.7290 | Pm_perp=-0.03287 Pm_zz=-0.00517 | E_grad_KS=260.6
+  grid B (h=0.16) mask None: a_un=277.6 b_un=168.0 | normalised a=1.2430 b=0.7521 | Pm_perp=-0.04888 Pm_zz=-0.00553 | E_grad_KS=263.6
+  grid C (h=0.13) mask  2.5: a_un=264.1 b_un=128.9 | normalised a=1.1825 b=0.5772 | Pm_perp=-0.02027 Pm_zz=-0.00540 | E_grad_KS=244.8
+  grid C (h=0.13) mask  3.0: a_un=277.5 b_un=152.5 | normalised a=1.2426 b=0.6829 | Pm_perp=-0.02482 Pm_zz=-0.00504 | E_grad_KS=257.6
+  grid C (h=0.13) mask  3.5: a_un=283.0 b_un=163.4 | normalised a=1.2672 b=0.7318 | Pm_perp=-0.02926 Pm_zz=-0.00537 | E_grad_KS=263.5
+  grid C (h=0.13) mask  4.0: a_un=285.6 b_un=168.7 | normalised a=1.2789 b=0.7553 | Pm_perp=-0.03397 Pm_zz=-0.00574 | E_grad_KS=266.5
+  grid C (h=0.13) mask None: a_un=288.7 b_un=174.2 | normalised a=1.2927 b=0.7798 | Pm_perp=-0.05045 Pm_zz=-0.00612 | E_grad_KS=269.7
+
+== effect on PHY-100 J=1/2 weight / splitting / gap (hbar_t = 0.25, 0.5, 1.0; PHY-100 used full-box values)
+  grid A mask None hbar=0.25: split=+0.0040 gap_odd=0.0351 w(J=1/2)=0.9172 w(3/2)=0.0817
+  grid A mask None hbar=0.5: split=+0.0690 gap_odd=0.0345 w(J=1/2)=0.9937 w(3/2)=0.0063
+  grid A mask None hbar=1.0: split=+0.3634 gap_odd=0.0339 w(J=1/2)=0.9996 w(3/2)=0.0004
+  grid A mask  3.5 hbar=0.25: split=+0.0101 gap_odd=0.0212 w(J=1/2)=0.9691 w(3/2)=0.0308
+  grid A mask  3.5 hbar=0.5: split=+0.0840 gap_odd=0.0207 w(J=1/2)=0.9979 w(3/2)=0.0021
+  grid A mask  3.5 hbar=1.0: split=+0.3906 gap_odd=0.0204 w(J=1/2)=0.9999 w(3/2)=0.0001
+
+== (i)/(ii-a) KS ansatz in the continuum (axial 2D quadrature, hh=0.04, rho<12.0, |z|<12.0; 999 evals, 204s)
+  optimised f(r) in the KS ansatz: M_KS=274.7  -> E_norm=1.2299  (KS M*=275.0; Sutcliffe true minimum 1.204 -> M_KS 269)
+  mask r<None: M_KS=274.7  a=376.4  b=293.9
+  mask r<8.0: M_KS=273.6  a=368.8  b=278.9
+  mask r<6.0: M_KS=271.9  a=358.4  b=258.2
+  mask r<4.5: M_KS=268.2  a=342.6  b=227.6
+  mask r<3.5: M_KS=260.7  a=323.0  b=191.5
+  profile f(r): 2.44@0.5, 1.82@1, 1.31@1.5, 0.91@2, 0.46@3, 0.26@4, 0.11@6, 0.06@8
+  KS Table 2 Q=1: M*=275.0, a*=418.8, b*=369.7
+  M=1.0: it/chunk-hist E_norm(total)=['1.26440'] res=['1.9e-05'] (133s)
+     mask r<None: E_grad_KS=(E2+E4)/2=245.9  a=217.4  b=124.2  b/a=0.571  E2/E4=0.702
+     mask r<6.0: E_grad_KS=(E2+E4)/2=245.8  a=217.4  b=124.1  b/a=0.571  E2/E4=0.701
+     mask r<4.5: E_grad_KS=(E2+E4)/2=245.2  a=216.8  b=123.2  b/a=0.568  E2/E4=0.697
+     mask r<3.5: E_grad_KS=(E2+E4)/2=243.5  a=214.5  b=119.7  b/a=0.558  E2/E4=0.685
+     mask r<2.5: E_grad_KS=(E2+E4)/2=234.7  a=204.0  b=105.2  b/a=0.516  E2/E4=0.628
+     <r^2>^1/2 of (1-n3)/2 = 2.07; E_grad_KS/M_ratio vs KS M*=275.0: 0.854
+  grid A mask  2.5 hbar=0.25: split=+0.0171 gap_odd=0.0152 w(J=1/2)=0.9874 w(3/2)=0.0125
+  grid A mask  2.5 hbar=0.5: split=+0.1038 gap_odd=0.0149 w(J=1/2)=0.9992 w(3/2)=0.0008
+  grid A mask  2.5 hbar=1.0: split=+0.4549 gap_odd=0.0148 w(J=1/2)=0.9999 w(3/2)=0.0001
+  grid C mask None hbar=0.25: split=+0.0021 gap_odd=0.0388 w(J=1/2)=0.8826 w(3/2)=0.1150
+  grid C mask None hbar=0.5: split=+0.0560 gap_odd=0.0388 w(J=1/2)=0.9905 w(3/2)=0.0095
+  grid C mask None hbar=1.0: split=+0.3188 gap_odd=0.0380 w(J=1/2)=0.9994 w(3/2)=0.0006
+  grid C mask  3.5 hbar=0.25: split=+0.0068 gap_odd=0.0241 w(J=1/2)=0.9537 w(3/2)=0.0460
+  grid C mask  3.5 hbar=0.5: split=+0.0717 gap_odd=0.0235 w(J=1/2)=0.9968 w(3/2)=0.0032
+  grid C mask  3.5 hbar=1.0: split=+0.3470 gap_odd=0.0232 w(J=1/2)=0.9998 w(3/2)=0.0002
+  grid C mask  2.5 hbar=0.25: split=+0.0133 gap_odd=0.0177 w(J=1/2)=0.9807 w(3/2)=0.0193
+  grid C mask  2.5 hbar=0.5: split=+0.0921 gap_odd=0.0173 w(J=1/2)=0.9988 w(3/2)=0.0012
+  grid C mask  2.5 hbar=1.0: split=+0.4128 gap_odd=0.0172 w(J=1/2)=0.9999 w(3/2)=0.0001
+  M=0.3: it/chunk-hist E_norm(total)=['1.22412'] res=['1.6e-05'] (113s)
+     mask r<None: E_grad_KS=(E2+E4)/2=247.8  a=258.4  b=153.9  b/a=0.596  E2/E4=0.817
+     mask r<6.0: E_grad_KS=(E2+E4)/2=247.5  a=258.3  b=153.8  b/a=0.595  E2/E4=0.815
+     mask r<4.5: E_grad_KS=(E2+E4)/2=245.9  a=256.4  b=150.7  b/a=0.588  E2/E4=0.804
+     mask r<3.5: E_grad_KS=(E2+E4)/2=242.4  a=250.3  b=141.7  b/a=0.566  E2/E4=0.778
+     mask r<2.5: E_grad_KS=(E2+E4)/2=229.0  a=229.1  b=113.5  b/a=0.495  E2/E4=0.689
+     <r^2>^1/2 of (1-n3)/2 = 2.35; E_grad_KS/M_ratio vs KS M*=275.0: 0.833
+
+== (iii) convergence of saved grid A κ=0.5 M=1 minimiser: initial max|tangential grad|=2.66e-03, E_total=1.189563; a=257.18, b=156.91
+  M=0.1: it/chunk-hist E_norm(total)=['1.20954'] res=['1.8e-05'] (113s)
+     mask r<None: E_grad_KS=(E2+E4)/2=248.9  a=276.3  b=167.7  b/a=0.607  E2/E4=0.868
+     mask r<6.0: E_grad_KS=(E2+E4)/2=248.5  a=276.1  b=167.5  b/a=0.606  E2/E4=0.865
+     mask r<4.5: E_grad_KS=(E2+E4)/2=246.2  a=273.3  b=163.0  b/a=0.596  E2/E4=0.848
+     mask r<3.5: E_grad_KS=(E2+E4)/2=241.8  a=265.0  b=150.6  b/a=0.568  E2/E4=0.815
+     mask r<2.5: E_grad_KS=(E2+E4)/2=226.3  a=238.3  b=115.6  b/a=0.485  E2/E4=0.712
+     <r^2>^1/2 of (1-n3)/2 = 2.46; E_grad_KS/M_ratio vs KS M*=275.0: 0.823
+  after 3000 more iterations (119s): res=1.44e-03, E_total=1.189556 (change -7.52e-06); a=253.05 (-1.61%), b=156.93 (+0.01%)
+  M=0.03: it/chunk-hist E_norm(total)=['1.20395'] res=['1.4e-05'] (92s)
+     mask r<None: E_grad_KS=(E2+E4)/2=249.4  a=283.6  b=173.4  b/a=0.611  E2/E4=0.889
+     mask r<6.0: E_grad_KS=(E2+E4)/2=248.9  a=283.5  b=173.2  b/a=0.611  E2/E4=0.885
+     mask r<4.5: E_grad_KS=(E2+E4)/2=246.3  a=280.2  b=168.0  b/a=0.600  E2/E4=0.866
+     mask r<3.5: E_grad_KS=(E2+E4)/2=241.5  a=270.8  b=154.1  b/a=0.569  E2/E4=0.830
+     mask r<2.5: E_grad_KS=(E2+E4)/2=225.2  a=241.8  b=116.3  b/a=0.481  E2/E4=0.721
+     <r^2>^1/2 of (1-n3)/2 = 2.51; E_grad_KS/M_ratio vs KS M*=275.0: 0.819
+
+== (i)/(ii-a) KS ansatz in the continuum (axial 2D quadrature, hh=0.08, rho<40.0, |z|<40.0; 1500 evals, 477s)
+  optimised f(r) in the KS ansatz: M_KS=272.5  -> E_norm=1.2203  (KS M*=275.0; Sutcliffe true minimum 1.204 -> M_KS 269)
+  mask r<None: M_KS=272.5  a=378.4  b=313.2
+  mask r<30.0: M_KS=272.5  a=378.4  b=313.2
+  mask r<20.0: M_KS=272.5  a=377.9  b=312.2
+  mask r<12.0: M_KS=272.2  a=371.4  b=299.1
+  mask r<8.0: M_KS=271.3  a=360.1  b=276.7
+  mask r<6.0: M_KS=269.8  a=348.1  b=253.0
+  mask r<4.5: M_KS=266.4  a=332.1  b=222.0
+  mask r<3.5: M_KS=259.5  a=313.5  b=187.8
+  profile f(r): 2.44@0.5, 1.80@1, 1.28@1.5, 0.89@2, 0.44@3, 0.25@4, 0.11@6, 0.06@8
+  KS Table 2 Q=1: M*=275.0, a*=418.8, b*=369.7
