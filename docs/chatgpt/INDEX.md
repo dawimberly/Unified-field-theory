@@ -6,6 +6,7 @@
 
 ## Latest checkpoint — December 1, 2026
 
+- [Spinning knot: emergent electric charge? (PHY-93, 2026-12-06)](spinning-charge-2026-12-06.md): FAIL, net charge 0 by Gauss (any omega), dipole/quadrupole -> 0 with h; still 2 equations for 3 unknowns, alpha does not emerge; script: [spinning charge](physics/spinning_charge.py), [results](physics/spinning_charge_results.txt).
 - [Toroidal (anapole) moment of the emergent current (PHY-92, 2026-12-06)](toroidal-moment-2026-12-06.md): T_z = -43.2, -46.7, -48.6 (code units, grids A-C, converging, not converged), nonzero; no measured electron target, so no anchor; alpha does not emerge; script: [toroidal moment](physics/toroidal_moment.py), [results](physics/toroidal_moment_results.txt), [sources](physics/toroidal_moment_inputs_2026-12-06.txt).
 - [Emergent-EM second anchor (PHY-91, 2026-12-06)](em-anchor-2026-12-06.md): FAIL, the emergent dipole vanishes topologically so alpha does not emerge; with alpha inserted g = 1/(32 pi alpha), L0 = 0.28 nm, conditional dD = 6.6 as; script: [em anchor](physics/em_anchor.py), [results](physics/em_anchor_results.txt), [inputs](physics/em_anchor_inputs_2026-12-06.txt).
 - [Barrier anchored to a measured ionization energy? (PHY-90, 2026-12-06)](barrier-anchor-2026-12-06.md): FAIL, one energy anchor leaves B/ħc free; script: [barrier anchor](physics/barrier_anchor.py), [results](physics/barrier_anchor_results.txt), [inputs](physics/barrier_anchor_inputs_2026-12-06.txt). NIST WebBook He 24.58741 eV, H₂ 15.42593 eV; implied knot 191 eV vs m_e c² (×2.7×10³).

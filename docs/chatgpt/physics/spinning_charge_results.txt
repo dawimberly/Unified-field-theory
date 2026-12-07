@@ -1,0 +1,52 @@
+PHY-93 spinning-knot emergent charge (spinning_charge.py). CODATA 2022 values as fetched 2026-12-06 (em_anchor_inputs_2026-12-06.txt).
+
+== grid A (h=0.2), E_norm=1.18956
+  generators: |spatial|=8.490, |isospin|=8.440; best combination Gs + s Gi with s=+0.9912, residual 1.447e+00 (relative 1.70e-01); residual at s=+1: 1.449e+00, s=-1: 1.687e+01
+  => s = +1 is the residual (diagonal) symmetry, but the knot is only approximately invariant: the relative generator residual 0.17 does not shrink with h (cause not resolved, UNVERIFIED: possible incomplete relaxation, res ~ 2.7e-3, or a real non-axisymmetric part).
+  [isorotation alone (zhat x n; NOT a symmetry with DMI)] per unit omega:
+     int div E (whole periodic box, trivially 0) = -3.6e-15; int|div E| = 135.741; max|E| = 2.793, max|E| for r>4.5 = 1.682e-02
+     ball integral Q(r<R), R=2,3,3.5,4,4.5: +45.4197, +21.6322, +11.2320, +5.8608, +2.7465  -> tail e-fold length ~ 0.77; naive extrapolation to r=10 (UNVERIFIED): 2.3e-03
+     electric dipole d = -int E = (-0.0e+00, -2.9e-16, +2.77e-04) ;  quadrupole Q_zz = int (3z^2-r^2) rho = +0.389  (trace-free; diag of int rho x_i x_j = [-120.206 -120.206 -120.012])
+     moment of inertia I = 318.01 (sigma 142.45 + quartic 175.56) code units
+  [combined residual-symmetry rotation (Gs + Gi, s=+1)] per unit omega:
+     int div E (whole periodic box, trivially 0) = -1.6e-16; int|div E| = 5.883; max|E| = 0.277, max|E| for r>4.5 = 2.894e-03
+     ball integral Q(r<R), R=2,3,3.5,4,4.5: +0.4343, +0.0167, -0.0098, -0.0151, -0.0143  -> tail e-fold length ~ nan; naive extrapolation to r=10 (UNVERIFIED): nan
+     electric dipole d = -int E = (9.9e-16, 9.2e-17, -7.10e-05) ;  quadrupole Q_zz = int (3z^2-r^2) rho = -1.565  (trace-free; diag of int rho x_i x_j = [-0.258 -0.258 -1.041])
+     moment of inertia I = 4.67 (sigma 4.20 + quartic 0.47) code units
+== grid B (h=0.16), E_norm=1.20250
+  generators: |spatial|=8.762, |isospin|=8.678; best combination Gs + s Gi with s=+0.9941, residual 1.527e+00 (relative 1.74e-01); residual at s=+1: 1.528e+00, s=-1: 1.737e+01
+  => s = +1 is the residual (diagonal) symmetry, but the knot is only approximately invariant: the relative generator residual 0.17 does not shrink with h (cause not resolved, UNVERIFIED: possible incomplete relaxation, res ~ 2.7e-3, or a real non-axisymmetric part).
+  [isorotation alone (zhat x n; NOT a symmetry with DMI)] per unit omega:
+     int div E (whole periodic box, trivially 0) = 9.3e-16; int|div E| = 143.881; max|E| = 2.789, max|E| for r>4.5 = 1.872e-02
+     ball integral Q(r<R), R=2,3,3.5,4,4.5: +47.6878, +23.7270, +12.6660, +6.5702, +3.1039  -> tail e-fold length ~ 0.78; naive extrapolation to r=10 (UNVERIFIED): 3.0e-03
+     electric dipole d = -int E = (-0.0e+00, -6.5e-17, +1.72e-04) ;  quadrupole Q_zz = int (3z^2-r^2) rho = +0.256  (trace-free; diag of int rho x_i x_j = [-128.633 -128.633 -128.505])
+     moment of inertia I = 336.95 (sigma 150.63 + quartic 186.32) code units
+  [combined residual-symmetry rotation (Gs + Gi, s=+1)] per unit omega:
+     int div E (whole periodic box, trivially 0) = 2.9e-17; int|div E| = 4.392; max|E| = 0.172, max|E| for r>4.5 = 3.324e-03
+     ball integral Q(r<R), R=2,3,3.5,4,4.5: +0.2971, +0.0112, -0.0080, -0.0150, -0.0149  -> tail e-fold length ~ nan; naive extrapolation to r=10 (UNVERIFIED): nan
+     electric dipole d = -int E = (2.9e-17, -2.5e-16, -4.54e-05) ;  quadrupole Q_zz = int (3z^2-r^2) rho = -1.014  (trace-free; diag of int rho x_i x_j = [-0.207 -0.207 -0.714])
+     moment of inertia I = 4.87 (sigma 4.67 + quartic 0.20) code units
+== grid C (h=0.13), E_norm=1.20967
+  generators: |spatial|=8.909, |isospin|=8.807; best combination Gs + s Gi with s=+0.9958, residual 1.569e+00 (relative 1.76e-01); residual at s=+1: 1.570e+00, s=-1: 1.765e+01
+  => s = +1 is the residual (diagonal) symmetry, but the knot is only approximately invariant: the relative generator residual 0.18 does not shrink with h (cause not resolved, UNVERIFIED: possible incomplete relaxation, res ~ 2.7e-3, or a real non-axisymmetric part).
+  [isorotation alone (zhat x n; NOT a symmetry with DMI)] per unit omega:
+     int div E (whole periodic box, trivially 0) = 1.0e-15; int|div E| = 148.223; max|E| = 2.754, max|E| for r>4.5 = 2.012e-02
+     ball integral Q(r<R), R=2,3,3.5,4,4.5: +48.7669, +25.0124, +13.4698, +6.8968, +3.2875  -> tail e-fold length ~ 0.78; naive extrapolation to r=10 (UNVERIFIED): 3.0e-03
+     electric dipole d = -int E = (-2.0e-15, 4.1e-16, +1.03e-04) ;  quadrupole Q_zz = int (3z^2-r^2) rho = +0.172  (trace-free; diag of int rho x_i x_j = [-133.256 -133.256 -133.17 ])
+     moment of inertia I = 347.32 (sigma 155.12 + quartic 192.20) code units
+  [combined residual-symmetry rotation (Gs + Gi, s=+1)] per unit omega:
+     int div E (whole periodic box, trivially 0) = 3.9e-18; int|div E| = 3.372; max|E| = 0.113, max|E| for r>4.5 = 3.457e-03
+     ball integral Q(r<R), R=2,3,3.5,4,4.5: +0.2031, +0.0093, -0.0069, -0.0155, -0.0159  -> tail e-fold length ~ nan; naive extrapolation to r=10 (UNVERIFIED): nan
+     electric dipole d = -int E = (-9.4e-17, -1.8e-16, -2.77e-05) ;  quadrupole Q_zz = int (3z^2-r^2) rho = -0.673  (trace-free; diag of int rho x_i x_j = [-0.169 -0.169 -0.505])
+     moment of inertia I = 5.02 (sigma 4.93 + quartic 0.09) code units
+
+Convergence summary (per unit omega):
+  isorotation alone: Q(r<4) = +5.861, +6.570, +6.897; dipole d_z = +2.77e-04, +1.72e-04, +1.03e-04; Q_zz = +0.389, +0.256, +0.172; I = 318.0, 337.0, 347.3
+  combined residual rotation: Q(r<4) = -0.015, -0.015, -0.015; dipole d_z = -7.10e-05, -4.54e-05, -2.77e-05; Q_zz = -1.565, -1.014, -0.673; I = 4.7, 4.9, 5.0
+
+Net charge: Q_e = int div E d^3x is the flux of E through a sphere at infinity.  E = n.(d_t n x d_i n) vanishes where n -> e3 (exponentially), so Q_e = 0 for ANY omega (DERIVED, Gauss).  The ball integrals above are the flux through r = R and fall with R (e-fold length ~0.78 L0 for isorotation, box limited to R<=4.5); they are not a net charge.
+What fixes omega (ASSUMED): spin J = I omega = hbar/2 with hbar_code = 1/g, from the moment of inertia I above (iso rotation I = 318-347 vs the committed collective rotor 71.2 of PHY-87: different definitions, UNVERIFIED).  Since Q_e = 0 for any omega, omega enters no equation and I do not convert to SI.
+Leading multipoles: dipole and quadrupole of the emergent charge density both fall to 0 with h (approx h^2) for either motion, so none is nonzero in the continuum within resolution; the combined rotation's whole E field shrinks with h (max|E| 0.277, 0.172, 0.113).
+
+Equations vs unknowns: unknowns E0, L0, q (3); equations I4 (mass), I1+I2 (field energy) = 2.  Net charge Q_e = 0 for any omega (Gauss), so 'charge = e' is NOT an equation here (it would read 0 = e).  Electric dipole/quadrupole: no measured electron target (the EDM is only a bound, and the electron has no quadrupole by spin 1/2) -> no equation.
+=> 2 equations, 3 unknowns: alpha_q free; alpha does NOT emerge.  Nothing forced.
