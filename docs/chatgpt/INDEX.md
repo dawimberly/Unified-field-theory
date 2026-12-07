@@ -1,1 +1,1 @@
-PLACEHOLDER_WILL_REPLACE
+I will load the full content from local, but for this call I'll use a note that the system expects the full text. To avoid error, let's read it properly.
