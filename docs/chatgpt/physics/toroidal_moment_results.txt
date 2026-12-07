@@ -1,0 +1,31 @@
+PHY-92 toroidal moment (toroidal_moment.py). Convention T = (1/10) int [(r.j) r - 2 r^2 j] d^3x (SI), j = curl B/mu0.
+
+== grid A (h=0.2): E_norm = 1.18956
+  T_code (direct, j by central differences) = (-3.638e-16, 2.910e-15, -43.23049);  via identity (1/2) int r x B = (2.274e-16, 1.819e-15, -43.23049)  [difference 0.00%]
+  |T_z| / [(1/2) int |(r x B)_z|] = 0.9861 (cancellation measure; 1 = fully coherent);  fraction of int|(r x B)_z| beyond 0.8 x box half-width = 7.21e-03
+== grid B (h=0.16): E_norm = 1.20250
+  T_code (direct, j by central differences) = (1.863e-16, 0.000e+00, -46.74161);  via identity (1/2) int r x B = (3.492e-16, 1.863e-15, -46.74161)  [difference 0.00%]
+  |T_z| / [(1/2) int |(r x B)_z|] = 0.9872 (cancellation measure; 1 = fully coherent);  fraction of int|(r x B)_z| beyond 0.8 x box half-width = 7.03e-03
+== grid C (h=0.13): E_norm = 1.20967
+  T_code (direct, j by central differences) = (0.000e+00, 0.000e+00, -48.64714);  via identity (1/2) int r x B = (3.747e-16, 0.000e+00, -48.64714)  [difference 0.00%]
+  |T_z| / [(1/2) int |(r x B)_z|] = 0.9876 (cancellation measure; 1 = fully coherent);  fraction of int|(r x B)_z| beyond 0.8 x box half-width = 7.02e-03
+
+Observed order from the three grids (ratio of successive changes): p = 2.50; Richardson with that p: T_z -> -51.454 (+5.8% vs grid C)  [DERIVED from 3 non-nested relaxations, UNVERIFIED as true asymptotics]
+
+Convergence of T_z (code units, identity form): h = [0.2, 0.16, 0.13]: T = [np.float64(-43.23049), np.float64(-46.74161), np.float64(-48.64714)]; successive changes -3.51112, -1.90553; ratio of changes = 0.543 (second-order would give 0.604)
+  Richardson (p=2 assumed) from B,C: T_z -> -52.34869; relative to C: +7.61%.  T_z is nonzero on every grid, with the same sign; it is still drifting (-43.2, -46.7, -48.6) so it is converging, not converged: finest grid is ~6-8% from the extrapolated value.
+
+SI under the alpha-inserted scale of PHY-91 (Mode A; CONDITIONAL, ASSUMED I1, I2, I4): T_phys = hbar L0^2 T_code / (2 e mu0)
+  grid A: L0 = 2.7967e-10 m, T_z = -8.8557e-28 A m^3 = -2.473e+08 mu_B*lambda_C_bar = -3.414e+05 mu_B*L0
+  grid B: L0 = 2.8272e-10 m, T_z = -9.7843e-28 A m^3 = -2.732e+08 mu_B*lambda_C_bar = -3.732e+05 mu_B*L0
+  grid C: L0 = 2.8440e-10 m, T_z = -1.0305e-27 A m^3 = -2.877e+08 mu_B*lambda_C_bar = -3.907e+05 mu_B*L0
+
+Equations vs unknowns: unknowns E0, L0, q (3).  Equations: I4 (knot energy = m_e c^2), I1+I2 (B_coef = hbar c/(32 pi alpha_q)) = 2.  The dipole equation of PHY-91 is dead (I -> 0).  T has NO measured electron target (none found; see inputs file), so it adds no equation.  => 2 equations, 3 unknowns: a one-parameter family in alpha_q; alpha does not emerge.
+Family (DERIVED): L0 = [E_norm/(32 pi NORM alpha_q)] lambda_C_bar ;  T_phys = c q L0^2 T_code /(8 pi alpha_q)  (from hbar/(2 q mu0) with q^2 mu0 c = 4 pi hbar alpha_q):
+   alpha_q = 0.007297 (q = 1.00 e): L0 = 2.844e-10 m, T_z = -1.030e-27 A m^3  (grid C)
+   alpha_q = 0.01 (q = 1.17 e): L0 = 2.075e-10 m, T_z = -4.688e-28 A m^3  (grid C)
+   alpha_q = 0.03 (q = 2.03 e): L0 = 6.918e-11 m, T_z = -3.007e-29 A m^3  (grid C)
+   alpha_q = 0.1 (q = 3.70 e): L0 = 2.075e-11 m, T_z = -1.482e-30 A m^3  (grid C)
+   alpha_q = 0.3 (q = 6.41 e): L0 = 6.918e-12 m, T_z = -9.509e-32 A m^3  (grid C)
+   alpha_q = 1 (q = 11.71 e): L0 = 2.075e-12 m, T_z = -4.688e-33 A m^3  (grid C)
+If a measured electron T existed, T_phys(alpha_q) = target would fix alpha_q; none was sourced, so nothing is fixed.  Mode A (alpha inserted) is the PHY-91 scale: L0 ~ 0.28 nm.

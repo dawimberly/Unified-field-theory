@@ -1,0 +1,6 @@
+Sources fetched 2026-12-06 (this session):
+[1] https://en.wikipedia.org/wiki/Toroidal_moment : definition (Gaussian form) T_i = 1/(10c) int [ r_i (r.J) - 2 r^2 J_i ] d^3x ; "In 1957 Zel'dovich found that because the weak interaction violates parity, a spin-1/2 Dirac particle must have a toroidal dipole moment (anapole)"; "The nuclear toroidal moment of cesium was measured in 1997 by Wood et al." (no electron value given).
+[2] https://en.wikipedia.org/wiki/Electron_electric_dipole_moment : form factor F4(q^2) "would, if nonzero, be the anapole moment"; only the EDM limit |d_e| < 0.11e-28 e cm (PDG 2020) is quoted. No measured electron anapole value is stated.
+[3] https://link.aps.org/doi/10.1103/zgh6-4tfh (Phys. Rev. Research) abstract: the toroidal dipole "has eluded direct, quantitative measurement for over 60 yr".
+[4] Search results (2026-12-06) for 'electron anapole moment measured' returned no measured electron value. => NO measured electron anapole target was found.
+CODATA 2022 values as in em_anchor_inputs_2026-12-06.txt (fetched 2026-12-06 18:38 CST from physics.nist.gov allascii.txt; re-used, same session).
