@@ -6,7 +6,7 @@ Snapshots every DTS (env, default 10 ps) in binary OVF; signals extracted afterw
 import sys, os, math, json, time, subprocess, numpy as np
 RD, KICK, TNS = sys.argv[1], sys.argv[2], float(sys.argv[3]); ALPHA = float(sys.argv[4]) if len(sys.argv) > 4 else 0.005
 TAG = sys.argv[5] if len(sys.argv) > 5 else f"dyn_{os.path.basename(RD.rstrip('/'))}_{KICK}"
-OOMMF = "/workspace/uft-work/tools/oommf-env/bin/oommf"; RUN = os.path.join("/workspace/uft-work/runs/phy116", TAG); os.makedirs(RUN, exist_ok=True)
+OOMMF = "/workspace/uft-work/tools/oommf-env/bin/oommf"; RUN = os.path.join(os.environ.get("OUTROOT", "/workspace/uft-work/runs/phy116"), TAG); os.makedirs(RUN, exist_ok=True)
 r = json.load(open(os.path.join(RD, "result.json"))); m = np.load(os.path.join(RD, "m_final.npy")).astype(float)
 nx, nz = m.shape[1], m.shape[3]; Lx, Lz = r["Lx_nm"] * 1e-9, r["Lz_nm"] * 1e-9; dx, dz = Lx / nx, Lz / nz; B = r["B_mT"] * 1e-3
 A, D, Ms = 4.75e-12, 0.853e-3, 384e3; mu0 = 4e-7 * math.pi; gammaG = mu0 * 1.76085962784e11  # CITED Zheng 2023; NIST gamma_e
@@ -25,7 +25,7 @@ dmi = f"Specify Oxs_DMI_T {{ default_D {D} atlas :atlas D {{ world world {D} }} 
 if dmg > 0:
     dmi = f"""Specify Oxs_MultiAtlas:atlas2 {{ atlas {{ Oxs_BoxAtlas {{ xrange {{{dmg} {Lx-dmg}}} yrange {{{dmg} {Lx-dmg}}} zrange {{{dmg} {Lz-dmg}}} name core }} }} atlas {{ Oxs_BoxAtlas {{ xrange {{0 {Lx}}} yrange {{0 {Lx}}} zrange {{0 {Lz}}} name skin }} }} }}
 Specify Oxs_DMI_T {{ default_D 0 atlas :atlas2 D {{ core core {D} }} }}"""
-Hp = 2e-3 / mu0 if KICK == "oop" else 0.0
+Hp = float(os.environ.get("HP_MT", "2")) * 1e-3 / mu0 if KICK == "oop" else 0.0  # pulse amplitude (mT), env HP_MT
 tol = f"error_rate {TOL}" if TOL else ""
 mif = f"""# MIF 2.1
 Specify Oxs_BoxAtlas:atlas {{ xrange {{0 {Lx}}} yrange {{0 {Lx}}} zrange {{0 {Lz}}} name world }}
@@ -54,6 +54,7 @@ X, Y, Z = np.meshgrid(x, x, zc, indexing="ij"); rho = np.hypot(X, Y)
 m0r = np.load(os.path.join(RD, "m_final.npy")).astype(float)
 mid = m0r[2][:, :, nz // 2]; rb = np.arange(40e-9, Lx / 2, dx)
 prof = np.array([mid[(rho[:, :, 0] >= a) & (rho[:, :, 0] < a + dx)].mean() for a in rb]); R0 = float(rb[np.argmin(prof)] + dx / 2)
+if os.environ.get("R0_NM"): R0 = float(os.environ["R0_NM"]) * 1e-9  # fixed ring-mask radius (PHY-118 control)
 ring = np.hypot(rho - R0, Z) < 40e-9; string = rho < 25e-9; zone = (rho > 50e-9) & (np.abs(Z) < 50e-9)
 def read_bin(fn):
     raw = open(fn, "rb").read(); i = raw.index(b"# Begin: Data Binary 4\n") + len(b"# Begin: Data Binary 4\n")
@@ -65,6 +66,6 @@ for k, f in enumerate(files):
     a = read_bin(os.path.join(RUN, f)); w = (1 - a[2]) * zone
     sig.append([(k + 1) * DTS, float(a[2][ring].mean()), float(a[2][string].mean()), float((w * rho).sum() / w.sum()), float(a[0].mean()), float(a[1].mean()), float(a[2].mean()),
                 float((a[0] * (-Y) + a[1] * X)[ring].mean() / R0)])
-json.dump(dict(relaxed=RD, kick=KICK, alpha=ALPHA, B_mT=B * 1e3, R0_nm=R0 * 1e9, DTS=DTS, rktol=TOL, wall_s=wall, nsnap=len(files),
+json.dump(dict(relaxed=RD, kick=KICK, hp_mT=float(os.environ.get("HP_MT", "2")) if KICK == "oop" else 0.0, alpha=ALPHA, B_mT=B * 1e3, R0_nm=R0 * 1e9, DTS=DTS, rktol=TOL, wall_s=wall, nsnap=len(files),
                cols="t mz_ring mz_string Rring Mx My Mz mphi_ring", sig=sig), open(os.path.join(RUN, "signals.json"), "w"))
 print(f"{TAG}: wall {wall:.0f}s, {len(files)} snapshots, R0={R0*1e9:.0f} nm")

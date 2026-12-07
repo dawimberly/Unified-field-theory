@@ -8,7 +8,7 @@ import sys, os, math, subprocess, time, json, numpy as np
 B = float(sys.argv[1]) * 1e-3; BG = sys.argv[2]; nx, nz = int(sys.argv[3]), int(sys.argv[4]); Lx, Lz = float(sys.argv[5]) * 1e-9, float(sys.argv[6]) * 1e-9
 TAG = sys.argv[7] if len(sys.argv) > 7 else f"B{int(B*1e3)}_{BG}_{nx}x{nz}"
 OOMMF = "/workspace/uft-work/tools/oommf-env/bin/oommf"
-RUN = os.path.join("/workspace/uft-work/runs/phy116", TAG); os.makedirs(RUN, exist_ok=True)
+RUN = os.path.join(os.environ.get("OUTROOT", "/workspace/uft-work/runs/phy116"), TAG); os.makedirs(RUN, exist_ok=True)
 A, D, Ms = 4.75e-12, 0.853e-3, 384e3          # CITED Zheng 2023 (PMC10665190), re-fetched 2026-12-07
 mu0 = 4e-7 * math.pi; LD = 4 * math.pi * A / D  # 70.0 nm (DERIVED)
 BD = D**2 / (2 * Ms * A) + mu0 * Ms              # conical saturation incl. demag, as in Zheng Script 1 (CITED form)
@@ -24,7 +24,7 @@ else:
 R0, R1 = 0.5 * LD, 1.5 * LD
 rho = np.hypot(X, Y); r1 = np.hypot(R1 - rho, Zc); f1 = np.arctan2(Zc, R1 - rho)
 s = -1.0 if os.environ.get("FLIPH") else 1.0
-inside = r1 < R0
+inside = (r1 < R0) & (not os.environ.get("NORING"))  # NORING=1: no ring (string-only control, PHY-118)
 T = np.where(inside, math.pi * (1 - r1 / R0), T); F = np.where(inside, np.arctan2(Y, X) - math.pi / 2 - s * f1, F)
 # optional skyrmion strings threading the ring (Zheng's observed motif): STR=1 (axis) or 3 (at radius LD, as Script 1); STRH=+-1 Bloch sense
 nstr = int(os.environ.get("STR", "0")); sh = float(os.environ.get("STRH", "1"))
