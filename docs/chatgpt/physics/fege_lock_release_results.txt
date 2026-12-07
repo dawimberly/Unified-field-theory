@@ -1,0 +1,23 @@
+PHY-113 FeGe lock/release prediction (PRELIMINARY)
+Units (DERIVED from CITED A, D, Ms, gamma): L = 2.784 nm, B_D = 0.1995 T, model field B = 0.798 T, t_unit = 3.559 ps, 1 model rad/time = 44.72 GHz
+PHY-87/104 rotor: w0 = 0.7171 (nominal rigid torque), magnon gap of that code sqrt((M-kappa^2)/2)*... see note; full-kinetic rotor 0.354, gap 0.433
+
+alpha     beta_C   eta(PHY-87 code)  Omega_ud  i_r     Omega_r   f_release[GHz]  f_recapture[GHz]  dB_rel[T]  dB_rec[T]   source
+0.0030      27778    0.0043         119.51  0.0076   0.913         5344           40.8            190.7     1.46    Budhathoki 2022 strained film 72 nm RT (OP)
+0.0036      19290    0.0052          99.60  0.0092   0.913         4454           40.8            158.9     1.46    Zhang (via Turgut 2017) film/MgO 310 K
+0.0210        567    0.0301          17.07  0.0535   0.913          763           40.8             27.2     1.46    Turgut 2017 sputtered film 263 K
+0.0380        173    0.0545           9.44  0.0968   0.913          422           40.8             15.1     1.46    Turgut PRB 2017 thin film 258 K
+0.0660         57    0.0947           5.43  0.1681   0.913          243           40.8              8.7     1.46    Turgut JAP 2017 single crystal 264 K
+Magnon band bottom for comparison (PHY-108): 16.8 GHz; full-kinetic rotor 0.354 -> 15.8 GHz (naive map).
+
+Pendulum ODE, eta=0.03 (alpha~0.021), ramp i 0->1.5->0 over T=100 (ramp accel dOmega/dt = 0.514 vs w0^2 = 0.514): release i=0.144, recapture i=0.150, gap -0.006, slips 199
+
+Pendulum ODE, eta=0.03 (alpha~0.021), ramp i 0->1.5->0 over T=400 (ramp accel dOmega/dt = 0.129 vs w0^2 = 0.514): release i=0.824, recapture i=0.057, gap 0.767, slips 627
+
+Pendulum ODE, eta=0.03 (alpha~0.021), ramp i 0->1.5->0 over T=4000 (ramp accel dOmega/dt = 0.013 vs w0^2 = 0.514): release i=0.989, recapture i=0.059, gap 0.930, slips 6314
+
+Full-field PDE (PHY-104 code, grid A, eta=0.03, T=100): done=True t_end=100.0, Om_ud=17.14, Hopf Q(last)=1.0000
+   release i=0.138 (up) = Omega 2.37 -> 106 GHz; last slip i=0.132 (down) = Omega 2.26 -> 101 GHz; slips 38; gap 0.006; max|lag| 13694 deg; up-ramp lag at i=0.05/0.1: 35/115 deg
+
+Full-field PDE (PHY-104 code, grid A, eta=0.03, T=400): done=True t_end=400.0, Om_ud=17.14, Hopf Q(last)=1.0000
+   release i=0.134 (up) = Omega 2.29 -> 102 GHz; last slip i=0.098 (down) = Omega 1.67 -> 75 GHz; slips 141; gap 0.036; max|lag| 50624 deg; up-ramp lag at i=0.05/0.1: 37/94 deg
