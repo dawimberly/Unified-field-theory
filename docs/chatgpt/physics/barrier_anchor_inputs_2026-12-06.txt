@@ -1,0 +1,10 @@
+Inputs fetched 2026-12-06 (box clock CST) with curl; raw lines extracted verbatim.
+[1] NIST Chemistry WebBook, Helium (https://webbook.nist.gov/cgi/cbook.cgi?ID=C7440597&Mask=20):  IE (evaluated) 24.58741 eV
+[2] NIST Chemistry WebBook, Hydrogen (H2) (https://webbook.nist.gov/cgi/cbook.cgi?ID=C1333740&Mask=20):  IE (evaluated) 15.42593 +- 0.00005 eV
+    (The NIST ASD ionization-energy form, physics.nist.gov/cgi-bin/ASD/ie.pl, rejected my query parameters ("Unknown parameter"); WebBook used instead.)
+[3] CODATA 2022, https://physics.nist.gov/cuu/Constants/Table/allascii.txt:
+    speed of light in vacuum 299 792 458 m/s (exact)
+    reduced Planck constant in eV s 6.582 119 569... e-16 (exact)
+    reduced Planck constant times c in MeV fm 197.326 980 4... (exact)
+    electron mass energy equivalent in MeV 0.510 998 950 69 (+- 0.000 000 000 16)
+    Bohr radius 5.291 772 105 44 e-11 m
