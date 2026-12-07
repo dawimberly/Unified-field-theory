@@ -1,0 +1,68 @@
+PHY-97 (PRELIMINARY) amplitude path m(s) = (1-s) e3 + s n_target, g = 2 (1/L0); target = knot (Q=1) or untwisted bump (control).
+
+== h = 0.6
+ knot: s: lowest |E| (second distinct level |E|), converged levels
+   s=0.0    min|E| = 2.0000   next = nan   (4 converged, signs of lowest pair: ['+', '-'])
+   s=0.2    min|E| = 1.7750   next = 1.8420   (16 converged, signs of lowest pair: ['+', '-'])
+   s=0.35   min|E| = 1.4510   next = 1.6000   (16 converged, signs of lowest pair: ['+', '-'])
+   s=0.42   min|E| = 1.2970   next = 1.4890   (16 converged, signs of lowest pair: ['+', '-'])
+   s=0.46   min|E| = 1.2120   next = 1.4300   (16 converged, signs of lowest pair: ['+', '-'])
+   s=0.48   min|E| = 1.1700   next = 1.4010   (16 converged, signs of lowest pair: ['+', '-'])
+   s=0.5    min|E| = 1.1290   next = 1.3740   (16 converged, signs of lowest pair: ['+', '-'])
+   s=0.52   min|E| = 1.0900   next = 1.3490   (16 converged, signs of lowest pair: ['+', '-'])
+   s=0.54   min|E| = 1.0510   next = 1.3250   (16 converged, signs of lowest pair: ['+', '-'])
+   s=0.58   min|E| = 0.9790   next = 1.2820   (16 converged, signs of lowest pair: ['+', '-'])
+   s=0.65   min|E| = 0.8720   next = 1.2270   (16 converged, signs of lowest pair: ['-', '+'])
+   s=0.8    min|E| = 0.7570   next = 1.2100   (16 converged, signs of lowest pair: ['-', '+'])
+   s=0.9    min|E| = 0.7830   next = 1.2750   (16 converged, signs of lowest pair: ['-', '+'])
+   s=1.0    min|E| = 0.8680   next = 1.3870   (16 converged, signs of lowest pair: ['-', '+'])
+   -> minimum of the lowest |E| over the path: 0.7573 at s = 0.8; lowest positive level always > 0 and lowest negative always < 0: True; sign changes of any level: none
+ control: s: lowest |E| (second distinct level |E|), converged levels
+   s=0.0    min|E| = 2.0000   next = nan   (4 converged, signs of lowest pair: ['+', '-'])
+   s=0.2    min|E| = 1.8590   next = nan   (8 converged, signs of lowest pair: ['-', '+'])
+   s=0.35   min|E| = 1.6770   next = 1.6780   (8 converged, signs of lowest pair: ['+', '-'])
+   s=0.42   min|E| = 1.6100   next = 1.6130   (8 converged, signs of lowest pair: ['+', '-'])
+   s=0.46   min|E| = 1.5810   next = 1.5830   (8 converged, signs of lowest pair: ['+', '-'])
+   s=0.48   min|E| = 1.5680   next = 1.5710   (8 converged, signs of lowest pair: ['-', '+'])
+   s=0.5    min|E| = 1.5580   next = 1.5610   (8 converged, signs of lowest pair: ['-', '+'])
+   s=0.52   min|E| = 1.5490   next = 1.5520   (8 converged, signs of lowest pair: ['+', '-'])
+   s=0.54   min|E| = 1.5420   next = 1.5450   (8 converged, signs of lowest pair: ['+', '-'])
+   s=0.58   min|E| = 1.5330   next = 1.5370   (8 converged, signs of lowest pair: ['-', '+'])
+   s=0.65   min|E| = 1.5350   next = 1.5360   (8 converged, signs of lowest pair: ['-', '+'])
+   s=0.8    min|E| = 1.6060   next = 1.6110   (8 converged, signs of lowest pair: ['+', '-'])
+   s=0.9    min|E| = 1.6870   next = 1.6910   (8 converged, signs of lowest pair: ['-', '+'])
+   s=1.0    min|E| = 1.7760   next = 1.7790   (8 converged, signs of lowest pair: ['-', '+'])
+   -> minimum of the lowest |E| over the path: 1.5331 at s = 0.58; lowest positive level always > 0 and lowest negative always < 0: True; sign changes of any level: none
+== h = 0.4
+ knot: s: lowest |E| (second distinct level |E|), converged levels
+   s=0.0    min|E| = 2.0000   next = nan   (4 converged, signs of lowest pair: ['-', '+'])
+   s=0.2    min|E| = 1.7680   next = 1.8390   (16 converged, signs of lowest pair: ['+', '-'])
+   s=0.35   min|E| = 1.4250   next = 1.5830   (16 converged, signs of lowest pair: ['+', '-'])
+   s=0.42   min|E| = 1.2570   next = 1.4600   (16 converged, signs of lowest pair: ['+', '-'])
+   s=0.46   min|E| = 1.1620   next = 1.3930   (16 converged, signs of lowest pair: ['+', '-'])
+   s=0.48   min|E| = 1.1150   next = 1.3610   (16 converged, signs of lowest pair: ['+', '-'])
+   s=0.5    min|E| = 1.0690   next = 1.3300   (16 converged, signs of lowest pair: ['+', '-'])
+   s=0.52   min|E| = 1.0230   next = 1.3000   (16 converged, signs of lowest pair: ['+', '-'])
+   s=0.54   min|E| = 0.9780   next = 1.2720   (16 converged, signs of lowest pair: ['+', '-'])
+   s=0.58   min|E| = 0.8910   next = 1.2200   (16 converged, signs of lowest pair: ['+', '-'])
+   s=0.65   min|E| = 0.7540   next = 1.1510   (16 converged, signs of lowest pair: ['+', '-'])
+   s=0.8    min|E| = 0.5720   next = 1.1150   (16 converged, signs of lowest pair: ['+', '-'])
+   s=0.9    min|E| = 0.5750   next = 1.1800   (16 converged, signs of lowest pair: ['+', '-'])
+   s=1.0    min|E| = 0.6560   next = 1.3010   (16 converged, signs of lowest pair: ['+', '-'])
+   -> minimum of the lowest |E| over the path: 0.5720 at s = 0.8; lowest positive level always > 0 and lowest negative always < 0: True; sign changes of any level: none
+ control: s: lowest |E| (second distinct level |E|), converged levels
+   s=0.0    min|E| = 2.0000   next = nan   (4 converged, signs of lowest pair: ['+', '-'])
+   s=0.2    min|E| = 1.8570   next = nan   (8 converged, signs of lowest pair: ['+', '-'])
+   s=0.35   min|E| = 1.6720   next = nan   (8 converged, signs of lowest pair: ['-', '+'])
+   s=0.42   min|E| = 1.6040   next = nan   (4 converged, signs of lowest pair: ['+', '-'])
+   s=0.46   min|E| = 1.5730   next = 1.5740   (4 converged, signs of lowest pair: ['+', '-'])
+   s=0.48   min|E| = 1.5600   next = 1.5610   (4 converged, signs of lowest pair: ['+', '-'])
+   s=0.5    min|E| = 1.5490   next = 1.5500   (4 converged, signs of lowest pair: ['+', '-'])
+   s=0.52   min|E| = 1.5400   next = nan   (4 converged, signs of lowest pair: ['+', '-'])
+   s=0.54   min|E| = 1.5320   next = 1.5330   (4 converged, signs of lowest pair: ['+', '-'])
+   s=0.58   min|E| = 1.5230   next = 1.5240   (4 converged, signs of lowest pair: ['+', '-'])
+   s=0.65   min|E| = 1.5240   next = 1.5250   (4 converged, signs of lowest pair: ['-', '+'])
+   s=0.8    min|E| = 1.5950   next = 1.5960   (4 converged, signs of lowest pair: ['-', '+'])
+   s=0.9    min|E| = 1.6780   next = 1.6790   (4 converged, signs of lowest pair: ['-', '+'])
+   s=1.0    min|E| = 1.7690   next = 1.7700   (12 converged, signs of lowest pair: ['+', '-'])
+   -> minimum of the lowest |E| over the path: 1.5229 at s = 0.58; lowest positive level always > 0 and lowest negative always < 0: True; sign changes of any level: none
