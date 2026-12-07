@@ -1,0 +1,16 @@
+PHY-105 radiation damping of the rotor mode -- PRELIMINARY (coarse grids only)
+DERIVED linear gap omega_g = sqrt(M - kappa^2)/2 = 0.4330 (M=1, kappa=0.5)
+eta_eff := 2 gamma (amplitude ~ exp(-gamma t)); Q := omega/(2 gamma) = omega/eta_eff. PHY-87 ASSUMED eta = 0.2 at omega0 ~ 0.6 (Q ~ 3).
+FITTED: omega from zero crossings, gamma from log peak amplitudes (all peaks; first/second half separately).
+
+ big71_sp1_w15 N=71 h=0.2 box+-6.60 S0=1.0 W=1.5 Om0=0.05 quart=1 done=True tmax=54: omega=0.3610 (omega/omega_g=0.834) gamma=1.53e-04 [1st -1.82e-02, 2nd 1.39e-03] eta_eff=3.06e-04 Q=1.18e+03 amp 7.87->7.80 deg, H 1.186445->1.186416
+sig_big71_sp1_w15 N=71 h=0.2 box+-6.60 S0=1.0 W=1.5 Om0=0.05 quart=0 done=True tmax=90: omega=0.4882 (omega/omega_g=1.127) gamma=1.16e-03 [1st 1.02e-03, 2nd -5.82e-04] eta_eff=2.31e-03 Q=211 amp 7.41->6.78 deg, H 1.185949->1.185858
+   sig_sp1_w15 N=51 h=0.2 box+-4.60 S0=1.0 W=1.5 Om0=0.05 quart=0 done=True tmax=90: omega=0.5210 (omega/omega_g=1.203) gamma=5.24e-03 [1st 5.12e-03, 2nd 5.28e-03] eta_eff=1.05e-02 Q=49.7 amp 5.55->4.01 deg, H 1.189962->1.189710
+sig_sp1_w15_Om015 N=51 h=0.2 box+-4.60 S0=1.0 W=1.5 Om0=0.15 quart=0 done=True tmax=90: omega=0.5207 (omega/omega_g=1.203) gamma=5.53e-03 [1st 5.43e-03, 2nd 5.32e-03] eta_eff=1.11e-02 Q=47 amp 16.81->11.55 deg, H 1.193152->1.190827
+   sig_sp1_w30 N=51 h=0.2 box+-4.60 S0=1.0 W=3.0 Om0=0.05 quart=0 done=True tmax=90: omega=0.5258 (omega/omega_g=1.214) gamma=3.83e-02 [1st 3.66e-02, 2nd 4.17e-02] eta_eff=7.65e-02 Q=6.87 amp 5.08->0.16 deg, H 1.189962->1.189556
+   sig_sp4_w15 N=51 h=0.2 box+-4.60 S0=4.0 W=1.5 Om0=0.05 quart=0 done=True tmax=90: omega=0.5298 (omega/omega_g=1.224) gamma=2.11e-02 [1st 2.04e-02, 2nd 2.26e-02] eta_eff=4.21e-02 Q=12.6 amp 5.25->0.83 deg, H 1.189962->1.189569
+       sp1_w15 N=51 h=0.2 box+-4.60 S0=1.0 W=1.5 Om0=0.05 quart=1 done=True tmax=90: omega=0.3581 (omega/omega_g=0.827) gamma=1.88e-03 [1st 6.44e-04, 2nd 2.13e-03] eta_eff=3.76e-03 Q=95.2 amp 7.72->6.63 deg, H 1.190453->1.190203
+ sp1_w15_Om015 N=51 h=0.2 box+-4.60 S0=1.0 W=1.5 Om0=0.15 quart=1 done=True tmax=54: omega=0.3662 (omega/omega_g=0.846) gamma=1.92e-03 [1st -7.55e-03, 2nd 1.13e-03] eta_eff=3.83e-03 Q=95.6 amp 21.41->19.66 deg, H 1.197573->1.195820
+
+Gap check (DERIVED, numeric): +/- k_z splitting 0.249/0.497/0.989 vs 2 kappa k = 0.25/0.5/1.0.
+VERDICT (PRELIMINARY): full-kinetic rotor omega/omega_g ~ 0.83 (below gap) -> linear radiation forbidden; fitted damping falls 12x from box +-4.6 to +-6.6 and is amplitude-independent -> sponge/tail artefact. Bound eta_eff/omega <~ 2e-3 (Q >~ 600) vs PHY-87 ASSUMED 1/3.
