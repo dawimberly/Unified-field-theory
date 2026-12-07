@@ -1,0 +1,13 @@
+PHY-104 full-PDE damping scan (grid A, kappa=0.5, T=200, deterministic) vs reduced pendulum at the same protocol -- PRELIMINARY
+pendulum w0^2=0.5142, w0=0.7171 (DERIVED from PHY-87 Om_ud*eta; note PHY-87 text quoted w0~0.6 from F_c/NORM=25.9, the code constants give 0.717)
+eta  Q=w0/eta | PDE: release recapture gap slips Qmin | ODE(T=200, nominal w0): release recapture gap | static i_r (sine pendulum, interp)
+ 0.05 14.34 | 0.213 0.177 0.036 230 1.00000 | 0.813 0.126 0.687 | 0.089
+ 0.10  7.17 | 0.402 0.300 0.102 106 1.00000 | 0.990 0.255 0.735 | 0.176
+ 0.20  3.59 | 0.675 0.447 0.228  48 1.00000 | 1.083 0.351 0.732 | 0.348
+ 0.40  1.79 | 1.017 0.813 0.204  18 1.00000 | 1.152 0.489 0.663 | 0.651
+ 0.60  1.20 | 1.203 1.053 0.150   8 0.99990 | 1.194 0.933 0.261 | 0.877
+ 0.80  0.90 | 1.311 1.236 0.075   4 1.00000 | 1.230 1.101 0.129 | 0.994
+ 1.00  0.72 | 1.380 1.149 0.231   3 1.00000 | 1.260 1.218 0.042 | 1.000
+ 1.60  0.45 | 1.497 1.497 0.000   1 0.99996 | 1.341 1.386 -0.045 | 1.000
+FITTED one-parameter torque scale s (restoring torque s*w0^2 sin(theta), drive fixed) minimising release+recapture mismatch over the scan: s=0.86, rms mismatch per number = 0.249
+  residuals with fitted s (PDE minus ODE): eta 0.05: rel -0.459 rec +0.078; eta 0.1: rel -0.447 rec +0.141; eta 0.2: rel -0.270 rec +0.078; eta 0.4: rel +0.000 rec +0.165; eta 0.6: rel +0.144 rec +0.192; eta 0.8: rel +0.216 rec +0.306; eta 1: rel +0.252 rec +0.204; eta 1.6: rel +0.285 rec +0.255
