@@ -1,0 +1,29 @@
+PHY-111 shear-thickening medium (PRELIMINARY). n: grid A, kappa=0.5, M=1, full kinetic, no damping term on n. Medium: L_int=-(G/2)|n-psi|^2, nu(s) psi_t = G(n-psi), nu=nu0(1+(s/s_c)^p).
+Drive: rotating-DMI frame, Omega 0->0.8->0 linear, T=100 (slow ramp as PHY-109). Release = first |lag| >= 180 deg; recapture = last odd-180 crossing; gap = Omega_rel - Omega_rec.
+Newtonian rigid-rotor estimate (DERIVED, low-rate limit): drag torque = NORM <u,u> h^3 nu Omega = 0.1595 nu Omega; release when this reaches the max barrier torque ~ F_c = 0.082 -> Omega_rel ~ 0.51/nu.
+
+newt_nu0.3: G=8.0 nu0=0.3 s_c=1.0 p=0.0 done=True t_end=100
+   NO RELEASE; max|lag| 42.9 deg
+   lag at Omega=0.2/0.4/0.6/0.8 (up): 15/19/28/42
+   tilt: max 0.000 at t=93.4 (Omega=0.106); median 0.0000
+   energy: W=1.4043, dHn=+0.0054, Ec=0.0000, D=2.3557; closure W-(dH+D) end -0.9568, max |.| 0.9568 (rel. to max W 1.589)
+
+newt_nu1.0: G=8.0 nu0=1.0 s_c=1.0 p=0.0 done=True t_end=100
+   RELEASE at t=51.6, Omega=0.774 (down-ramp); slips ~2; last slip at t=66.2, Omega=0.541 (down); RECAPTURE Omega=0.541; GAP = 0.234
+   while slipping: knot lab rate |Omk| mean 0.239 (frame 0.658); slip freq Omega-|Omk| range 0.154..0.701
+   lag at Omega=0.2/0.4/0.6/0.8 (up): 26/48/82/161
+   tilt: max 0.000 at t=72.6 (Omega=0.438); median 0.0000
+   energy: W=1.7216, dHn=+0.0004, Ec=0.0000, D=2.0027; closure W-(dH+D) end -0.2815, max |.| 0.2815 (rel. to max W 1.727)
+
+thick_nu0.15_sc0.2_p2: G=8.0 nu0=0.15 s_c=0.2 p=2.0 done=True t_end=100
+   RELEASE at t=52.2, Omega=0.765 (down-ramp); slips ~1; last slip at t=52.2, Omega=0.765 (down); RECAPTURE Omega=0.765; GAP = 0.000
+   lag at Omega=0.2/0.4/0.6/0.8 (up): 14/27/63/151
+   tilt: max 0.000 at t=82.2 (Omega=0.285); median 0.0000
+   energy: W=1.8331, dHn=+0.0063, Ec=0.0000, D=2.2068; closure W-(dH+D) end -0.3801, max |.| 0.3801 (rel. to max W 1.867)
+
+thick_nu0.3_sc0.3_p2: G=8.0 nu0=0.3 s_c=0.3 p=2.0 done=True t_end=100
+   RELEASE at t=51.2, Omega=0.781 (down-ramp); slips ~2; last slip at t=67.6, Omega=0.518 (down); RECAPTURE Omega=0.518; GAP = 0.262
+   while slipping: knot lab rate |Omk| mean 0.285 (frame 0.650); slip freq Omega-|Omk| range 0.063..0.701
+   lag at Omega=0.2/0.4/0.6/0.8 (up): 16/30/67/162
+   tilt: max 0.000 at t=75.0 (Omega=0.400); median 0.0000
+   energy: W=1.5166, dHn=+0.0085, Ec=0.0000, D=1.8173; closure W-(dH+D) end -0.3092, max |.| 0.3092 (rel. to max W 1.534)
