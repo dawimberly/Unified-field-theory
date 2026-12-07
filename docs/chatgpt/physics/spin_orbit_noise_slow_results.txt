@@ -1,0 +1,15 @@
+PHY-87 Sec. 8.3 gap vs rate under rotor Langevin noise kT=0.05 x barrier (grid A, kappa=0.5, eta=0.2) -- PRELIMINARY
+  T=200 noise_A_k0.5_kT0.05_T200_s1.json: release=0.657 recapture=0.483 gap=0.174 slips=51
+  T=200 noise_A_k0.5_kT0.05_T200_s2.json: release=0.675 recapture=0.474 gap=0.201 slips=48
+  T=200 noise_A_k0.5_kT0.05_T200_s3.json: release=0.720 recapture=0.489 gap=0.231 slips=47
+  T=200 noise_A_k0.5_kT0.05_T200_s4.json: release=0.645 recapture=0.444 gap=0.201 slips=49
+rate 0.01500 n=4: release 0.674+-0.033 recapture 0.472+-0.020 gap 0.202+-0.023  (deterministic gap 0.228)  Q min 0.99998
+  T=400 noise_A_k0.5_kT0.05_T400_s1.json: release=0.626 recapture=0.426 gap=0.200 slips=100
+  T=400 noise_A_k0.5_kT0.05_T400_s2.json: release=0.648 recapture=0.414 gap=0.234 slips=97
+  T=400 noise_A_k0.5_kT0.05_T400_s3.json: release=0.652 recapture=0.490 gap=0.162 slips=95
+rate 0.00750 n=3: release 0.642+-0.014 recapture 0.443+-0.041 gap 0.199+-0.036  (deterministic gap 0.257)  Q min 0.99999
+  T=800 noise_A_k0.5_kT0.05_T800_s1.json: release=0.569 recapture=0.416 gap=0.152 slips=200
+  T=800 noise_A_k0.5_kT0.05_T800_s2.json: release=0.571 recapture=0.337 gap=0.234 slips=201
+rate 0.00375 n=2: release 0.570+-0.002 recapture 0.376+-0.056 gap 0.193+-0.058  (deterministic gap 0.199)  Q min 0.99993
+FITTED unweighted linear gap(rate->0) over 3 rates: 0.191 +- 0.002 (residual-scaled, dof=1), slope 0.7 +- 0.2; meaningful only as a trend (1 degree of freedom)
+trend: gaps (fast->slow) 0.202, 0.199, 0.193

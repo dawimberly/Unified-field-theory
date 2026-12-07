@@ -572,3 +572,33 @@ Script [`physics/spin_orbit_noise.py`](physics/spin_orbit_noise.py) (variant of 
   escape should erode a gap. Larger kT (≥ 0.1 barrier) was not run.
 - **Caveats:** rotor-only noise; grid A, η = 0.2, one rate; 4 seeds; no field-level thermal test, no second rate, no
   grid B.
+
+## 8.3 Does thermal escape erode the gap at slow rates? (lean, PRELIMINARY)
+
+Script [`physics/spin_orbit_noise_slow_report.py`](physics/spin_orbit_noise_slow_report.py) (runs from
+`spin_orbit_noise.py`), results [`physics/spin_orbit_noise_slow_results.txt`](physics/spin_orbit_noise_slow_results.txt),
+plot [`physics/spin_orbit_noise_slow.png`](physics/spin_orbit_noise_slow.png). Same noise as Sec. 8.2 (rotor-only
+Langevin, FDT with η = 0.2), kT = 0.05 × the grid-A rigid barrier (ASSUMED), grid A, κ = 0.5. Seeds: 4 at rate 0.015
+(from 8.2), 3 at 0.0075, 2 at 0.00375. Wall time for the new runs: 18 minutes, over the 10–15 minute budget, because the
+slowest runs are long (T = 800, 40,000 steps).
+
+| rate | seeds | release | recapture | gap (mean ± std) | deterministic gap | Q min |
+|---|---|---|---|---|---|---|
+| 0.015 | 4 | 0.674 ± 0.033 | 0.472 ± 0.020 | **0.202 ± 0.023** | 0.228 | 0.99998 |
+| 0.0075 | 3 | 0.642 ± 0.014 | 0.443 ± 0.041 | **0.199 ± 0.036** | 0.257 | 0.99999 |
+| 0.00375 | 2 | 0.570 ± 0.002 | 0.376 ± 0.056 | **0.193 ± 0.058** | 0.199 | 0.99993 |
+
+- **The gap does not trend toward zero under noise.** It is 0.20, 0.20, 0.19 across a 4× rate range. Over the same range
+  the noisy gap sits at 0.88, 0.77 and 0.97 of the deterministic gap, with no monotone shrinking.
+  - Release falls with rate (0.67 → 0.57), as in the deterministic runs.
+  - Recapture falls too (0.47 → 0.38), so the difference stays constant.
+- **Extrapolation (FITTED, a trend only):** linear in rate, unweighted, 3 rates, 1 degree of freedom: gap(0) = 0.19, slope
+  0.7 ± 0.2. The formal error of ±0.002 is not credible (1 degree of freedom, and the per-rate standard errors are
+  0.012, 0.021 and 0.041). A fair uncertainty is about ±0.04 (ASSUMED, the largest per-rate standard error).
+- **Q:** 1.00000 to 0.99993 at every checkpoint, with 95–201 slips per run.
+- **Verdict: preliminary, the gap survives at the slowest rates tested at this kT.** There is no sign of thermally activated
+  erosion over a 4× rate range. The per-rate scatter is large enough (0.02–0.06) that a decline of up to about 0.05 could be
+  hidden, and the n = 2 point is weak.
+- **Caveats:** rotor-only noise; one temperature (0.05 × barrier, so activation is weak: the activation exponent is
+  barrier/kT ≈ 20); grid A; one η; the slowest rate has only 2 seeds. Not run: higher kT, field-level noise, rates below
+  0.00375.
