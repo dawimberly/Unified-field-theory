@@ -1,0 +1,40 @@
+PHY-95 (PRELIMINARY) fermion on hopfion, grid 26^3, h=0.4, box +-5.0 (max 1-n3 on box faces 0.0e+00), Wilson r=1.0 x Gamma7; Clifford check max|{G_i,G_j}-2delta| = 0.0e+00
+knot rms radius R = 2.185 L0 (grid A); localisation: fraction of |psi|^2 inside r<R (box-uniform value 0.0382), participation volume Vp = h^3/sum rho^2 (box volume 1125)
+
+g = 0.5: CONTROL vacuum: lowest |E| = sqrt(min E^2) = 0.50000 (expected g exactly); lowest converged Ritz |E| = 0.50000, frac(r<R) = 0.038, Vp = 1125   [114s]
+   knot, 12 eigenvalues nearest 0 (E, |E|/g, frac in r<R, Vp): +0.4032 (0.806, 0.29, 324); -0.4032 (0.806, 0.30, 324); -0.4646 (0.929, 0.09, 956); -0.4646 (0.929, 0.09, 956); +0.4646 (0.929, 0.09, 956); +0.4646 (0.929, 0.09, 956); +0.4817 (0.963, 0.03, 1103); -0.4817 (0.963, 0.03, 1103)   [239s, max residual of these 6.6e-14]
+   in-gap states (|E| < 0.95 g_edge) among the converged lowest 12: knot 6, control 0; knot lowest |E| = 0.4032 = 0.806 g_edge
+g = 1.0: CONTROL vacuum: lowest |E| = sqrt(min E^2) = 1.00000 (expected g exactly); lowest converged Ritz |E| = 1.00000, frac(r<R) = 0.038, Vp = 1125   [25s]
+   knot, 12 eigenvalues nearest 0 (E, |E|/g, frac in r<R, Vp): +0.4263 (0.426, 0.73, 53); -0.4263 (0.426, 0.76, 53); -0.8231 (0.823, 0.46, 136); -0.8231 (0.823, 0.46, 136); +0.8231 (0.823, 0.47, 132); +0.8231 (0.823, 0.47, 132); +0.9454 (0.945, 0.22, 423); -0.9454 (0.945, 0.22, 423)   [254s, max residual of these 5.9e-14]
+   in-gap states (|E| < 0.95 g_edge) among the converged lowest 12: knot 8, control 0; knot lowest |E| = 0.4263 = 0.426 g_edge
+g = 2.0: CONTROL vacuum: lowest |E| = sqrt(min E^2) = 2.00000 (expected g exactly); lowest converged Ritz |E| = 2.00000, frac(r<R) = 0.038, Vp = 1125   [24s]
+   knot, 12 eigenvalues nearest 0 (E, |E|/g, frac in r<R, Vp): +0.6560 (0.328, 0.94, 15); -0.6560 (0.328, 0.96, 15); -1.3013 (0.651, 0.87, 29); -1.3013 (0.651, 0.87, 29); +1.3013 (0.651, 0.87, 30); +1.3013 (0.651, 0.87, 30); +1.5163 (0.758, 0.76, 43); -1.5164 (0.758, 0.76, 43)   [21s, max residual of these 2.9e-14]
+   in-gap states (|E| < 0.95 g_edge) among the converged lowest 12: knot 12, control 0; knot lowest |E| = 0.6560 = 0.328 g_edge
+g = 3.0: CONTROL vacuum: lowest |E| = sqrt(min E^2) = 3.00000 (expected g exactly); lowest converged Ritz |E| = 3.00000, frac(r<R) = 0.038, Vp = 1125   [23s]
+   knot, 12 eigenvalues nearest 0 (E, |E|/g, frac in r<R, Vp): +1.3465 (0.449, 0.99, 9); -1.3465 (0.449, 0.99, 9); -1.9453 (0.648, 0.96, 16); -1.9453 (0.648, 0.96, 16); +1.9453 (0.648, 0.96, 16); +1.9453 (0.648, 0.96, 16); +2.1647 (0.722, 0.93, 13); -2.1647 (0.722, 0.94, 13)   [15s, max residual of these 4.5e-14]
+   in-gap states (|E| < 0.95 g_edge) among the converged lowest 12: knot 12, control 0; knot lowest |E| = 1.3465 = 0.449 g_edge
+g = 4.0: CONTROL vacuum: lowest |E| = sqrt(min E^2) = 4.00000 (expected g exactly); lowest converged Ritz |E| = 4.00000, frac(r<R) = 0.038, Vp = 1125   [25s]
+   knot, 12 eigenvalues nearest 0 (E, |E|/g, frac in r<R, Vp): +2.1825 (0.546, 1.00, 7); -2.1825 (0.546, 1.00, 7); -2.7223 (0.681, 0.99, 12); -2.7223 (0.681, 0.99, 12); +2.7223 (0.681, 0.99, 11); +2.7223 (0.681, 0.99, 11); +2.9098 (0.727, 0.97, 10); -2.9098 (0.727, 0.98, 10)   [14s, max residual of these 3.1e-14]
+   in-gap states (|E| < 0.95 g_edge) among the converged lowest 12: knot 12, control 0; knot lowest |E| = 2.1825 = 0.546 g_edge
+
+=== resolution check: SUB=3 (17^3, h=0.6, same box +-4.8) ===
+PHY-95 (PRELIMINARY) fermion on hopfion, grid 17^3, h=0.6000000000000001, box +-4.8 (max 1-n3 on box faces 7.5e-04), Wilson r=1.0 x Gamma7; Clifford check max|{G_i,G_j}-2delta| = 0.0e+00
+knot rms radius R = 2.185 L0 (grid A); localisation: fraction of |psi|^2 inside r<R (box-uniform value 0.0413), participation volume Vp = h^3/sum rho^2 (box volume 1061)
+
+g = 0.5: CONTROL vacuum: lowest |E| = sqrt(min E^2) = 0.50000 (expected g exactly); lowest converged Ritz |E| = 0.50000, frac(r<R) = 0.041, Vp = 1061   [50s]
+   knot, 12 eigenvalues nearest 0 (E, |E|/g, frac in r<R, Vp): +0.4066 (0.813, 0.26, 350); -0.4066 (0.813, 0.28, 350); -0.4633 (0.927, 0.09, 914); -0.4633 (0.927, 0.09, 914); +0.4633 (0.927, 0.09, 914); +0.4633 (0.927, 0.09, 914); +0.4804 (0.961, 0.04, 1040); -0.4804 (0.961, 0.04, 1040)   [129s, max residual of these 5.6e-14]
+   in-gap states (|E| < 0.95 g_edge) among the converged lowest 12: knot 6, control 0; knot lowest |E| = 0.4066 = 0.813 g_edge
+g = 1.0: CONTROL vacuum: lowest |E| = sqrt(min E^2) = 1.00000 (expected g exactly); lowest converged Ritz |E| = 1.00000, frac(r<R) = 0.041, Vp = 1061   [46s]
+   knot, 12 eigenvalues nearest 0 (E, |E|/g, frac in r<R, Vp): +0.4899 (0.490, 0.65, 58); -0.4899 (0.490, 0.72, 58); -0.8357 (0.836, 0.40, 148); -0.8357 (0.836, 0.40, 148); +0.8357 (0.836, 0.43, 148); +0.8357 (0.836, 0.43, 148); +0.9480 (0.948, 0.18, 519); -0.9480 (0.948, 0.18, 520)   [77s, max residual of these 3.2e-14]
+   in-gap states (|E| < 0.95 g_edge) among the converged lowest 12: knot 8, control 0; knot lowest |E| = 0.4899 = 0.490 g_edge
+g = 2.0: CONTROL vacuum: lowest |E| = sqrt(min E^2) = 2.00000 (expected g exactly); lowest converged Ritz |E| = 2.00000, frac(r<R) = 0.041, Vp = 1061   [44s]
+   knot, 12 eigenvalues nearest 0 (E, |E|/g, frac in r<R, Vp): -0.8679 (0.434, 0.94, 19); +0.8679 (0.434, 0.86, 19); -1.3869 (0.693, 0.80, 34); -1.3869 (0.693, 0.80, 34); +1.3869 (0.693, 0.81, 34); +1.3869 (0.693, 0.82, 34); +1.5573 (0.779, 0.74, 48); -1.5573 (0.779, 0.72, 48)   [28s, max residual of these 2.1e-14]
+   in-gap states (|E| < 0.95 g_edge) among the converged lowest 12: knot 12, control 0; knot lowest |E| = 0.8679 = 0.434 g_edge
+g = 3.0: CONTROL vacuum: lowest |E| = sqrt(min E^2) = 3.00000 (expected g exactly); lowest converged Ritz |E| = 3.00000, frac(r<R) = 0.041, Vp = 1061   [46s]
+   knot, 12 eigenvalues nearest 0 (E, |E|/g, frac in r<R, Vp): -1.5933 (0.531, 0.98, 12); +1.5933 (0.531, 0.94, 12); -2.0719 (0.691, 0.92, 19); +2.0719 (0.691, 0.92, 19); -2.0719 (0.691, 0.92, 19); +2.0720 (0.691, 0.92, 19); +2.2490 (0.750, 0.87, 24); -2.2492 (0.750, 0.87, 24)   [107s, max residual of these 2.7e-14]
+   in-gap states (|E| < 0.95 g_edge) among the converged lowest 12: knot 12, control 0; knot lowest |E| = 1.5933 = 0.531 g_edge
+g = 4.0: CONTROL vacuum: lowest |E| = sqrt(min E^2) = 4.00000 (expected g exactly); lowest converged Ritz |E| = 4.00000, frac(r<R) = 0.041, Vp = 1061   [46s]
+   knot, 12 eigenvalues nearest 0 (E, |E|/g, frac in r<R, Vp): -2.4386 (0.610, 0.99, 9); +2.4387 (0.610, 0.97, 9); -2.8676 (0.717, 0.96, 14); +2.8676 (0.717, 0.96, 14); -2.8676 (0.717, 0.97, 14); +2.8677 (0.717, 0.96, 14); +3.0326 (0.758, 0.92, 13); -3.0332 (0.758, 0.94, 14)   [18s, max residual of these 2.7e-14]
+   in-gap states (|E| < 0.95 g_edge) among the converged lowest 12: knot 12, control 0; knot lowest |E| = 2.4386 = 0.610 g_edge
+
+=== earlier check (not used for the table): cropped box +-3.2 at h=0.4, g=1: knot levels +-0.4104, 0.7566 (x4), 0.8736; identical from ARPACK-on-H^2 and LOBPCG; that box is too small (1-n3 = 0.14 on its faces) ===
