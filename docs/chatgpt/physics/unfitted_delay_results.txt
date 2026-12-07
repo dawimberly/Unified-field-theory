@@ -1,0 +1,12 @@
+PHY-89 unfitted delay map (unfitted_delay.py). Inputs: CODATA 2022 (NIST allascii, fetched 2026-12-06), committed PHY-87 files.
+model constants from files: knot E (grid B) = 1.2025 (Sutcliffe units), phase-pinned barrier B/C = {'B': 0.15468777504479836, 'C': 0.16090464363490176}, ratio = 0.129/0.134 of knot energy, rms size R = 2.1854 L0 (grid A)
+t0 = L0/c; delay-law fits to the committed delays at T = [80.0, 120.0, 160.0, 240.0, 400.0, 800.0]:
+  threshold low (1.15): beta = 0.327 (file 0.326 +- 0.028), B = 5.812 (FITTED to model delays; D = B r^-beta in code time)
+  threshold mid (1.175): beta = 0.258 (file 0.258 +- 0.024), B = 7.099 (FITTED to model delays; D = B r^-beta in code time)
+  threshold high (1.2): beta = 0.171 (file 0.171 +- 0.02), B = 9.267 (FITTED to model delays; D = B r^-beta in code time)
+Bohr radius a0: L0 = 5.2918e-11 m -> t0 = 0.17651 as; D(200 as) / D(600 as) / Delta D (as), mid threshold: 5.795 / 7.694 / 1.899; low-end 3.075, high-end 0.9304 (beta 0.33..0.17); in-range check T_model(200 as)=1133, T_model(600 as)=3399 (fit covers 80-800)
+reduced Compton wavelength: L0 = 3.8616e-13 m -> t0 = 0.0012881 as; D(200 as) / D(600 as) / Delta D (as), mid threshold: 0.1505 / 0.1999 / 0.04935; low-end 0.1119, high-end 0.01573 (beta 0.33..0.17); in-range check T_model(200 as)=1.553e+05, T_model(600 as)=4.658e+05 (fit covers 80-800)
+classical electron radius r_e: L0 = 2.8179e-15 m -> t0 = 9.3996e-06 as; D(200 as) / D(600 as) / Delta D (as), mid threshold: 0.003911 / 0.005193 / 0.001282; low-end 0.004074, high-end 0.0002661 (beta 0.33..0.17); in-range check T_model(200 as)=2.128e+07, T_model(600 as)=6.383e+07 (fit covers 80-800)
+If the knot rest energy is set to m_e c^2 (ASSUMED, a further choice) the pinned barrier is the committed barrier/knot-energy ratio times it: 65.7 keV (independent of L0; ratio B-grid, not converged)
+post-hoc (after derivation, NOT a prediction): D(200 as) = 0.35 as would need t0 = 0.004016 as, L0 = c t0 = 1.204e-12 m = 0.023 a0
+post-hoc (after derivation, NOT a prediction): D(200 as) = 0.9 as would need t0 = 0.01434 as, L0 = c t0 = 4.300e-12 m = 0.081 a0
