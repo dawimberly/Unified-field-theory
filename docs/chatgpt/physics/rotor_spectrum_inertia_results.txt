@@ -1,0 +1,45 @@
+== grid A, kappa=0.5
+inertia tensor, Lorentz-invariant kinetic term (KS 5.1), Sutcliffe units (E_unit * L_unit^2 with c = 1), rows/cols Sx Sy Sz Iz:
+[[ 1.152  0.    -0.     0.   ]
+ [ 0.     1.152  0.    -0.   ]
+ [-0.     0.     0.703 -0.702]
+ [ 0.    -0.    -0.702  0.712]]
+mixed Sz+Iz generator (should annihilate the knot): T-norm^2 of (Sz+Iz) = 0.01045  vs Sz,Sz 0.7026  -> relative 0.015
+PHY-87-style kinetic (mass density 1, no quartic), same indexing:
+[[ 0.393  0.    -0.    -0.   ]
+ [ 0.     0.393  0.    -0.   ]
+ [-0.     0.     0.323 -0.316]
+ [-0.    -0.    -0.316  0.319]]
+  a = (Ixx+Iyy)/2 = 1.1516, b = Izz = 0.7026, Ixx/Iyy = 1.0000, max|offdiag among xyz|/a = 4.95e-17
+  kappa=0 control: Ixx=0.9626 Iyy=0.9626 Izz=0.5468 (Iz,Iz)=0.5610  (KS Table 2, lambda=1, rational-map ansatz: a*=418.8, b*=369.7 in unnormalised integral units; ours x 1/(2 NORM) = Ixx/(2NORM) = 215.0, Izz: 122.1)
+DMI tensor M_jl = eps_ijk int n_i d_l n_k (unnormalised):
+[[-41.06   -0.011  -0.   ]
+ [  0.011 -41.06   -0.   ]
+ [  0.      0.     -4.018]]
+  V(R) = kappa*NORM*sum_jl R_jl M_jl; check R=1: -0.09643 (trace-weighted V); expected E_DMI = -0.0964 (A)
+  V(Rx(+90)) - V(1) = +0.05046   (lattice rot90 tilt energy: +0.05046 (A) / +0.05657 (C) at 90 deg, +0.10093 / +0.11313 at 180 deg)
+  V(Rx(-90)) - V(1) = +0.05046   (lattice rot90 tilt energy: +0.05046 (A) / +0.05657 (C) at 90 deg, +0.10093 / +0.11313 at 180 deg)
+  V(Rx(180)) - V(1) = +0.10093   (lattice rot90 tilt energy: +0.05046 (A) / +0.05657 (C) at 90 deg, +0.10093 / +0.11313 at 180 deg)
+  V(Rz(b)) - V(1) at b=180: +0.18386  (PHY-87 rigid barrier 2A = 0.1839 (A) for the internal phase slip)
+== grid C, kappa=0.5
+inertia tensor, Lorentz-invariant kinetic term (KS 5.1), Sutcliffe units (E_unit * L_unit^2 with c = 1), rows/cols Sx Sy Sz Iz:
+[[ 1.293  0.    -0.    -0.   ]
+ [ 0.     1.293  0.    -0.   ]
+ [-0.     0.     0.78  -0.773]
+ [-0.    -0.    -0.773  0.778]]
+mixed Sz+Iz generator (should annihilate the knot): T-norm^2 of (Sz+Iz) = 0.01124  vs Sz,Sz 0.7798  -> relative 0.014
+PHY-87-style kinetic (mass density 1, no quartic), same indexing:
+[[ 0.44   0.    -0.     0.   ]
+ [ 0.     0.44   0.     0.   ]
+ [-0.     0.     0.355 -0.346]
+ [ 0.     0.    -0.346  0.347]]
+  a = (Ixx+Iyy)/2 = 1.2927, b = Izz = 0.7798, Ixx/Iyy = 1.0000, max|offdiag among xyz|/a = 4.00e-18
+DMI tensor M_jl = eps_ijk int n_i d_l n_k (unnormalised):
+[[-45.068  -0.01   -0.   ]
+ [  0.01  -45.068  -0.   ]
+ [ -0.      0.     -5.463]]
+  V(R) = kappa*NORM*sum_jl R_jl M_jl; check R=1: -0.10702 (trace-weighted V); expected E_DMI = -0.0964 (A)
+  V(Rx(+90)) - V(1) = +0.05657   (lattice rot90 tilt energy: +0.05046 (A) / +0.05657 (C) at 90 deg, +0.10093 / +0.11313 at 180 deg)
+  V(Rx(-90)) - V(1) = +0.05657   (lattice rot90 tilt energy: +0.05046 (A) / +0.05657 (C) at 90 deg, +0.10093 / +0.11313 at 180 deg)
+  V(Rx(180)) - V(1) = +0.11313   (lattice rot90 tilt energy: +0.05046 (A) / +0.05657 (C) at 90 deg, +0.10093 / +0.11313 at 180 deg)
+  V(Rz(b)) - V(1) at b=180: +0.20181  (PHY-87 rigid barrier 2A = 0.1839 (A) for the internal phase slip)

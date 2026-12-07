@@ -1,0 +1,38 @@
+PHY-100 rotor spectrum (PRELIMINARY). Units: Sutcliffe energy/length units, c=1; hbar_t is a free parameter (scanned).
+Validation of the Wigner-D matrix elements:
+  brute (1, -1, -1)->(1, -1, 1): dense -0.178984+0.193706j vs Fourier -0.178984+0.193706j
+  brute-force check worst |dense - Fourier| = 9.62e-16; norm of one D function = 1.000000; Hermitian V: 1.1e-16
+
+== grid A: a=1.1516, b=0.7026; P_perp=-0.04597, P_zz=-0.00450 (V = P_perp (R_xx+R_yy) + P_zz R_zz; V(1)=-0.09643)
+hbar=0.15  E0(odd)=-0.0449 E0(even)=-0.0450 split=+0.0000  gap_odd=0.0283 gap_even=0.0288  odd GS deg=1  J-weights(odd GS)={0.5: 0.6797, 1.5: 0.2958, 2.5: 0.0239, 3.5: 0.0006}  <J(J+1)>=1.838  even GS J0 weight=0.3108
+hbar=0.25  E0(odd)=-0.0175 E0(even)=-0.0216 split=+0.0040  gap_odd=0.0351 gap_even=0.0539  odd GS deg=1  J-weights(odd GS)={0.5: 0.9172, 1.5: 0.0817, 2.5: 0.0011}  <J(J+1)>=1.004  even GS J0 weight=0.7127
+hbar=0.35  E0(odd)=+0.0108 E0(even)=-0.0108 split=+0.0216  gap_odd=0.0351 gap_even=0.0984  odd GS deg=1  J-weights(odd GS)={0.5: 0.9752, 1.5: 0.0247, 2.5: 0.0001}  <J(J+1)>=0.825  even GS J0 weight=0.9177
+hbar=0.50  E0(odd)=+0.0639 E0(even)=-0.0051 split=+0.0690  gap_odd=0.0345 gap_even=0.2088  odd GS deg=1  J-weights(odd GS)={0.5: 0.9937, 1.5: 0.0063}  <J(J+1)>=0.769  even GS J0 weight=0.9814
+hbar=0.70  E0(odd)=+0.1600 E0(even)=-0.0026 split=+0.1626  gap_odd=0.0341 gap_even=0.4202  odd GS deg=1  J-weights(odd GS)={0.5: 0.9983, 1.5: 0.0017}  <J(J+1)>=0.755  even GS J0 weight=0.9953
+hbar=1.00  E0(odd)=+0.3622 E0(even)=-0.0012 split=+0.3634  gap_odd=0.0339 gap_even=0.8655  odd GS deg=1  J-weights(odd GS)={0.5: 0.9996, 1.5: 0.0004}  <J(J+1)>=0.751  even GS J0 weight=0.9989
+hbar=1.50  E0(odd)=+0.8563 E0(even)=-0.0006 split=+0.8568  gap_odd=0.0337 gap_even=1.9525  odd GS deg=1  J-weights(odd GS)={0.5: 0.9999, 1.5: 0.0001}  <J(J+1)>=0.750  even GS J0 weight=0.9998
+hbar=2.00  E0(odd)=+1.5477 E0(even)=-0.0003 split=+1.5480  gap_odd=0.0337 gap_even=3.4727  odd GS deg=1  J-weights(odd GS)={0.5: 1.0}  <J(J+1)>=0.750  even GS J0 weight=0.9999
+hbar=3.00  E0(odd)=+3.5227 E0(even)=-0.0001 split=+3.5229  gap_odd=0.0337 gap_even=7.8148  odd GS deg=1  J-weights(odd GS)={0.5: 1.0}  <J(J+1)>=0.750  even GS J0 weight=1.0000
+  convergence hbar=0.25: Jmax 13/2 vs 21/2: E0(odd) -0.01751 vs -0.01751; w(J=1/2) 0.9172 vs 0.9172
+  convergence hbar=1.0: Jmax 13/2 vs 21/2: E0(odd) +0.36216 vs +0.36216; w(J=1/2) 0.9996 vs 0.9996
+
+== grid C: a=1.2927, b=0.7798; P_perp=-0.05045, P_zz=-0.00612 (V = P_perp (R_xx+R_yy) + P_zz R_zz; V(1)=-0.10702)
+hbar=0.15  E0(odd)=-0.0549 E0(even)=-0.0549 split=+0.0000  gap_odd=0.0288 gap_even=0.0290  odd GS deg=1  J-weights(odd GS)={0.5: 0.6136, 1.5: 0.3461, 2.5: 0.0388, 3.5: 0.0015}  <J(J+1)>=2.121  even GS J0 weight=0.2582
+hbar=0.25  E0(odd)=-0.0269 E0(even)=-0.0290 split=+0.0021  gap_odd=0.0388 gap_even=0.0506  odd GS deg=1  J-weights(odd GS)={0.5: 0.8826, 1.5: 0.115, 2.5: 0.0023}  <J(J+1)>=1.114  even GS J0 weight=0.6135
+hbar=0.35  E0(odd)=+0.0003 E0(even)=-0.0149 split=+0.0152  gap_odd=0.0394 gap_even=0.0886  odd GS deg=1  J-weights(odd GS)={0.5: 0.9629, 1.5: 0.0369, 2.5: 0.0002}  <J(J+1)>=0.862  even GS J0 weight=0.8725
+hbar=0.50  E0(odd)=+0.0490 E0(even)=-0.0070 split=+0.0560  gap_odd=0.0388 gap_even=0.1840  odd GS deg=1  J-weights(odd GS)={0.5: 0.9905, 1.5: 0.0095}  <J(J+1)>=0.779  even GS J0 weight=0.9711
+hbar=0.70  E0(odd)=+0.1357 E0(even)=-0.0035 split=+0.1392  gap_odd=0.0383 gap_even=0.3724  odd GS deg=1  J-weights(odd GS)={0.5: 0.9975, 1.5: 0.0025}  <J(J+1)>=0.758  even GS J0 weight=0.9929
+hbar=1.00  E0(odd)=+0.3171 E0(even)=-0.0017 split=+0.3188  gap_odd=0.0380 gap_even=0.7700  odd GS deg=1  J-weights(odd GS)={0.5: 0.9994, 1.5: 0.0006}  <J(J+1)>=0.752  even GS J0 weight=0.9983
+hbar=1.50  E0(odd)=+0.7597 E0(even)=-0.0007 split=+0.7604  gap_odd=0.0379 gap_even=1.7389  odd GS deg=1  J-weights(odd GS)={0.5: 0.9999, 1.5: 0.0001}  <J(J+1)>=0.750  even GS J0 weight=0.9997
+hbar=2.00  E0(odd)=+1.3788 E0(even)=-0.0004 split=+1.3793  gap_odd=0.0378 gap_even=3.0934  odd GS deg=1  J-weights(odd GS)={0.5: 1.0}  <J(J+1)>=0.750  even GS J0 weight=0.9999
+hbar=3.00  E0(odd)=+3.1474 E0(even)=-0.0002 split=+3.1476  gap_odd=0.0377 gap_even=6.9619  odd GS deg=1  J-weights(odd GS)={0.5: 1.0}  <J(J+1)>=0.750  even GS J0 weight=1.0000
+  convergence hbar=0.25: Jmax 13/2 vs 21/2: E0(odd) -0.02692 vs -0.02692; w(J=1/2) 0.8826 vs 0.8826
+  convergence hbar=1.0: Jmax 13/2 vs 21/2: E0(odd) +0.31707 vs +0.31707; w(J=1/2) 0.9994 vs 0.9994
+
+== contrast: PHY-87-style kinetic term (no quartic), grid C: a=0.4397, b=0.3554
+hbar=0.25  split=+0.0274 gap_odd=0.0396  w(J=1/2)=0.9771  w(3/2)=0.0228
+hbar=0.50  split=+0.1956 gap_odd=0.0383  w(J=1/2)=0.9984  w(3/2)=0.0016
+hbar=1.00  split=+0.8849 gap_odd=0.0379  w(J=1/2)=0.9999  w(3/2)=0.0001
+hbar=2.00  split=+3.6455 gap_odd=0.0377  w(J=1/2)=1.0000  w(3/2)=0.0000
+
+== conserved q = m - k of lowest levels, grid C (python rotor_spectrum_solve.ground_q): hbar=0.25 odd E=[-0.0269,0.0119,0.0119,0.0375] q=[0,+0.74,-0.74,0]; hbar=1.0 odd E=[0.3171,0.3551,0.3551,0.3844] q=[0,-0.14,+0.14,0] (ground state has q=0 in both sectors)
