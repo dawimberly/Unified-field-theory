@@ -1,0 +1,79 @@
+PHY-116 stage 1 results (PRELIMINARY). OOMMF 2.1a0 (conda-forge) boxsi, Oxs_CGEvolve energy minimization, stopping mxHxm=1 A/m; exchange + Oxs_DMI_T (bulk) + Oxs_Demag + Zeeman. Free surfaces. Raw data in /workspace/uft-work/runs/phy116/.
+Q = masked Whitehead integral (FD gradients, zero-padded FFT Coulomb gauge); NOT quantized for these textures (see note).
+
+== Coarse scan, 40x40x18 cells (8 x 8 x 10 nm), box 320x320x180 nm; bg=pol (uniform +z init) or con (Zheng conical init); f1 = mirrored tube twist
+s1_B100_pol_f0 wall 118 Qinit -0.68 Qfin -1.038/-0.927 mzmin_ring -0.99 Rring 108 mzmean 0.29 col_mid 0.91
+s1_B100_pol_f1 wall 53 Qinit 0.68 Qfin 0.584/0.479 mzmin_ring -1.00 Rring 109 mzmean 0.29 col_mid 1.00
+s1_B100_con_f0 wall 45 Qinit -0.60 Qfin -0.188/-0.230 mzmin_ring -1.00 Rring 110 mzmean 0.29 col_mid 0.79
+s1_B100_con_f1 wall 76 Qinit 0.60 Qfin -0.577/-0.540 mzmin_ring -0.99 Rring 107 mzmean 0.30 col_mid -0.76
+s1_B150_pol_f0 wall 13 Qinit -0.68 Qfin -0.084/-0.081 mzmin_ring -0.01 Rring 108 mzmean 0.46 col_mid -0.93
+s1_B150_pol_f1 wall 13 Qinit 0.68 Qfin 0.491/0.469 mzmin_ring -1.00 Rring 105 mzmean 0.44 col_mid 1.00
+s1_B150_con_f0 wall 62 Qinit -0.61 Qfin 0.117/0.068 mzmin_ring -0.97 Rring 106 mzmean 0.45 col_mid -0.23
+s1_B150_con_f1 wall 51 Qinit 0.61 Qfin 0.032/0.030 mzmin_ring -1.00 Rring 106 mzmean 0.42 col_mid -0.32
+s1_B200_pol_f0 wall 13 Qinit -0.68 Qfin -0.010/-0.014 mzmin_ring 0.14 Rring 107 mzmean 0.58 col_mid -0.92
+s1_B200_pol_f1 wall 16 Qinit 0.68 Qfin 0.431/0.426 mzmin_ring -0.99 Rring 100 mzmean 0.56 col_mid 1.00
+s1_B200_con_f0 wall 30 Qinit -0.62 Qfin 0.098/0.083 mzmin_ring -0.98 Rring 106 mzmean 0.58 col_mid 0.22
+s1_B200_con_f1 wall 50 Qinit 0.61 Qfin 0.154/0.124 mzmin_ring -0.98 Rring 108 mzmean 0.58 col_mid 0.39
+
+== Fine, 64x64x36 cells (5 x 5 x 5 nm), same box, pol init, f1
+s2_B200_f1_64 wall 111 Qinit 0.89 Qfin 0.427/0.398 Rring 106 mzmean 0.54 col [0.992, 0.987, -0.616, -0.964, -0.893, 0.959, 0.993, 0.744, -0.949, -0.948, 0.783, 0.992]
+s2_B150_f1_64 wall 127 Qinit 0.89 Qfin 0.372/0.301 Rring 108 mzmean 0.42 col [0.989, 0.985, -0.609, -0.971, -0.919, 0.946, 0.99, 0.7, -0.962, -0.955, 0.797, 0.989]
+s2_B200_f1_64_dmg wall 189 Qinit 0.89 Qfin 0.329/0.318 Rring 101 mzmean 0.57 col [0.993, 0.994, 0.856, -0.931, -0.974, -0.899, 0.954, 0.996, 0.963, -0.888, -0.977, -0.958]
+s2_B100_f1_64 wall 246 Qinit 0.89 Qfin 0.327/0.172 Rring 109 mzmean 0.29 col [0.985, 0.982, -0.608, -0.976, -0.931, 0.939, 0.987, 0.696, -0.969, -0.961, 0.799, 0.987]
+
+== Ring + skyrmion string(s), STR=1 (axis) / 3 (at r=LD), STRH chosen by survival at coarse grid
+s3_B200_str1_h1_40 wall 15 Qinit -0.20 Qfin -0.342 Rring 97 mzmean 0.54 col [-0.901, -0.957, -0.939, -0.918, -0.921, -0.918, -0.925, -0.953, -0.942]
+s3_B200_str1_h-1_40 wall 13 Qinit -0.20 Qfin 0.096 Rring 109 mzmean 0.58 col [0.987, 0.948, -0.807, -0.951, -0.974, -0.967, -0.913, -0.382, 0.987]
+s4_B200_str1_64 wall 67 Qinit -0.26 Qfin -0.436 Rring 104 mzmean 0.54 col [-0.947, -0.978, -0.986, -0.986, -0.974, -0.951, -0.94, -0.959, -0.979, -0.987, -0.985, -0.971]
+s4_B150_str1_64 wall 115 Qinit -0.26 Qfin -0.434 Rring 107 mzmean 0.42 col [-0.958, -0.984, -0.991, -0.989, -0.98, -0.962, -0.953, -0.968, -0.984, -0.991, -0.989, -0.978]
+s4_B200_str3_64 wall 407 Qinit -2.11 Qfin -2.590 Rring 104 mzmean 0.53 col [0.266, 0.338, 0.541, 0.711, 0.814, 0.866, 0.884, 0.869, 0.806, 0.688, 0.518, 0.352]
+
+== Post-analysis (ring radius at mid-plane searched at rho>=40 nm; closure = all 36 azimuthal sectors have mz<0)
+{"run": "s2_B100_f1_64", "B_mT": 100.0, "Q_final": 0.3272816127278599, "Q_init": 0.889683226257593, "ring_R_mid_nm": 117.5, "ring_closed_mid": true, "worst_sector_mz": -0.30546247959136963, "ring_rev_z_extent_nm": 160.00000000000003, "top_surface_rev_frac": 0.2050163576881134, "bottom_surface_rev_frac": 0.2050163576881134, "axis_reversed_cells": 16, "mz_mean": 0.2914670428660135}
+{"run": "s2_B150_f1_64", "B_mT": 150.0, "Q_final": 0.37180665309187994, "Q_init": 0.889683226257593, "ring_R_mid_nm": 117.5, "ring_closed_mid": true, "worst_sector_mz": -0.6871039271354675, "ring_rev_z_extent_nm": 70.00000000000001, "top_surface_rev_frac": 0.018538713195201745, "bottom_surface_rev_frac": 0.018538713195201745, "axis_reversed_cells": 16, "mz_mean": 0.42053038051775754}
+{"run": "s2_B200_f1_64", "B_mT": 200.0, "Q_final": 0.42708654005037505, "Q_init": 0.889683226257593, "ring_R_mid_nm": 97.5, "ring_closed_mid": true, "worst_sector_mz": -0.9649195075035095, "ring_rev_z_extent_nm": 60.000000000000014, "top_surface_rev_frac": 0.0, "bottom_surface_rev_frac": 0.0, "axis_reversed_cells": 16, "mz_mean": 0.5413534271628143}
+{"run": "s2_B200_f1_64_dmg", "B_mT": 200.0, "Q_final": 0.3287358225472541, "Q_init": 0.889683226257593, "ring_R_mid_nm": 102.5, "ring_closed_mid": true, "worst_sector_mz": -0.6909108757972717, "ring_rev_z_extent_nm": 75.00000000000001, "top_surface_rev_frac": 0.009696969696969697, "bottom_surface_rev_frac": 0.0, "axis_reversed_cells": 20, "mz_mean": 0.5728459138480952}
+[
+ {
+  "run": "s4_B150_str1_64",
+  "B_mT": 150.0,
+  "Q_final": -0.4341715599885736,
+  "Q_init": -0.26368918950538683,
+  "ring_R_mid_nm": 97.5,
+  "ring_closed_mid": true,
+  "worst_sector_mz": -0.9596808552742004,
+  "ring_rev_z_extent_nm": 110.00000000000001,
+  "top_surface_rev_frac": 0.20801033591731266,
+  "bottom_surface_rev_frac": 0.20801033591731266,
+  "axis_reversed_cells": 36,
+  "mz_mean": 0.4244098839699192
+ },
+ {
+  "run": "s4_B200_str1_64",
+  "B_mT": 200.0,
+  "Q_final": -0.4364549956588087,
+  "Q_init": -0.26368918950538683,
+  "ring_R_mid_nm": 97.5,
+  "ring_closed_mid": true,
+  "worst_sector_mz": -0.9649903774261475,
+  "ring_rev_z_extent_nm": 60.000000000000014,
+  "top_surface_rev_frac": 0.021963824289405683,
+  "bottom_surface_rev_frac": 0.021963824289405683,
+  "axis_reversed_cells": 36,
+  "mz_mean": 0.5405744754598586
+ },
+ {
+  "run": "s4_B200_str3_64",
+  "B_mT": 200.0,
+  "Q_final": -2.590063886983436,
+  "Q_init": -2.1105229108442964,
+  "ring_R_mid_nm": 112.5,
+  "ring_closed_mid": false,
+  "worst_sector_mz": 0.14272844791412354,
+  "ring_rev_z_extent_nm": 180.00000000000003,
+  "top_surface_rev_frac": 0.0952247191011236,
+  "bottom_surface_rev_frac": 0.0952247191011236,
+  "axis_reversed_cells": 0,
+  "mz_mean": 0.5262615519891286
+ }
+]
