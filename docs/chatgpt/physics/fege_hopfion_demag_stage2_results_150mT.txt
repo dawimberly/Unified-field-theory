@@ -1,0 +1,27 @@
+
+d150_rot: B = 150 mT, kick rot, alpha_sim 0.005, T = 2.50 ns, dt_snap 10 ps, ring R0 98 nm, rk tol default, wall 699 s
+  first 0.20 ns (kick transient) dropped before FFT (ASSUMED analysis choice)
+  frequency resolution ~ 1/T = 0.40 GHz (Hann main lobe ~2/T)
+  mz_ring   rms 2.09e-03: +2.23 GHz (rel 1.00, abs 9.64e-02), +3.32 GHz (rel 0.65, abs 6.25e-02), +8.59 GHz (rel 0.44, abs 4.26e-02)
+  mz_string rms 6.04e-03: +8.64 GHz (rel 1.00, abs 3.19e-01), +4.62 GHz (rel 0.64, abs 2.05e-01), +10.22 GHz (rel 0.46, abs 1.48e-01)
+  Rring     rms 9.52e-11: +8.48 GHz (rel 1.00, abs 4.04e-09), +2.23 GHz (rel 0.74, abs 2.99e-09), +11.96 GHz (rel 0.68, abs 2.75e-09)
+  mphi_ring rms 2.03e-03: +8.59 GHz (rel 1.00, abs 8.59e-02), +12.07 GHz (rel 0.68, abs 5.80e-02), +1.14 GHz (rel 0.65, abs 5.55e-02)
+  M+        rms 3.34e-09: +8.32 GHz (rel 1.00, abs 1.08e-07), +2.45 GHz (rel 0.99, abs 1.07e-07), +1.20 GHz (rel 0.85, abs 9.15e-08), +0.49 GHz (rel 0.82, abs 8.88e-08), +12.88 GHz (rel 0.76, abs 8.21e-08), +10.98 GHz (rel 0.64, abs 6.94e-08)
+
+d150_oop: B = 150 mT, kick oop, alpha_sim 0.005, T = 2.50 ns, dt_snap 10 ps, ring R0 98 nm, rk tol default, wall 810 s
+  first 0.20 ns (kick transient) dropped before FFT (ASSUMED analysis choice)
+  frequency resolution ~ 1/T = 0.40 GHz (Hann main lobe ~2/T)
+  mz_ring   rms 2.82e-04: +2.23 GHz (rel 1.00, abs 1.39e-02), +3.26 GHz (rel 0.57, abs 7.85e-03), +8.59 GHz (rel 0.43, abs 6.03e-03)
+  mz_string rms 8.20e-04: +8.64 GHz (rel 1.00, abs 4.35e-02), +4.62 GHz (rel 0.69, abs 2.99e-02), +10.22 GHz (rel 0.48, abs 2.10e-02)
+  Rring     rms 1.28e-11: +8.48 GHz (rel 1.00, abs 5.90e-10), +2.23 GHz (rel 0.67, abs 3.97e-10), +12.01 GHz (rel 0.61, abs 3.57e-10)
+  mphi_ring rms 2.71e-04: +8.59 GHz (rel 1.00, abs 1.25e-02), +12.07 GHz (rel 0.57, abs 7.12e-03), +1.14 GHz (rel 0.53, abs 6.61e-03)
+  M+        rms 1.11e-09: +7.01 GHz (rel 1.00, abs 2.80e-08), +8.04 GHz (rel 0.91, abs 2.55e-08), +10.65 GHz (rel 0.87, abs 2.44e-08), +3.53 GHz (rel 0.72, abs 2.02e-08), -9.95 GHz (rel 0.70, abs 1.96e-08), -11.58 GHz (rel 0.67, abs 1.88e-08)
+
+d150_ip: B = 150 mT, kick ip, alpha_sim 0.005, T = 1.50 ns, dt_snap 10 ps, ring R0 98 nm, rk tol default, wall 334 s
+  first 0.20 ns (kick transient) dropped before FFT (ASSUMED analysis choice)
+  frequency resolution ~ 1/T = 0.67 GHz (Hann main lobe ~2/T)
+  mz_ring   rms 1.19e-04: +0.77 GHz (rel 1.00, abs 3.21e-03), +4.13 GHz (rel 0.33, abs 1.07e-03), +2.40 GHz (rel 0.26, abs 8.38e-04)
+  mz_string rms 1.87e-04: +0.96 GHz (rel 1.00, abs 5.03e-03), +3.75 GHz (rel 0.92, abs 4.63e-03), +10.96 GHz (rel 0.45, abs 2.28e-03)
+  Rring     rms 3.16e-12: +0.87 GHz (rel 1.00, abs 1.33e-10), +11.63 GHz (rel 0.33, abs 4.41e-11), +12.98 GHz (rel 0.30, abs 4.05e-11)
+  mphi_ring rms 6.25e-05: +0.96 GHz (rel 1.00, abs 2.01e-03), +4.62 GHz (rel 0.44, abs 8.84e-04), +10.87 GHz (rel 0.41, abs 8.13e-04)
+  M+        rms 8.71e-04: -11.54 GHz (rel 1.00, abs 2.44e-02), +9.33 GHz (rel 0.84, abs 2.06e-02), +6.83 GHz (rel 0.79, abs 1.94e-02), +12.60 GHz (rel 0.73, abs 1.78e-02), +11.83 GHz (rel 0.72, abs 1.75e-02), +14.52 GHz (rel 0.69, abs 1.68e-02)

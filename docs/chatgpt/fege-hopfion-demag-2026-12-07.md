@@ -90,7 +90,15 @@ Figures: `physics/fege_hopfion_demag_isolated.png` (isolated-ring runs) and `phy
 
 ## Stage 2: breathing lines of ring + skyrmion string (PRELIMINARY)
 
-**Status:** 200 mT is complete (rotor, out-of-plane pulse, in-plane tilt, time-step check). 150 mT results are in the subsection below.
+**Status:** both fields are complete: rotor, out-of-plane pulse and in-plane tilt at 150 and 200 mT, plus a time-step check at 200 mT.
+
+**Verdict (PRELIMINARY):**
+- A FeGe hopfion ring around a skyrmion string, in a 180-nm free-surface block with demag, has a **ring breathing line at ≈ 2.0–2.2 GHz** that is nearly field-independent between 150 and 200 mT. Only out-of-plane excitation (the rotor kick or an out-of-plane field pulse) drives it.
+- A second ring-weighted line at ≈ 3.1–3.3 GHz forms a **B1/B2-like pair** with spacing ≈ 1.1 GHz. It is clear at 150 mT (relative amplitude 0.6) and weak at 200 mT (a shoulder). Its mode map mixes ring and string, and part of it follows the square box, so it is not established as an intrinsic split (UNVERIFIED).
+- The string has its own lines:
+  - S1 = 4.62 GHz at 150 mT and 6.2 GHz at 200 mT. The ratio 0.75 equals the field ratio, so S1 is field-linear (FITTED from two points only).
+  - S2 ≈ 8.4–8.6 GHz, nearly field-independent.
+- Caveat on the object itself: the ring is confinement-assisted. In a 400-nm footprint it unwinds at this grid.
 
 ### Footprint check: 400 nm (negative result)
 - I relaxed ring + 1 string in a 400 × 400 × 180 nm block (80×80×36 cells, 5 nm) at 150 and 200 mT, starting from the same ansatz.
@@ -130,7 +138,7 @@ Figures: `physics/fege_hopfion_demag_isolated.png` (isolated-ring runs) and `phy
 - **Selection rule (DERIVED from symmetry, confirmed numerically):**
   - The rotor and out-of-plane kicks leave M+ at about 1e-9, numerical zero; they excite only axisymmetric (m=0 and box-C4) modes.
   - The in-plane tilt produces M+ about 1e-3, with in-plane lines at +6.15, +9.6 and +12.3 GHz (Larmor sense) and −8.6 GHz (anti-Larmor).
-  - The ring's 2.2-GHz line appears in the in-plane run at about 1/30 of its rotor-kick amplitude, about 1/12 per unit kick angle. That is second-order or box-symmetry leakage.
+  - The ring's 2.2-GHz line appears in the in-plane run at 1/17 of its rotor-kick amplitude (FFT normalized by sample count), about 1/7 per unit kick angle. That is second-order or box-symmetry leakage.
   - So the ring breathing line needs **out-of-plane rf**.
 - **Linewidth / Q (ASSUMED Q ≈ 1/(2α), linewidth ≈ 2αf):**
   - at 2.0 GHz: α = 0.003 → Q ≈ 170, linewidth ≈ 12 MHz; α = 0.066 → Q ≈ 7.6, linewidth ≈ 0.26 GHz;
@@ -141,11 +149,48 @@ Figures: `physics/fege_hopfion_demag_isolated.png` (isolated-ring runs) and `phy
   - The bare Larmor scale is γB/2π = 5.60 GHz at 200 mT. R1 ≈ 2.0 GHz is about 0.36 of that and about 0.43 of the 2D-proxy value. Demag lowers the internal field (canted background, mean mz ≈ 0.54), and the 3D ring is a different object.
   - PHY-115 pinned toy slab (40 mT): 2.62 / 3.11 GHz. The realistic R1 sits about 0.6 GHz lower, and its satellites are about 1 GHz either side.
 
+### Lines at 150 mT (same box and grid; rotor and out-of-plane pulse agree to within 0.06 GHz)
+
+| line | f (GHz) | mode map (`physics/fege_hopfion_demag_modemap_150mT_rot.png`) | id |
+|---|---|---|---|
+| R0 | ≈ 1.1 (1.14 in the azimuthal-m signal) | ring outer edge, four lobes to the box | ring–box hybrid (UNVERIFIED) |
+| R1 | **2.23** | ring edges, box-modulated (the ring is squarish at 150 mT) | **ring breathing** |
+| R2 | **3.26–3.32** (relative 0.57–0.65 in ring mz) | ring plus inner annulus plus string | ring–string hybrid: the B2-like partner, Δf ≈ 1.06 GHz |
+| S1 | 4.62 | string wall only | string breathing (6.2 GHz at 200 mT) |
+| S2 | 8.6 | string (dominant) | second string mode |
+
+- **In-plane tilt (150 mT):**
+  - M+ about 9e-4, versus about 1e-9 for the rotor and out-of-plane kicks.
+  - In-plane lines at +6.8, +9.3, +11.8 and +12.6 GHz (Larmor sense) and −11.5 GHz (anti-Larmor).
+  - R1 at 2.2–2.4 GHz appears at only 1/65 of its rotor amplitude (normalized), about 1/26 per unit angle.
+  - Selection rule confirmed at both fields.
+- **Field dependence of R1:** 2.23 GHz at 150 mT and ≈ 2.0 GHz at 200 mT (mean of 1.85 rot and 2.15 oop; resolution 0.4 GHz). Nearly flat or slightly decreasing with field, unlike the field-linear string line S1 and the 2D proxy (2.37 → 4.65 GHz for 100 → 200 mT).
+- **Linewidth / Q:** as at 200 mT, ASSUMED Q ≈ 1/(2α). At 2.2 GHz: α = 0.003 → Q ≈ 170, linewidth 13 MHz; α = 0.066 → Q ≈ 7.6, linewidth 0.29 GHz. At high damping, R1 and R2 (1.06 GHz apart) would still be resolvable, but only just once the linewidths reach about 0.3–0.4 GHz.
+
+### Testable prediction (plain terms, PRELIMINARY)
+A 180-nm FeGe plate with a hopfion ring around a skyrmion string (Zheng's state, around 150–200 mT) is predicted to show:
+- a microwave absorption line near **2.0–2.2 GHz** that barely moves with field;
+- a partner near **3.1–3.3 GHz**;
+- string lines near 4.6 → 6.2 GHz (field-linear) and about 8.5 GHz.
+
+The 2-GHz ring line should appear only with **out-of-plane** rf (a coplanar waveguide's out-of-plane field component, or a loop under the sample). With in-plane rf it should be at least about 10× weaker per unit drive.
+
+The quantity to test is the frequency **ratio and the flat field dependence**. Absolute values are uncertain by at least ±0.5 GHz because of the grid, the box and temperature.
+
+### Caveats (stage 2)
+1. **Confinement-assisted object:** the 320-nm box. The ring unwinds at 400 nm, and the square box imprints four lobes on the ring modes (R0, R2).
+2. **Resolution and integration:**
+   - Short ringdowns (1.5–2.5 ns) give 0.4–0.67 GHz resolution. Peak positions are ±0.2 GHz, and intrinsic linewidths are not measured.
+   - The integrator check passed; the grid was not refined (5-nm cells vs Zheng's 2–2.5 nm).
+3. **Large initial kick:** the rotor kick rotates the whole canted background too, so the kick is large and many modes are excited. The first 0.2 ns are dropped.
+4. **Model scope:** no damaged layer in the dynamics (skipped for time), no temperature, single runs, no tuning.
+
 ### Files (stage 2)
 - **Scripts:**
   - `physics/fege_hopfion_oommf_dyn.py` (kick + RK ringdown + signals)
   - `physics/fege_hopfion_oommf_spectrum.py` (FFT, peaks, PNG)
   - `physics/fege_hopfion_oommf_modemap.py` (per-cell FFT maps)
-- **Spectrum and results:** `physics/fege_hopfion_demag_spectrum_200mT.png`, `physics/fege_hopfion_demag_stage2_results_200mT.txt`.
-- **Mode maps:** `physics/fege_hopfion_demag_modemap_200mT_rot.png` and `_oop.png`.
+- **Spectra:** `physics/fege_hopfion_demag_spectrum_150mT.png` and `physics/fege_hopfion_demag_spectrum_200mT.png`.
+- **Results:** `physics/fege_hopfion_demag_stage2_results_150mT.txt` and `..._200mT.txt`.
+- **Mode maps:** `physics/fege_hopfion_demag_modemap_200mT_rot.png`, `physics/fege_hopfion_demag_modemap_200mT_oop.png`, `physics/fege_hopfion_demag_modemap_150mT_rot.png`.
 - **Raw data** (binary snapshots, about 0.5 GB per run) is kept in /workspace/uft-work/runs/phy116/d200_*, d150_*.
