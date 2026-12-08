@@ -67,7 +67,7 @@ Spontaneous radiation at photon energy E needs noise power at ω = E/ħ (that's 
 
 ---
 
-## Heating check (appended 2026-12-07, ~9:30 PM CT, PRELIMINARY)
+## Heating check (appended 2026-12-07, ~9:15 PM CT, PRELIMINARY)
 
 Question: do published heating / heat-leak / force-noise bounds after 2021 already exclude the parameter-free DP heating that M2 predicts, and is M2's cutoff consistent? Criterion unchanged from §2. **Result: the heating bounds do not exclude it (it sits at the limit), but re-checking the X-ray side shows M2 is already excluded by XENONnT. Final verdict FAIL.**
 
