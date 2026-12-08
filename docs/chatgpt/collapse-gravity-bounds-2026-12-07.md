@@ -1,5 +1,7 @@
 # PHY-121: does "wave-function collapse causes gravity" survive the gravity-related-collapse bounds? (2026-12-07, PRELIMINARY)
 
+> **UPDATE (Heating check, below): the verdict in §5 is superseded. Final verdict: FAIL.** §4's claim that a keV cutoff mostly evades XENONnT was an arithmetic error of mine (the bound scales as the cube root of the signal). Details in the 'Heating check' section at the end.
+
 Run under [METHODS.md](METHODS.md). Papers plus arithmetic, no simulation. Every number is from a source fetched this session (URLs below) or is arithmetic on such numbers. Labels: CITED, DERIVED, ASSUMED, UNVERIFIED.
 
 ## 1. Dan's claim, as found in the repo
@@ -62,3 +64,53 @@ Spontaneous radiation at photon energy E needs noise power at ω = E/ħ (that's 
 **Deciding experiment.** An ultralow-temperature heat-leak (spontaneous heating) measurement at the parameter-free DP level, the one Vinante & Ulbricht say is "within reach with existing technology". No excess heat means FAIL; heat at the DP level with no keV X-rays would support it. Separately, a Bose–Marletto–Vedral entanglement test kills any collapse-sourced gravity, M1 or M2, if gravity-mediated entanglement is seen.
 
 **What Dan's idea must still supply:** the noise spectrum shape near 1/τ_c, and a reason (not a choice) why τ_c is the correlation time.
+
+---
+
+## Heating check (appended 2026-12-07, ~9:30 PM CT, PRELIMINARY)
+
+Question: do published heating / heat-leak / force-noise bounds after 2021 already exclude the parameter-free DP heating that M2 predicts, and is M2's cutoff consistent? Criterion unchanged from §2. **Result: the heating bounds do not exclude it (it sits at the limit), but re-checking the X-ray side shows M2 is already excluded by XENONnT. Final verdict FAIL.**
+
+### A. Predicted rate (DERIVED)
+Penrose's R0 = nuclear zero-point spread, 4.3 pm in copper (Debye–Waller B = 0.146×10⁻²⁰ m², CITED, Vinante & Ulbricht [2109.14980](https://arxiv.org/abs/2109.14980)). DP heating per unit mass is dE/dt/m = Għ/(4√π R0³) (their Eq. 1, CITED; G, ħ from NIST CODATA as in §4). That gives **12.5 pW/kg** at R0 = 4.3 pm (their quoted 12 pW/kg). A noise cutoff far above phonon frequencies (M2) leaves this unchanged (ASSUMED, standard in the non-white-noise literature as summarised by Im, below).
+
+### B. Bound table
+| Bound | Band probed | Limit | vs 12.5 pW/kg at R0 = 4.3 pm | Applies under M2 (band < cutoff ≈ 10¹⁸ s⁻¹)? |
+|---|---|---|---|---|
+| Cryogenic Cu heat leak, nuclear-demagnetisation stage (Gloos et al.; analysis in [2109.14980](https://arxiv.org/abs/2109.14980) and review [2203.04231](https://arxiv.org/abs/2203.04231)) | phonons, ~THz (period ~10⁻¹² s) | unexplained ≈ 10 pW/kg (≈ 15 pW/kg before subtracting muon/radioactivity). R0 ≳ 4.6×10⁻¹² m. Authors: "barely observable", exclusion "will likely require an improvement … by at least one order of magnitude" | predicted/limit = 1.25 (0.83 against 15 pW/kg). **Not excluded**, and not decisive either way | yes |
+| Phonon-unit variant, Im 2026 (Zenodo [10.5281/zenodo.23272334](https://doi.org/10.5281/zenodo.23272334), CC-BY, **not peer-reviewed**) | same | predicts ≈ 9.4 pW/kg Cu (8.0 at R0 = 4.3 pm), "just below" the ~10 (15) pW/kg limit. Allowed only if the window cutoff Ω ≲ 0.34–0.43 ω_Debye (Lorentzian) | consistent with the DP rate | yes, but its cutoff is at meV, not keV |
+| Neptune heat flow (via 2109.14980 and 2203.04231) | thermal | 20 pW/kg → R0 ≳ 3.7×10⁻¹² m | R0 = 4.3 pm is above it. Neptune's interior is ~5×10³ K, so the thermal spread there is larger anyway | yes |
+| Coldest neutron stars (Tilloy–Stacey, via 2109.14980) | thermal | ≈ 100 nW/kg → R0 ≳ 10⁻¹³ m | far weaker | yes |
+| LISA Pathfinder force noise (via 2109.14980) | mHz | R0 > 8.2×10⁻¹⁴ m | far weaker | yes |
+| Cantilever / levitated optomechanics, non-dissipative DP (review 2203.04231 Fig. 3) | kHz–MHz | no DP bound above ~10⁻¹⁴ m is visible there (UNVERIFIED, read from the figure caption only) | far weaker | yes |
+| Dissipative DP, levitated optomechanics, [Di Bartolomeo & Carlesso, NJP 2024](https://iopscience.iop.org/article/10.1088/1367-2630/ad3842/pdf) | kHz | collapse temperature < 10⁻¹³ K (R0 < 10⁻⁶ m) excluded | does not apply: M2 is not the dissipative model | n/a |
+| Later thermodynamic papers ([2502.03173](https://arxiv.org/abs/2502.03173), [2606.06259](https://arxiv.org/abs/2606.06259), 2025–26) | theory | titles and listing only. No new heat-leak bound was found | none | n/a |
+
+I found **no** post-2021 measurement that excludes parameter-free DP heating at phonon frequencies. The best number is still the 2021 Cu heat-leak estimate, at about 1× the prediction. Quantitatively, an experiment must reach about 1 pW/kg unexplained heat leak (10× better, per the authors) to exclude it.
+
+### C. M2 is already excluded on the X-ray side (correction of my §4)
+- **Why I was wrong.** §4 said a cutoff at ħ/τ_c ≈ 0.7–1.9 keV removes "all but the lowest edge" of XENONnT's window. But the rate scales as R0⁻³, so the bound scales as the **cube root** of the surviving signal. Cutting 90% of the signal only weakens the R0 bound by about 2×.
+- **Arithmetic (DERIVED, ASSUMED weighting).** Non-Markovian rate dΓ/dE → (white rate)·f(E/ħ), with f = 1/(1+(E/E_c)²), E_c = ħ/τ_c (the form used by the 2604.21705 preprint, Eq. C5, and by Im). Weighting 1–140 keV equally per ln E and taking XENONnT's white limit R0 > 4.5×10⁻¹⁰ m (95%, [2506.05507](https://arxiv.org/abs/2506.05507)):
+
+| τ_c | E_c | surviving signal | R0 bound | × above Penrose's 4.3 pm |
+|---|---|---|---|---|
+| 21 zs | 31 keV | 0.69 | ≈ 4.0×10⁻¹⁰ m | ≈ 93 |
+| 113 zs | 5.8 keV | 0.36 | ≈ 3.2×10⁻¹⁰ m | ≈ 74 |
+| 0.35 as | 1.9 keV | 0.15 | ≈ 2.4×10⁻¹⁰ m | ≈ 56 |
+| 0.9 as | 0.73 keV | 0.043 | ≈ 1.6×10⁻¹⁰ m | ≈ 37 |
+| 10.3 as (attoclock ceiling) | 64 eV | 4×10⁻⁴ | ≈ 3.4×10⁻¹¹ m | ≈ 8 |
+
+- **Check of the method.** The same scaling with E_c = 6.5×10⁻⁴ eV (their Ω ~ 10¹² Hz) gives R0 ≳ 1.6×10⁻¹⁴ m, matching the "R0 ≳ 10⁻¹⁴ m" that [2604.21705](https://arxiv.org/abs/2604.21705) (App. C) states for a coloured spectrum. I verified that statement in the source. It is a preprint (April 2026), and it applies the CSL formula to DP "similarly", which is an assumption.
+- **What cutoff would pass.** Penrose's R0 passes XENONnT only if E_c ≲ 3 eV, i.e. a correlation time **τ ≳ 0.22 fs (220 as)**, about 20× above the attoclock ceiling of 10.3 as and 250–600× above the 0.35–0.9 as motivated range. The cutoff cannot be the release delay τ_c in the repo's range.
+- **Screening does not rescue it.** Im's analysis ([Zenodo](https://doi.org/10.5281/zenodo.23272334), reanalysis of public XENONnT data) shows electron–nucleus cancellation weakens the white bound only to ≈ 0.9 nm (from ≈ 4 nm unscreened). The cancellation applies when R0 exceeds the atomic size, and does not apply at 4 pm. Either way the bound is ≫ 4.3 pm. (Not peer-reviewed.)
+- **Consistency of the cutoff (UNVERIFIED, my arithmetic by analogy).** Im argues that for a point nucleus a frequency window sets the effective smoothing length by itself (≈ the zero-point displacement at the window frequency). By analogy a window at 1/τ_c gives √(ħτ_c/2m) ≈ 1.3–2×10⁻¹⁴ m for Cu at τ_c = 0.35–0.9 as. The heating would then be about 10⁷ times the 12.5 pW/kg quoted above, which Neptune alone (20 pW/kg) would exclude. This is a warning, not a result: it rests on one unreviewed preprint's framework.
+- Coloured and dissipative DP are discussed in the literature (Carlesso–Ferialdi–Bassi 2018 and Toroš–Gasbarri–Bassi, cited in 2604.21705; the 2026 review [2610.35608](https://arxiv.org/abs/2610.35608) says the bounds do not cover them), so a cutoff is not inconsistent in itself. The issue is only its location.
+
+### D. Verdict (final)
+**FAIL.** Under the pre-registered criterion, M2 (release delay = noise correlation time, Penrose R0) is excluded by XENONnT by about 40–90×. My earlier NEW AVENUE rested on a wrong estimate. Heating bounds alone would not have flipped it (the Cu heat-leak limit sits at 1.25× the prediction, undecided).
+
+**One or two lines on direction.** This closes the door for a cutoff tied to the repo's τ_c (attosecond scale). A parameter-free DP with a meV (phonon-scale) window, as in Im's unreviewed phonon-unit variant, passes both X-rays and heat leak and makes a testable prediction (W/Al heat-leak ratio ≈ 8.5–17, with the Cu level at the current limit). That is someone else's model, and nothing in Dan's idea selects it.
+
+**Deciding experiment, if anyone wants the surviving corner:** unexplained heat leak at ≲ 1 pW/kg in a deep-underground, ultralow-temperature copper stage (10× better than the current ~10 pW/kg estimate), plus the tungsten vs aluminium heat-leak ratio. For any collapse-sourced gravity, a Bose–Marletto–Vedral entanglement test stays the cleanest discriminator.
+
+Labels: CITED (all limits, formulas, quoted values with links), DERIVED (rates, ratios, the cube-root scaling table), ASSUMED (equal ln E weighting, Lorentzian window, DP/CSL analogy), UNVERIFIED (optomechanics figure reading, Im preprint claims, zero-point-length argument). PRELIMINARY.
