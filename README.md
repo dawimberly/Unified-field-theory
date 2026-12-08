@@ -2,6 +2,8 @@
 
 An exploratory research notebook, not a demonstrated unified theory. **Start with the [Roadmap](docs/ROADMAP.md)**: one core claim first, then five clearly separated optional side tracks.
 
+**How we run tests:** see [methods](docs/chatgpt/METHODS.md) (one sharp question, pre-stated pass/fail rule, independent review, then refine).
+
 ## Core claim: finite particle-to-wave release time τ_c
 
 **Hypothesis (ASSUMED).** A bound electron is released over a finite, universal time τ_c, with lock/unlock hysteresis, rather than instantly. The idea grew out of the original angle-of-incidence idea. Published H₂ data motivate a range **τ_c ≈ 0.35–0.9 as** (ceilings, not a lower bound on isotropic τ_c). The only real ceiling on a universal τ_c is the attoclock (10.3 as at 95 %). No anomaly has been seen.
