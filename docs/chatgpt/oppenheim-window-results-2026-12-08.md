@@ -1,3 +1,81 @@
+B1 OPEN by +1.6 orders under the pre-registered primary geometry (derived normalisation, V = d³, smeared density), PRELIMINARY; but CLOSED under two tighter and physically plausible geometries (N^{2/3} packing factor: −1.0; V = particle volume: −2.3), so the verdict is set by the volume convention, not by the normalisation. This supersedes the v1 B1 FAIL (−0.5), which came from an anchor that had the wrong prefactor.
+
+## v2: normalisation settled (2026-12-08, PRELIMINARY)
+
+- Addendum with the chain and decision rule: [oppenheim-window-prereg-2026-12-08.md](oppenheim-window-prereg-2026-12-08.md), v2 section (`126aa64`, committed before the v2 script was run).
+- Script: [physics/oppenheim_window_v2.py](physics/oppenheim_window_v2.py). Plot: [physics/oppenheim_window_v2_2026-12-08.png](physics/oppenheim_window_v2_2026-12-08.png). Raw output: `/workspace/uft-work/runs/phy130/results_v2.json` (not committed).
+- Verdict wording fixed in advance: B1 CLOSED if margin < 0, OPEN if > 0. Margin = log10(1.3e-66 / floor).
+
+### Derivation, step by step (DERIVED unless marked CITED)
+
+1. **Action term (CITED):** OS26 Eqs (92)–(94). For pressureless dust the Lagrangian carries ((α−β)/8)(Δm)² in units of 8πG_N, with Δm = m₊ − m₋. Restoring units gives 8π²G_N²(α−β)(Δm)² (OS26 text under Eq 94).
+2. **Coefficient C (CITED):** OS26 "Summary of bounds" defines C as the coefficient D0/8 of (Δm)² in units of (4πG_N)². So 8π²G²(α−β) = C(4πG)² with C = (α−β)/2, which matches Eq (101).
+3. **Rate (DERIVED):** coherence between two disjoint branches m_L, m_R decays at λ = C(4πG)² ∫d³x (m_L − m_R)²/c³ (the same structure as OSSW23 Eqs E14–E16). For a smeared mass M of uniform density M/V per branch, ∫(m_L − m_R)² = 2M²/V, so λ = 2C(4πG)² M²/(c³V). N does not appear: for a smeared density N enters only through V.
+4. **Trade-off (CITED):** OS26 Eqs (100)–(102). D_scalar C_scalar = f(x) ≥ 25/18, with the minimum at x = 1/2 (β = α/6), which satisfies both positivity conditions (x > 0 and x ≥ 1/4).
+5. **Floor (DERIVED):** D_scalar ≥ (25/18)/C = (25/9)(4πG)² M² τ / (c³V), with τ = 1/λ.
+6. **Dimensional check:** [G²M²τ/(c³V)] = (m⁶ kg⁻² s⁻⁴)(kg²)(s) / (m³ s⁻³ · m³) = 1. The script checks the exponents (m, kg, s) and returns [0, 0, 0].
+
+### Where the 2.1-order gap comes from
+
+- **Printed formula (CITED):** the Oppenheim–Panella formula τ = D2 c³ V/(2G²N^{2/3}M²) is the Grudka et al. relation (arXiv:2402.17844, Sec. VI): λ = 2 D0 N^{2/3} M²/V with D_G = G_N²/(D0 c³). On OP25's inputs it gives 1.27e-73.
+- **The gap factor is 8π²:** the quoted 1e-71 divided by the printed value is 79.02, and 8π² = 78.96 (0.1% apart). It comes from converting Grudka's D_G to OS26's units. Matching the two rate expressions gives D0 = C(4πG)², and OS26 saturation D·C = 1/2 then gives D_OS26 = 8π² D_G. In words: the printed formula is in the G²/(D0c³) unit system, while the quoted 1e-71 is in the (4πG)² unit system with D·C = 1/2. Both are CITED, the identification is DERIVED, and OP25 never states it.
+- **A second factor, 25/9, is new:** the quoted number uses the tensor-saturation value D·C = 1/2. OS26 uses the same 1e-71 as the scalar-channel floor, but the scalar trade-off is D·C ≥ 25/18 (Eq 102), which is 25/9 larger.
+- **Net:** the predicted ratio derived/printed is 8π² × 25/9 = 219 times the N^{2/3} difference. The script gives 3.85 on OP25's inputs, because the derived version has no N^{2/3} = 57 (219/57 = 3.84 ✓).
+- **N^{2/3} (CITED, not derivable):** it is Grudka's rigid-packing modelling choice. It cannot be derived from a smeared density, and the longitudinal-volume argument for it there contains an arithmetic slip (1e-15 × 1e-7 × 1e-7 m³ is 1e-29 m³, not the 1e-37 printed). With 1e-29 their quoted 1e-63 is recovered.
+- **Rate convention:** OSSW23 E14 carries a ½ that E15–E16 drop, so λ itself is uncertain by a factor 2 (0.3 orders). Reported as a sensitivity.
+
+### Decision rule outcome
+
+On OP25's inputs (M = 1.15e-24 kg, N = 430, d = 2.7e-7 m, τ = 0.1 s as they state):
+
+| Quantity | Value |
+|---|---|
+| Derived | 4.9e-73 |
+| Printed formula | 1.27e-73 (0.59 orders away) |
+| Quoted | 1e-71 (1.31 orders away) |
+
+The tolerance was 0.3 orders, so it matches neither. Rule 3 applies: **my derived value decides.**
+
+### Gerlich 2011 τ (CITED, fetched from nature.com/articles/ncomms1263)
+
+- G2 to G3 is 105 mm, and the gratings are equally spaced, so G1 to G3 is 0.21 m.
+- PFNS10 (6,910 AMU, 430 atoms) has v < 80 m/s (oven-position limit); the velocity was too weak to measure. The PFNS8 beam is at 63 m/s.
+- So τ = 0.21/80 ≥ 2.6 ms, and 3.3 ms at 63 m/s. This is **not 0.1 s**: it is about 40 times shorter. I take 2.6 ms, the lower bound.
+- The OP25 and Grudka "λ_obs ≈ 10 s⁻¹ / τ ≈ 0.1 s" is therefore not verified by the paper. A time of flight near 3 ms means the old 1e-71 would have been about 2.6e-73 at the paper's own numbers.
+- **Propagation:**
+  - The derived P26 floor uses P26's own τ = 2L/v = 12.3 ms, so it does not change.
+  - The v1 anchored variant is also unchanged, because the ratio P26/OP25 cancels τ_OP25. Its absolute 1e-71 anchor, though, was too high.
+  - OP25 reproduction: derived floor 1.3e-74 at the Gerlich τ, so OS26's 5.1-order window would be about 8 orders.
+
+### P26 floors and B1 margin (ceiling 1.3e-66)
+
+| Variant | Floor | Margin | B1 |
+|---|---|---|---|
+| **PRIMARY derived (V = d³ = 2.35e-21 m³, no N factor)** | **3.1e-68** | **+1.62** | **OPEN** |
+| Derived, N^{2/3} on (Grudka packing) | 1.2e-65 | −0.96 | CLOSED |
+| Derived, V = particle volume (r = 4 nm, 2.7e-25 m³) | 2.7e-64 | −2.32 | CLOSED |
+| Derived, rate factor 2 | 6.2e-68 | +1.32 | OPEN |
+| Derived, particle volume and N^{2/3} | 1.0e-61 | −4.90 | CLOSED |
+| v1 printed formula, absolute | 5.4e-68 | +1.38 | OPEN (v1 UNVERIFIED) |
+| v1 anchored to 1e-71 | 4.3e-66 | −0.52 | CLOSED (superseded: prefactor off by 8π²·25/9) |
+
+### Reading the table
+
+- The normalisation is now settled: derived factor 8π²·(25/9) relative to the printed formula. The ratio spread is about 4 orders across volume conventions, versus 0.3 orders for the rate convention.
+- **B1 is OPEN under the pre-registered primary geometry, V = d³.** d³ is the most generous volume (largest V, lowest floor), and it is the one OP25 uses.
+- **The verdict flips to CLOSED** if the mass density per branch is concentrated at the particle's own size (V ≈ 2.7e-25 m³: −2.3), or if Grudka's N^{2/3} packing factor is included (−1.0). Whether the expectation mass density in each branch is smeared over d³ or sits at the particle volume is the open question. OSSW23's own argument (y, z at particle size, x at the delocalisation) lies between the two.
+- **What decides it:** which V is correct for a superposed solid cluster. A short calculation of ∫⟨m_L(x)⟩² d³x with the real wave-packet widths (10 nm grating selection transversally, broad vertically) would settle it. I did not do that here, and it is the next avenue.
+
+### Meaning
+
+The normalisation is settled, and it is not the 1e-71 anchor: the claimed floor was 8π²·(25/9) off in prefactor and 0.1 s off in τ. B1 comes out open by 1.6 orders only if the superposed mass is smeared over the full delocalisation volume. If it sits at the particle's own size, as a rigid sodium cluster does, Pedalino 2026 closes B1 by 2.3 orders.
+
+PRELIMINARY. The v1 section below is retained unchanged.
+
+---
+
+# v1 (superseded for B1 by v2 above)
+
 FAIL for the primary version (B1, the relativistic scalar channel under full positivity): the newest interferometry closes its window by about 0.5 orders of magnitude. PASS for B2 (transverse positivity), A2 (discrete) with direct on-Earth ceilings, and A3 (non-local continuous). PRELIMINARY.
 
 # PHY-130 results: decoherence–diffusion window for postquantum classical gravity (2026-12-08, PRELIMINARY)
