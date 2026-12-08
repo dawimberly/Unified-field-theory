@@ -127,3 +127,48 @@ While reading sources for this addendum I found, by reading and mental algebra o
 - The verdict is B1 CLOSED or OPEN under the primary geometry, with the sensitivity table reported beside it. If the sensitivities flip the verdict they are named.
 
 Label: PRELIMINARY. No τ_c edits. No contact with authors.
+
+---
+
+# v3 addendum (written 2026-12-08, before the v3 script is run)
+
+Question v3: using the theory's own decoherence functional and the real Pedalino 2026 parameters, is B1 CLOSED or OPEN? Margin = log10(1.3e-66 / floor), ceiling CITED from OS26.
+
+## Disclosure
+
+Before writing this I did rough algebra (nothing run): the v2 flip volume is V* = V_d × (3.09e-68 / 1.3e-66) ≈ 5.6e-23 m³ = (38 nm)³, and for a Gaussian kernel V_eff ≈ 8π^{3/2}ℓ³, so I expect a flip near ℓ ≈ 10 nm. The functional, the models and the verdict rule below are fixed by theory and by the brief, not by that estimate.
+
+## The functional
+
+- **Action level (CITED):** OS26 Eqs (92)–(94), for dust: weight exp(−S) with S ∋ ∫d⁴x 8π²G²(α−β)(Δm)², where Δm = m₊ − m₋ is the mass density on the ket path minus the bra path. The static decoherence coefficient is D_decoh,stat(k) = 8π²G²(α−β) + (3α−β)/(4α(α−3β)k⁴) (OS26 text after Eq 99). The k⁻⁴ term is the secondary decoherence from integrating out ψ.
+- **Rate (DERIVED):** λ = ∫d³k/(2π)³ D_decoh(k) |Δm̃(k)|² / c³ (G = c = ħ conversion as in v2). Local part: λ_loc = 8π²G²(α−β) ∫Δm² d³x / c³ = C(4πG)² ∫Δm²/c³ with C = (α−β)/2 (OS26 summary, Eq 101).
+- **Smearing kernel:** OS26 (p. 14, after Eq 60) says the white-noise variance ⟨ΦΦ⟩ ∼ δ(0) "would need smearing with a smooth function", so the kernel is K_ℓ, a normalised Gaussian of width ℓ (the form is ASSUMED, the need for it is CITED). The exact width is left free by the theory. OSSW23 Eqs (E14)–(E16) give the equivalent master-equation form λ = ∫∫D0(x,y) Δm(x) Δm(y).
+- **Trade-off (CITED):** OS26 Eqs (100)–(102), scalar channel D_scalar C_scalar ≥ 25/18 at x = 1/2. Floor: D_scalar ≥ (25/18)/C.
+- **Resulting floor:** D(ℓ) = (25/9)(4πG)² τ [I(0) − I(s)] / c³, with I(r) = ∫∫ρ_X(x) K_ℓ(x−y) ρ_{X+r}(y) d³x d³y, ρ the cluster density, and s the separation of the two branches. V_eff ≡ M²/[I(0) − I(s)], so D = (25/9)(4πG)²M²τ/(c³V_eff), identical in form to v2.
+
+## Branch density model
+
+- **Primary (the theory's path-integral/master-equation form):** each branch is the rigid cluster at a centre-of-mass position X₊ (ket) or X₋ (bra). In OS26 Eq (94) m₊ and m₋ are the density on the ket and bra paths, and the master equation (OSSW23 E14) acts with the operator m̂(x). So the rate depends on the displacement X₊ − X₋ only. For |X₊ − X₋| ≫ R it saturates at the self term, and the centre-of-mass wave-packet width drops out. The cluster profile is a uniform sphere, diameter 8 nm (CITED, P26), density M/V_p with M = 172 kDa (CITED). Separation s = d = 133 nm (CITED grating period, the delocalisation scale).
+- **Saturation check:** the displacement exceeds R = 4 nm over almost all of the 12.3 ms flight, since the separation grows from G1 to d at G2. The saturated rate is applied over all of τ, which is conservative toward OPEN by about 6%.
+- **Alternative (reported, not primary):** OSSW23 Eq (E16) as printed, with m_L = ⟨L|m̂|L⟩ the expectation density = cluster profile ⊗ |ψ_L|². Widths: transverse σ_x ≈ 10 nm (press-release value for the first grating localisation; UNVERIFIED in the paper itself, whose ħ/σ_q = 10 nm is a macroscopicity-fit parameter), longitudinal coherence length 160–350 fm (CITED, P26), vertical beam height set by 0.5 mm and 1 mm slits (CITED), with the vertical wave-packet width itself not stated, so it is UNVERIFIED and bracketed between 8 nm (particle size) and 0.5 mm.
+
+## Smearing range allowed by the theory
+
+- **Lower end ℓ = 1e-15 m:** the heating bound on cut-offs (Layton et al. arXiv:2307.02557, Sec. 7, citing the Diósi–Penrose-kernel analysis: cut-offs below 1e-15 m are inconsistent with excess heating). CITED, from the 2307.02557 text fetched earlier this session.
+- **Upper end ℓ = 1e-3 m:** gravity is tested down to the mm scale (OS26 p. 20 and OP25 p. 22), so a smearing scale above a millimetre would alter the tested Newtonian force law. This is a CITED scale used as an ASSUMED bound.
+- **Granularity:** the cluster is a uniform sphere, so for ℓ below the atomic scale the true density is more concentrated, I(0) is larger, and the floor is higher. The uniform-sphere floor is therefore a lower bound there, which cannot turn CLOSED into OPEN.
+- **Evaluation:** both ends, a log scan over the whole range, and the exact flip point ℓ* (root of margin = 0).
+
+## Verdict rule
+
+- CLOSED if margin < 0 for all ℓ in [1e-15 m, 1e-3 m].
+- OPEN if margin > 0 for all ℓ in the range.
+- If the sign changes inside the range, the result is the exact flip length ℓ*, with CLOSED below ℓ* and OPEN above, as the monotone trend shows.
+- The secondary 1/k⁴ term is evaluated for size, and included if it exceeds 1% of the local term.
+
+## Required checks (to be reported)
+
+- **Dimensional:** as in v2, [G²M²τ/(c³V)] = 1. The natural-unit evaluation (G = ℓ_P², mass as M c/ħ) must reproduce the SI evaluation.
+- **Limits:** ℓ → 0 gives V_eff → V_p = (4/3)πR³ = 2.68e-25 m³ (the v2 particle-volume case, margin −2.32). For R ≪ ℓ ≪ s, V_eff → 8π^{3/2}ℓ³, and V_eff = d³ is reproduced at ℓ = d/(8π^{3/2})^{1/3} ≈ 37.5 nm (v2 d³ case, margin +1.62, up to the cross term). For ℓ ≫ s, V_eff must grow faster than ℓ³ because of the cross-term cancellation.
+
+Label: PRELIMINARY. No τ_c edits. No contact with authors.
