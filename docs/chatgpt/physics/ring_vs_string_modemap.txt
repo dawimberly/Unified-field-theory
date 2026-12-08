@@ -1,0 +1,17 @@
+PHY-118 mode-map check (PRELIMINARY). Snapshots dt=20 ps, used 0.22-10.00 ns, Hann; bin spacing 0.102 GHz; grid 64x64x36, cell 5.0/5.0 nm
+Mask volume fractions: torus 0.168, string 0.020, edge strip (30 nm) 0.340
+Line frequencies from signals (Hann, full window): ring+string mz_ring 2.25 GHz; string-only mz_string 2.29 GHz
+
+Overlap of normalized maps (1 = identical):
+  offset -1 bin: 3D volume: amplitude 0.705, complex 0.004; xy mid-plane: amplitude 0.663, complex 0.259; xz cut y=0: amplitude 0.688, complex 0.062
+  offset +0 bin: 3D volume: amplitude 0.719, complex 0.042; xy mid-plane: amplitude 0.679, complex 0.073; xz cut y=0: amplitude 0.755, complex 0.041
+  offset +1 bin: 3D volume: amplitude 0.743, complex 0.211; xy mid-plane: amplitude 0.745, complex 0.242; xz cut y=0: amplitude 0.739, complex 0.077
+  both evaluated at 2.25 GHz: 3D volume: amplitude 0.709, complex 0.035; xy mid-plane: amplitude 0.671, complex 0.090; xz cut y=0: amplitude 0.749, complex 0.044
+
+Spectral power fractions (sum |F_mz|^2, 3D) at each run's own line:
+  rs_oop2: torus 0.152, string cyl 0.014, edge strip 0.244; amplitude-weighted phase coherence |sum F|/sum|F| = 0.081
+  so_oop2: torus 0.114, string cyl 0.026, edge strip 0.388; amplitude-weighted phase coherence |sum F|/sum|F| = 0.054
+
+Mid-plane radial profile of mean |F|^2 vs rho (nm), normalized to own max:
+  rs_oop2: 5:0.01, 15:0.23, 25:0.15, 35:0.07, 45:0.10, 55:0.10, 65:0.19, 75:0.34, 85:0.65, 95:0.65, 105:0.98, 115:1.00, 125:0.58, 135:0.21, 145:0.40, 155:0.99
+  so_oop2: 5:0.00, 15:0.08, 25:0.52, 35:1.00, 45:0.72, 55:0.28, 65:0.06, 75:0.11, 85:0.22, 95:0.20, 105:0.16, 115:0.19, 125:0.16, 135:0.09, 145:0.18, 155:0.25

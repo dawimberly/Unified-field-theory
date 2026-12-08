@@ -132,3 +132,99 @@ The 1.6–2.6 GHz band:
 - rs_oop2 time series and sliding spectra: `physics/ring_vs_string_timeseries_rs2.png`.
 - Scripts: `physics/ring_vs_string_report.py`, `ring_vs_string_band.py`, `ring_vs_string_halves.py`, `ring_vs_string_timeseries.py`.
 - Raw data: `/workspace/uft-work/runs/phy118/`.
+
+## Mode-map check (follow-up to Claude's review of 38458f1): decision rule, written before computing
+
+**Context (Claude's review).** Claude agrees the verdict is FAIL. It notes that a string core about 2.5× fatter should shift a true string-core mode, yet the line sits at the same 2.2–2.3 GHz. That points to a generic box, plate or Kittel-type mode.
+
+**Data and window.** Per-cell FFT of the existing snapshots from rs_oop2 and so_oop2.
+- Use the same window as before: drop the first 0.2 ns, Hann over 0.2–9.98 ns.
+- Map amplitude and phase at the bin nearest 2.23 GHz (ring + string) and nearest 2.29 GHz (string only).
+- Also show the neighbouring bins ±1 (≈ ±0.1 GHz), to check that the bin choice does not matter.
+- Nothing tuned.
+
+**Decision rule (fixed before computing):**
+- **GENERIC:** the two maps look alike, or both follow the box edges or fill the plate. Then the line is generic, and the magnet ring line is closed with certainty.
+- **TWO MODES:** the ring + string map is localized on the ring and the string-only map is not. They are then two different modes that happen to sit within resolution. The FAIL becomes "this setup can't separate them", not "no ring mode".
+
+**Quantities:**
+1. The normalized overlap of the amplitude maps, Σ A₁A₂ / √(Σ A₁² Σ A₂²), over the 3D volume, on mid-plane mz, and on a vertical cross-section.
+2. The overlap of the complex maps, |Σ F₁* F₂| / √(Σ|F₁|² Σ|F₂|²), which includes phase.
+3. The fraction of spectral power (Σ A²) inside the torus mask (R0 = 98 nm, tube 40 nm, |z| ≤ 40 nm) and inside the string cylinder (ρ < 25 nm).
+4. The fraction of spectral power in an edge strip: cells within 30 nm of the lateral faces.
+5. Phase coherence: the resultant length |Σ F| / Σ|F| over the cells, weighted by amplitude.
+
+"Look alike" means overlap ≥ 0.7. "Localized on the ring" means the torus-mask power fraction is well above the mask's volume fraction, and above the string-only value. These thresholds are stated here, before computing.
+
+### Mode-map check: results (PRELIMINARY)
+
+**Data and window.** The existing rs_oop2 and so_oop2 snapshots were used, with 20-ps sampling, the first 0.2 ns dropped, and a Hann window over 0.22–10.00 ns (bin spacing 0.10 GHz).
+- The per-cell FFT of mz was evaluated at each run's own line: 2.25 GHz for ring + string (mz_ring) and 2.29 GHz for string only (mz_string).
+- It was also evaluated at the neighbouring bins ±1 (±0.10 GHz) and with both maps at 2.25 GHz.
+- Nothing tuned.
+- Script: `physics/ring_vs_string_modemap.py`; numbers: `physics/ring_vs_string_modemap.txt`; extra checks: `physics/ring_vs_string_modemap_extra.py`.
+- Figure: `physics/ring_vs_string_modemap.png`.
+
+**One-line verdict: TWO MODES (PRELIMINARY).** The ring + string map at 2.25 GHz is a ring sitting on the ring (ρ ≈ 100–120 nm). The string-only map at 2.29 GHz is a four-lobed pattern around the string (ρ ≈ 30–40 nm). Neither follows the box edges. So FAIL is re-read as "this setup can't separate them", not "no ring mode".
+
+**Overlap of the normalized maps** (1 = identical; the pre-stated "look alike" threshold is ≥ 0.7):
+
+| comparison | 3D amplitude | 3D complex | xy mid-plane amplitude | xy mid-plane complex | xz cut amplitude | xz cut complex |
+|---|---|---|---|---|---|---|
+| own lines, −1 bin | 0.705 | 0.004 | 0.663 | 0.259 | 0.688 | 0.062 |
+| own lines, centre bin | 0.719 | 0.042 | 0.679 | 0.073 | 0.755 | 0.041 |
+| own lines, +1 bin | 0.743 | 0.211 | 0.745 | 0.242 | 0.739 | 0.077 |
+| both at 2.25 GHz | 0.709 | 0.035 | 0.671 | 0.090 | 0.749 | 0.044 |
+
+- **Amplitude overlap 0.71–0.74 (DERIVED).** It sits right at the pre-stated 0.7 threshold, so on amplitude alone the maps are not clearly "alike" or "unlike".
+- **Complex overlap, which includes phase, is ≤ 0.26 in all cases (DERIVED).** The phase patterns differ: the ring + string mid-plane phase shows a coherent ring plus azimuthal structure, while the string-only map shows a finer, spiral-like pattern.
+- Amplitude-weighted phase coherence |ΣF|/Σ|F| over all cells: 0.08 (rs) and 0.05 (so).
+
+**Spectral power fractions, Σ|F_mz|², at each run's own line:**
+
+| region (volume/area fraction) | ring + string, 3D | string only, 3D | ring + string, mid-plane | string only, mid-plane |
+|---|---|---|---|---|
+| torus mask, R0 = 98 nm, tube 40 nm (0.168 / 0.479) | 0.152 | 0.114 | **0.591** | 0.317 |
+| string cylinder, ρ < 25 nm (0.020) | 0.014 | 0.026 | 0.008 | 0.014 |
+| edge strip, within 30 nm of the lateral faces (0.340) | 0.244 | 0.388 | 0.353 | 0.369 |
+
+- **Enrichment** (power fraction ÷ volume or area fraction):
+
+  | region | ring + string | string only |
+  |---|---|---|
+  | mid-plane torus | 1.23 | 0.66 |
+  | 3D torus | 0.90 | 0.68 |
+  | edge strip, 3D | 0.72 | 1.14 |
+  | edge strip, mid-plane | 1.04 | 1.09 |
+
+**Mid-plane radial profile of mean |F|² (10-nm bins, normalized to each run's own maximum):**
+- **Ring + string:** peaks at ρ ≈ 105–115 nm (0.98–1.00), inside the ring tube, plus a second peak at the lateral edge (ρ ≈ 155 nm, 0.99). Low around the string (0.01–0.23).
+- **String only:** peaks at ρ ≈ 35 nm (1.00) and 45 nm (0.72), around the string core. It is low at the ring radius (0.16–0.20) and at the edge (0.25).
+
+**Time-half check** (0.2–5 ns vs 5–10 ns, Hann; centre bin):
+- The amplitude overlap between the two runs is 0.74 in both halves.
+- **String only:** its radial peak stays at ρ ≈ 35 nm in both halves.
+- **Ring + string:**
+  - First half: its power sits mostly at the lateral edge (ρ ≈ 155 nm).
+  - Second half: it peaks on the ring (ρ ≈ 105 nm).
+  - This matches the earlier beating observation: the ring-mask "2 GHz" feature is a cluster whose weights shift in time. So the ring localization is clearest in the second half and in the full window.
+- The ring + string map also has an edge contribution, so "localized on the ring" is partial. It is ring-centred in the mid-plane, with an edge component.
+
+**Reading against the pre-stated rule:**
+- **Condition 1, "the two maps look alike, or both follow the box edges or fill the plate":** not met.
+  - The radial locations differ (ring ρ ≈ 110 nm vs string ρ ≈ 35 nm).
+  - The complex (phase) overlap is ≤ 0.26.
+  - The edge-strip fractions are at or below the edge-strip area fraction (0.72–1.14 enrichment).
+  - The amplitude overlap (0.72) is borderline, but it is dominated by the shared broad background, not by shared features.
+- **Condition 2, "the ring map is localized on the ring and the string-only map is not":** met in the mid-plane.
+  - Ring + string torus enrichment is 1.23, against 0.66 for string only.
+  - The radial peak is at the ring for ring + string and at the string for string only.
+  - In 3D the torus enrichment is weak (0.90 vs 0.68), because the motion also extends in z and to the edges.
+- **Result:** TWO MODES that happen to sit within resolution (DERIVED from the maps, PRELIMINARY). The earlier FAIL stands for the claim "a field-flat ~2 GHz line absent without the ring". It now means "this setup can't separate a ring mode from the string/generic line", not "the ring has no mode".
+- **On Claude's generic-mode point:** the string-only 2.29 GHz pattern is concentrated around the string (four lobes at ρ ≈ 35 nm), not spread over the plate or the edges. So it looks string-related rather than a pure box/plate mode. That is a visual reading (UNVERIFIED as a mode identification). It does not make it a ring mode.
+
+**Limits:**
+- One grid (5 nm) and one box (320 nm).
+- The string-only string is fatter (core ≈ 25 nm vs ≈ 10 nm).
+- The 0.7 overlap threshold was set before computing, but "look alike" also depends on visual judgement.
+- No mode identification (azimuthal index) was attempted.
