@@ -5,7 +5,7 @@
 - it moves with the box;
 - it is a window artifact, i.e. the 1.14 / 2.23 / 3.32 GHz "comb" with Δ ≈ 1.09 GHz flagged in Claude review 2.
 
-**Status:** runs in progress; results are added below as each run lands. Done so far: rs_oop2.
+**Status:** finished (Dec 7, 23:16 CST). All four 320-nm runs are done: rs_oop2, rs_oop1, so_oop2, so_oop1. **The 352-nm box test (c) was not run**: pipeline2 skipped it because it started after its 20:50 cutoff. No finer-grid run was done either. **Verdict: FAIL (PRELIMINARY).** See the final section at the end.
 
 ## Setup
 - **Solver and material:** OOMMF 2.1a0 with Oxs_DMI_T and demag, free surfaces. Zheng et al. 2023 FeGe constants (CITED, as in PHY-116).
@@ -51,3 +51,84 @@ Full tables: `physics/ring_vs_string_results.txt`. Time series and sliding 2.5-n
 - **So the even spacing is not a clean comb.** It came from a 2.3-ns window, about 0.43 GHz resolution with Hann, merging several close lines.
 - **mz_ring beats.** Its amplitude grows again after about 6 ns, as the sliding spectra show: windows starting at 1.4 and 2.6 ns peak near 1.8 GHz; later windows peak near 2.2–2.3 GHz. Several closely spaced ring modes are exchanging energy, so the "R1 ≈ 2 GHz" feature is a cluster of 1.4–2.3 GHz ring lines with the strongest at 2.24 GHz, not one isolated mode.
 - **Still to come:** linearity (rs_oop1) and string-only (so_oop2, so_oop1) are needed before any verdict.
+
+## Final results and verdict (all four 320-nm runs)
+
+### Runs completed
+| run | content | finished (CST) |
+|---|---|---|
+| rs_oop2 | ring + string, 2 mT out-of-plane pulse | 18:17 |
+| so_oop2 | string only, 2 mT | 19:10 |
+| rs_oop1 | ring + string, 1 mT | 20:03 |
+| so_oop1 | string only, 1 mT | 20:54 |
+| rs352_* | 352-nm box test | **not run** (skipped by the pipeline2 time gate) |
+
+Each run has 500 snapshots over 10 ns, and the FFT uses 0.2–9.98 ns. Resolution is ≈ 0.1 GHz (rectangular) or a ≈ 0.2 GHz Hann main lobe.
+
+### Pass/fail rule applied
+The rule as stated for this analysis:
+- **FAIL (artifact)** if a line near 2 GHz (i) shows up in string-only, or (ii) moves with the box, the grid or the window.
+- **PASS (real ring mode)** only if a line appears only with the ring and survives all three changes.
+
+The earlier note did not contain a separately written pre-run rule. The rule above is the one given with this analysis request, and it is applied as written, with no tuning.
+
+### Key numbers (Hann, full 9.8 ns unless stated; the 1 mT runs are identical in shape, scaled by ½)
+The 1.6–2.6 GHz band:
+
+| signal | ring + string (rs_oop2) | string only (so_oop2) |
+|---|---|---|
+| mz, torus mask (R0 = 98 nm) | 1.70, 1.93, **2.25** (top peak) | weak bumps 1.91, 2.07 at 2–4% of its 1.33 line; no line at 2.2–2.3 |
+| mz, string (ρ < 25 nm) | **2.20–2.22** (4.9e-5; 0.68 of its own 1.08 line) | **2.29** (4.0e-5, rectangular 2.28; 0.28 of its 1.33 line); in total Mz 2.28 (0.21) |
+| ring radius | 2.23 (top peak) | – |
+
+**String-only 2.29 GHz, stability over time:**
+- In the first half of the record (0.2–5 ns) it is at 2.30.
+- In the second half (5–10 ns) it is at 2.31.
+- It scales linearly with the pulse: the 2 mT/1 mT ratio is 1.97.
+
+**String-only main lines:**
+- A dominant 1.31–1.33 GHz line (all masks).
+- In the 2.3-ns Hann window it sits at 1.14, which reproduces PHY-116's "1.14".
+
+**Ring + string cluster:**
+- mz_ring, first half (0.2–5 ns): peak at 1.91.
+- mz_ring, second half (5–10 ns): peak at 2.23.
+- So the ring-mask "2 GHz" feature is not one stationary line. It is a cluster at 1.70, 1.93 and 2.25 whose weights shift with time (beating).
+
+### Tests
+1. **Window (Hann vs rectangular; 2.3 ns vs 9.8 ns):**
+   - **Ring + string:** the 2.23–2.26 GHz top peak in mz_ring and in the ring radius keeps its frequency to within ±0.03 GHz. **Pass on window.**
+   - **The comb 1.14 / 2.23 / 3.32:** 1.14 GHz is absent from the long-window ring-mask spectrum. It appears in the short 2.3-ns window and as the string-only line, which sits at 1.31–1.33 in the long window. The evenly spaced comb was a short-window effect. **It is not a finding (DERIVED from these runs).**
+2. **Linearity (2 mT vs 1 mT):**
+   - Amplitude ratios at 1.33, 2.23 and 3.24 GHz are 1.97–2.01 in every signal and run.
+   - Frequency shifts are 0.00 GHz.
+   - **Linear response (DERIVED).** This rules out nonlinear generation and amplitude-dependent frequencies, but it does not separate ring from string.
+3. **String-only control:**
+   - In the torus mask, the 2.2–2.3 GHz line is absent without the ring.
+   - **On the string, a line at 2.28–2.31 GHz is present without the ring,** with an amplitude comparable to the ring + string string-mask line (4.0e-5 vs 4.9e-5).
+   - The string-only string is not the same object as the ring + string string: its mid-plane core radius is ≈ 25 nm vs ≈ 10 nm. But the rule says "a line near 2 GHz shows up in string-only", with no mask specified, and it does.
+   - **Fails the string-only condition.**
+4. **Box (352 nm):** not run. **Untested.**
+5. **Grid (2.5–3.3 nm):** not run. **Untested.**
+
+### Verdict: **FAIL (PRELIMINARY)**
+- **A line near 2 GHz is in the string-only spectrum:** 2.28–2.31 GHz on the string, string core and total Mz. The rule therefore fails R1 as a real ring mode.
+- **Separately, the PASS condition is not met:** the box and grid changes were never tested.
+- **What is supported:**
+  - The ring + string system has a cluster of ring-associated lines at 1.70, 1.93 and 2.25 GHz in the torus mask (DERIVED, 5-nm grid, 320-nm box).
+  - The cluster is linear in pulse amplitude and stable under the window change.
+  - This is not enough to call any of them a ring mode, because a string line sits at 2.2–2.3 GHz without a ring.
+- **The 1.09-GHz comb** (1.14 / 2.23 / 3.32) is a short-window artifact or merging effect, not a mode ladder.
+
+### What a follow-up would still need
+- The 352-nm (or larger/periodic) box test, to see whether 2.2–2.3 GHz moves with the lateral size.
+- A finer grid (2.5–3.3 nm), to check Bloch-point and discretisation sensitivity.
+- A string-only state whose core width matches the ring + string string, so that "string vs ring" compares like with like. Mode maps (per-cell FFT) at 2.2–2.3 GHz in both states would show where the motion lives.
+- Given Dan's rule against open-ended runs: this is a clean FAIL for the "real ring mode" claim, so no refinement is justified until the box and grid checks are wanted on their own merits.
+
+### Files
+- Final comparison plot: `physics/ring_vs_string_final.png`.
+- Peak tables: `physics/ring_vs_string_results.txt`.
+- rs_oop2 time series and sliding spectra: `physics/ring_vs_string_timeseries_rs2.png`.
+- Scripts: `physics/ring_vs_string_report.py`, `ring_vs_string_band.py`, `ring_vs_string_halves.py`, `ring_vs_string_timeseries.py`.
+- Raw data: `/workspace/uft-work/runs/phy118/`.
