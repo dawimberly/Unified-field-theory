@@ -1,3 +1,66 @@
+B1 verdict flips inside the theory-allowed smearing range: CLOSED for smearing length ℓ < ℓ* = 10.6 nm (margin −2.3 at ℓ → 0, −0.08 at 10 nm), OPEN for ℓ > ℓ* (+1.4 at 31.6 nm, +23 at 1 mm). The flip point is the result (PRELIMINARY): the theory leaves ℓ free, and Pedalino 2026 alone cannot close or open B1 without a bound on ℓ.
+
+## v3: geometry settled (2026-12-08, PRELIMINARY)
+
+- Prereg v3 addendum (functional, branch model, range, verdict rule): [oppenheim-window-prereg-2026-12-08.md](oppenheim-window-prereg-2026-12-08.md), v3 section (`7f1b85c`, committed before the script was run).
+- Script: [physics/oppenheim_window_v3.py](physics/oppenheim_window_v3.py). Plot: [physics/oppenheim_window_v3_2026-12-08.png](physics/oppenheim_window_v3_2026-12-08.png). Raw output: `/workspace/uft-work/runs/phy130/results_v3.json` (not committed).
+- **Kernel convention:** K_ℓ has Fourier transform exp(−k²ℓ²), i.e. each density smoothed by a Gaussian of standard deviation ℓ (kernel standard deviation √2 ℓ). The prereg limit formulas assume this.
+
+### Functional used (CITED / DERIVED)
+
+- **CITED:** OS26 Eqs (92)–(94) and the static decoherence coefficient D_decoh,stat(k) = 8π²G²(α−β) + (3α−β)/(4α(α−3β)k⁴); trade-off Eq (102), D C ≥ 25/18; OS26 p. 14: ⟨ΦΦ⟩ ∼ δ(0) "would need smearing with a smooth function".
+- **DERIVED:** floor D(ℓ) = (25/9)(4πG)² τ [I(0) − I(s)] / c³, where I(r) = ∫∫ρ(x)K_ℓ(x−y)ρ(y−r)d³x d³y. This is the v2 formula with V_eff = M²/[I(0) − I(s)].
+- **Cluster:** uniform sphere, 8 nm diameter (CITED), M = 172 kDa (CITED), separation s = 133 nm (CITED grating period), τ = 12.3 ms (DERIVED, 2L/v).
+- **Computation:** I(r) is evaluated exactly in Fourier space (sphere form factor, Gaussian kernel, sinc cross-term), on a 2·10⁶-point k grid.
+- **Centre-of-mass wave-packet widths drop out of the primary functional:** the rate depends only on the ket-minus-bra displacement of the cluster, which exceeds the cluster radius R = 4 nm over almost the whole flight. The saturated rate was applied over all of τ, which is conservative toward OPEN by about 6%.
+
+### Result across the allowed range ℓ ∈ [1e-15 m, 1e-3 m]
+
+| ℓ | V_eff (m³) | Floor D | Margin | B1 |
+|---|---|---|---|---|
+| 1e-15 m (limit, V_p) | 2.7e-25 | 2.7e-64 | −2.32 | CLOSED |
+| 1 nm | 4.5e-25 | 1.6e-64 | −2.09 | CLOSED |
+| 3.2 nm | 2.2e-24 | 3.3e-65 | −1.41 | CLOSED |
+| 10 nm | 4.7e-23 | 1.6e-66 | −0.08 | CLOSED (marginal) |
+| **ℓ\* = 10.64 nm** | **5.6e-23** | **1.3e-66** | **0** | **flip** |
+| 31.6 nm | 1.4e-21 | 5.1e-68 | +1.41 | OPEN |
+| 100 nm | 1.2e-19 | 5.8e-70 | +3.35 | OPEN |
+| 1 µm | 1.0e-14 | 7.2e-75 | +8.26 | OPEN |
+| 1 mm | 10 | 7.2e-90 | +23.3 | OPEN |
+
+- **Granularity:** a uniform sphere is a lower bound on the floor below the atomic scale (true density is more concentrated). That cannot turn CLOSED into OPEN.
+- **Secondary 1/k⁴ term:** at most 3e-23 of the local term at the ceiling D (1e-26 near the flip), so it is negligible and not included.
+
+### Checks
+
+- **Dimensional:** the SI result and the natural-unit evaluation (G = ℓ_P², mass as Mc/ħ, rate per unit length 1/(cτ)) agree to ratio 1.0000000000000002 (D = 2.48e-64 at ℓ = 0.2 nm).
+- **ℓ → 0:** V_eff → V_p = 2.68e-25 m³ (ratio 1.09 at ℓ = 0.2 nm, corrections of order ℓ/R), reproducing the v2 particle-volume case, margin −2.32.
+- **R ≪ ℓ ≪ s:** V_eff = 1.218e-21 at ℓ = 30 nm against 8π^{3/2}ℓ³ = 1.203e-21 (1.3%).
+- **v2 d³ case:** V_eff(ℓ = 37.5 nm) = 2.47e-21 against d³ = 2.35e-21 (5%, from the cross term), reproducing the v2 margin +1.62.
+- **ℓ ≫ s:** V_eff/(8π^{3/2}ℓ³) grows (21 at 0.3 µm, 2.3e6 at 0.1 mm), as the cross-term cancellation requires.
+- The rough estimate in the prereg disclosure (ℓ ≈ 10 nm) is confirmed by the computation (10.6 nm).
+
+### Alternative functional (OSSW23 Eq E16 as printed, not primary)
+
+Using expectation densities ⟨m⟩_L = cluster ⊗ |ψ_L|² with the Gaussian-equivalent cluster, ℓ = 0, σ_x = 10 nm (UNVERIFIED: the press-release localisation figure, not stated in the paper) and σ_z = 250 fm (CITED, the longitudinal coherence length 160–350 fm):
+- **Vertical width σ_y = 8 nm (minimum):** floor 1.1e-65, margin −0.92, CLOSED.
+- **σ_y = 0.5 mm (slit height):** floor 1.8e-70, margin +3.87, OPEN.
+- σ_y itself is not stated in the paper (UNVERIFIED), so this version cannot decide. It is also not the theory's own path-integral/master-equation form.
+
+### Wave-packet widths used
+
+None enters the primary result (saturated regime). Where used (alternative only): σ_x ≈ 10 nm (UNVERIFIED press-release value; the paper's ħ/σ_q = 10 nm is a fit parameter), σ_z = 160–350 fm longitudinal coherence (CITED P26), σ_y unspecified (bracketed 8 nm to 0.5 mm).
+
+### Meaning
+
+The geometry question reduces to one number the theory does not fix: ℓ* = 10.6 nm. If the gravitational noise kernel is smeared below about 10 nm, Pedalino 2026 closes B1, and if it is smeared above, B1 stays open. Any independent bound on ℓ (another interferometer or a short-range gravity test) that lands on either side of 10.6 nm would settle B1.
+
+PRELIMINARY. v2 and v1 sections below are retained.
+
+---
+
+# v2 (superseded by v3 for the geometry question)
+
 B1 OPEN by +1.6 orders under the pre-registered primary geometry (derived normalisation, V = d³, smeared density), PRELIMINARY; but CLOSED under two tighter and physically plausible geometries (N^{2/3} packing factor: −1.0; V = particle volume: −2.3), so the verdict is set by the volume convention, not by the normalisation. This supersedes the v1 B1 FAIL (−0.5), which came from an anchor that had the wrong prefactor.
 
 ## v2: normalisation settled (2026-12-08, PRELIMINARY)
