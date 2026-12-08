@@ -19,9 +19,9 @@ Source: [size-and-delay-residual-2026-12-06.md](size-and-delay-residual-2026-12-
 | 2.00 | 1.14×10⁻¹² | yes (minimum over the table) |
 | 3.00 | 1.26×10⁻¹² | yes |
 
-The task's "roughly 1–4 pm" matches the PHY-106 summary "≈ 1.2–4.4×10⁻¹² m" for the rotor regime ħ̃ ≈ 0.25–1.8. Two corrections:
-- The results file also has **7.13 pm at ħ̃ = 0.15**. That row is outside the rotor regime: [rotor-spectrum-2026-12-06.md](rotor-spectrum-2026-12-06.md) notes the collective-coordinate picture collapses to a tunnelling splitting for ħ̃ ≲ 0.2 (UNVERIFIED limit). I include it below as the most favourable case anyway.
-- The minimum size is about **1.14 pm**, not ~2.9 ƛ_C rounded up to 1.2 pm. Nothing in the table is smaller.
+The PHY-106 summary quoted the rotor regime only: ħ̃ ≈ 0.25–1.8, **≈ 1.2–4.4 pm** (3–11 ƛ_C). Two points on the numbers used here:
+- **Why the upper end is 7.13 pm and not 4.4 pm.** 7.13 pm is the ħ̃ = 0.15 row of the same results file. It is **outside the rotor regime** (the rotor-spectrum note says the collective-coordinate picture degrades to a tunnelling splitting for ħ̃ ≲ 0.2, UNVERIFIED limit). It is not PHY-106's quoted range. I include it only as the **most favourable case** for the loophole, to show that even the largest size in the file fails. The size definition (R = 2.185 L_unit, rms) is unchanged. The rotor-regime range stays 1.14–4.40 pm; the minimum is 1.14 pm (ħ̃ = 2.0, a hair below the PHY-106 summary's rounded 1.2).
+- **The metre scale is not derived.** The model has no length scale of its own. The size in metres comes from inserting the electron mass (M_gs = m_e c²) and a chosen ħ̃ (L_unit = ƛ_C·M_gs/ħ̃). So R0 here is **downstream of the "knot = electron" identification, which already failed in PHY-101 (excited-lepton limits) and PHY-106 (size vs g−2 and contact limits, 6.5–8.3 orders)**. This branch is a consequence of that failure, not independent evidence.
 
 ## 2. Bounds (CITED, re-fetched this session)
 - **XENONnT, PRL 136, 120201 (2026)**, [arXiv:2506.05507](https://arxiv.org/abs/2506.05507) v2, fetched this session: "R0 > 4.9 × 10⁻¹⁰ m [4.5 × 10⁻¹⁰ m] at 90 % C.L. [95 % C.L.]". **Confirmed.** The paper also says the DP rate scales "by the leading term proportional to R0⁻³".
@@ -48,6 +48,8 @@ XENONnT 90% bound 4.9×10⁻¹⁰ m: 69× (7.13 pm), 111× (4.40 pm), 430× (1.1
 **Only marginal case:** the weakest bound, the Cu heat leak (R0 ≳ 4.6 pm), is met only by the 7.13 pm row, which is outside the rotor regime. The X-ray bounds exclude every row.
 
 ## 5. Verdict (one line)
-**FAIL.** Even the largest PHY-106 knot size (7.13 pm) is 63× below the XENONnT 95% bound, and the rotor-regime sizes (1.14–4.40 pm) are 102–395× below it. Setting R0 from the knot size leaves the exclusion about as strong as for Penrose's own 4.3 pm in Cu (104.7× below XENONnT 95%). The loophole is closed.
+**FAIL: dead as a prediction; open only with R0 as a free parameter.** Even the largest PHY-106 knot size (7.13 pm) is 63× below the XENONnT 95% bound, and the rotor-regime sizes (1.14–4.40 pm) are 102–395× below it. Setting R0 from the knot size leaves the exclusion about as strong as for Penrose's own 4.3 pm in Cu (104.7× below XENONnT 95%).
 
-Labels: CITED (knot sizes from the repo files, XENONnT from arXiv, other bounds from the PHY-121 note), DERIVED (ratios, cube-root factors), ASSUMED (R0 = knot rms size, Markovian DP), UNVERIFIED (validity of the ħ̃ = 0.15 row). PRELIMINARY.
+**Honest caveat (the one real loophole).** The XENONnT limit is driven mainly by nucleons (the xenon nuclei and the electron–nucleus cancellation structure in the paper's model), whereas the knot here is identified with the **electron**. If the knot is only the electron, the nucleon smearing length R0 is not determined by it. Giving each species its own R0 is therefore **untested**, but it adds parameters (one R0 per species), which breaks Dan's "constants emerge" rule. R0 ≳ 450 pm is not excluded by anything above, but then R0 is a free parameter with no measured anchor. That is why the verdict is "dead as a prediction; open only with R0 as a free parameter" (wording suggested by Claude's review of this note).
+
+Labels: CITED (knot sizes from the repo files, XENONnT from arXiv, other bounds from the PHY-121 note), DERIVED (ratios, cube-root factors), ASSUMED (R0 = knot rms size, Markovian DP), UNVERIFIED (validity of the ħ̃ = 0.15 row; that XENONnT is nucleon-dominated, from the model description, not re-derived). PRELIMINARY. Revised 2026-12-07 after Claude's review.
