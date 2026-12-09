@@ -77,3 +77,5 @@ Prereg: `d0-heating-edge-prereg-2026-12-09.md` (commit 3df5c59, pushed before co
 Derive from OS26 (p. 13, the Φ-variance smoothing) whether it smears the coupling m̂ (the PHY-147/149 assumption) or only the D0 kernel. The second reading gives D2 ∝ e^{+k²ℓ²} and restores the original exclusion.
 
 No independent review yet.
+
+**PHY-151 pointer (2026-12-09):** PHY-149 reproduced by a multiplicative DP-scaling chain (27.04 vs 27.07 pm); the X-ray ceiling raises the window lower edge to ~6 nm: [xray-d0-edge-results-2026-12-09.md](xray-d0-edge-results-2026-12-09.md).

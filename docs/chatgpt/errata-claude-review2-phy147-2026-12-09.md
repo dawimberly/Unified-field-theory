@@ -68,3 +68,5 @@ The only live falsifier is the short-range deficit, an erf(r/2ℓ)/r potential. 
 
 ## 7. Next check (NOT run)
 Add D0 momentum-diffusion bounds to the script, with the same Gaussian ℓ and form factors: LPF TM heating with the shared budget (**largely done in PHY-149**, which gives 27–31 pm) plus the **X-ray emission bound**. Pre-register first. Recompute the lower edge, check it against PHY-134's ≈ 10 nm, resolve the ~0.15 nm vs 27–31 pm tension, and read arXiv 2611.38148 at the same time.
+
+**PHY-151 pointer (2026-12-09):** the X-ray ceiling and the resolution of the 0.15 nm vs 27 pm tension are in [xray-d0-edge-results-2026-12-09.md](xray-d0-edge-results-2026-12-09.md): lower edge 6.2 nm (5.1-8.6 nm), tension resolved, PHY-149 not in error.
