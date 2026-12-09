@@ -1,5 +1,5 @@
 # PHY-151: X-ray emission ceiling on Gaussian-smeared CQ D0 (PRELIMINARY). Prereg xray-d0-edge-prereg-2026-12-09.md
-import numpy as np, json
+import numpy as np, json, os
 trap=getattr(np,'trapezoid',None) or np.trapz
 def quad(f,a,b):
     k=np.linspace(a,b,2000001)[1:]
@@ -39,6 +39,12 @@ def sig_P(S): return ((16*np.sqrt(np.pi)/3)*hbar*G*SumNm2/(S*M**2))**(1/3)
 sP_tot=sig_P(S_tot); sP_0075=sig_P(0.075e-30); sP_52=sig_P((5.2e-15)**2)
 out['sigmaP']=dict(total_1p74=sP_tot,dS0p075=sP_0075,Sa5p2=sP_52,ratio_to_helou_40p1=sP_52/40.1e-15,ratio_to_helou_285p5=sP_0075/285.5e-15,
   rate_ratio_mine_over_helou=(sP_52/40.1e-15)**3, two_pi=2*np.pi)
+# ---- CSL cross-check (Claude PHY-152): lambda = c0 D0 m0^2/(4 pi^{3/2} l^3), r_C = l; XENONnT lambda/r_C^2 < 3.7e-3 (95%), 3.0e-3 (90%)
+m0=1.66053906660e-27  # nucleon/atomic mass unit (NIST, CITED); convention as Claude's CSL relation
+def l_csl(lim,c0=1.0,kap=1/8,c=0.0):
+    D0min=kap/D2max(c)
+    return (c0*D0min*m0**2/(4*np.pi**1.5*lim))**(1/5)
+out['CSL_crosscheck_Claude']=dict(limit_95=l_csl(3.7e-3),limit_90=l_csl(3.0e-3),D0min=(1/8)/D2max(0.0),note='lambda=c0 D0 m0^2/(4 pi^1.5 l^3), r_C=l (Claude); XENONnT arXiv 2506.05507 summary')
 # ---- X-ray edges
 k_g=1e3*eV/(hbar*c_l)   # photon wavenumber at 1 keV
 def lX(Rb,kap,c0,c,D2=None):
@@ -78,7 +84,14 @@ ch['step2_after_Helou_normalisation']=ch['step1_after_conversion']*ch['sigma_rep
 ch['budget_factor_on_l']=(sP_tot/sP_0075)**0.6
 ch['step3_after_total_noise_budget']=ch['step2_after_Helou_normalisation']*ch['budget_factor_on_l']
 ch['direct_point_nucleus_formula_l']=(3*hbar*1.0*(1/8)*sP_tot**3/(32*np.pi**2*G*D2max(0.0)))**0.2
-phy149=json.load(open('/workspace/uft-work/runs/phy149/results.json'))['res']['mass|c=0.0|k=1/8|c0=1.0|A']['l_min']
+# PHY-149 approach-A edge (mass reading, c=0, kappa=1/8, c0=1): constant printed by physics/phy149_d0_heating_edge.py (CITED from repo PHY-149 results note)
+PHY149_EMBEDDED=2.707078512021374e-11
+_p149=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','runs','phy149','results.json')
+try:
+    phy149=json.load(open(_p149))['res']['mass|c=0.0|k=1/8|c0=1.0|A']['l_min']; _src='runs/phy149/results.json (relative)'
+except Exception:
+    phy149=PHY149_EMBEDDED; _src='embedded constant'
+ch['PHY149_source']=_src
 ch['PHY149_l_min_A_c0_k1/8']=phy149
 ch['chain_over_PHY149']=ch['step3_after_total_noise_budget']/phy149
 ch['RESOLVED_within_1p3']=bool(abs(np.log(ch['chain_over_PHY149']))<np.log(1.3))

@@ -65,3 +65,5 @@ Note that Claude's X-ray 9 nm figure survives for a different reason: two errors
 ## Assumptions and limits (PRELIMINARY)
 
 ASSUMED: incoherent emission from atoms; XENONnT spectral shape (R0 >> orbit radii) equals the CQ shape for l >> 0.5 nm; Majorana/Donadi in the Penrose convention (stated for Donadi by Piscicchia; Majorana uses the same rate formula, not independently verified); the Gaussian-smeared ultra-local ansatz only; D2_max saturated at kappa/D0. UNVERIFIED: Helou's DP formula was reconstructed from garbled text (it reproduces both published numbers); Claude's exact inputs for 0.15 nm. OS26 p. 13 coupling-vs-kernel smearing is still queued. No tau_c paper change.
+
+**SEE ERRATA (PHY-152):** [errata-claude-review-phy151-2026-12-09.md](errata-claude-review-phy151-2026-12-09.md) — edge ~6.2 nm only for the frame-fixed, temporally white, mass-proportional Gaussian CQ model; 95% sweep is 5.13-8.14 nm, 90% sweep 5.40-8.56 nm (the quoted 5.1-8.6 nm mixed CLs); "~9 nm confirmed" is not independent confirmation; Braccini et al. DO analyze Panda.
