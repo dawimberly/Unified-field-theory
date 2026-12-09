@@ -1,3 +1,4 @@
+# PHY-156 fix: D timelike branch stores the AMPLITUDE (1+s^2|z|)^-4 so that g**2 = power (1+s^2|z|)^-8 (PHY-155 stored the power, squared twice).
 # PHY-155: covariant form factor f(p^2) on the matter vertex vs the X-ray observable (PRELIMINARY). Prereg covariant-formfactor-prereg-2026-12-09.md
 import numpy as np, json
 hbar=1.054571817e-34; G=6.67430e-11; c_l=299792458.0; eV=1.602176634e-19   # NIST (CITED)
@@ -12,7 +13,7 @@ def Ifix(l): return 3*np.pi**1.5/(2*l**5)
 fam={
  'B_exp(-s^4 z^2) (entire, even, bounded both signs)':lambda z,s: np.exp(-np.clip(s**4*z**2,0,600)),
  'C_(1+s^4 z^2)^-3 (Lee-Wick-like, complex poles)':lambda z,s: (1+s**4*z**2)**-3.0,
- 'D_(1+s sqrt z)^-8 (cut on timelike axis)':lambda z,s: np.where(z>=0,(1+s*np.sqrt(np.abs(z)))**-8.0,(1+s**2*np.abs(z))**-8.0),
+ 'D_(1+s sqrt z)^-8 (cut on timelike axis)':lambda z,s: np.where(z>=0,(1+s*np.sqrt(np.abs(z)))**-8.0,(1+s**2*np.abs(z))**-4.0),
  'E_theta(z) exp(-s^2 z) (zero on timelike)':lambda z,s: np.where(z>=0,np.exp(-np.clip(s**2*z,0,600)),0.0),
 }
 def Istat(g,s):
@@ -49,7 +50,7 @@ for E in [1.0,10.0,100.0]:
                                 max_abs_f_timelike=float(np.max(np.abs(g(z,s)))))
 out['ratios_at_l_6p17nm']=res
 # edges: lowest l with D0max_cov(l,E) >= D0min ; D0max_cov = Cn/I_cov
-ls=np.logspace(-10,-3,57); ed={}
+ls=np.logspace(-10,-2,65); ed={}   # PHY-156: ceiling raised 1 mm -> 10 mm
 for E in [1.0,10.0,100.0]:
     kg=E*1e3*eV/(hbar*c_l)
     # A (Claude): D0max_cov = D0max_fixed * exp(-k^2 l^2), analytic
@@ -66,4 +67,4 @@ for E in [1.0,10.0,100.0]:
 out['edges_D0max_ge_D0min']=ed
 out['frame_fixed_control']=dict(edge_l=(3*(1/8)/D2max*hbar/(32*np.pi**2/3*0+32*np.pi**2*G)*Rb**3)**0.2 if False else float((3*hbar*D0min*Rb**3/(32*np.pi**2*G))**0.2))
 print(json.dumps(out,indent=1,default=float))
-json.dump(out,open('/workspace/uft-work/runs/phy155/results.json','w'),indent=1,default=float)
+json.dump(out,open('/workspace/uft-work/runs/phy156/results_fixed.json','w'),indent=1,default=float)

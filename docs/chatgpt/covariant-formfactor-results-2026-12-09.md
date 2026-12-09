@@ -1,5 +1,7 @@
 # PHY-155 results: Lorentz-invariant form factor f(p^2) on the matter vertex (2026-12-09, PRELIMINARY)
 
+> **SEE ERRATA (PHY-156):** [errata-claude-review-phy155-2026-12-09.md](errata-claude-review-phy155-2026-12-09.md) (Claude review of PHY-155, 2026-12-09). PHY-155 shows a **kinematic obstruction, not a universal exclusion**: "covariant CQ gravity, smeared or unsmeared, is excluded" is UNSOUND at that breadth. The single-energy 1/10/100 keV crossings are toy comparisons (XENONnT fits 1-140 keV); the universal 0.752 (k_gamma l)^3 bound does not hold for every matched profile; the cut-plane profile D squared its timelike power twice (fixed: 1 keV ratio 1.38e5; toy crossings 2.30 um, 72.7 um, 2.30 mm).
+
 Prereg: [covariant-formfactor-prereg-2026-12-09.md](covariant-formfactor-prereg-2026-12-09.md) (commit d4fdad5, pushed before the derivation). Script: physics/phy155_covariant_formfactor.py (raw: /workspace/uft-work/runs/phy155/results.json). Literature fetched this session: Tomboulis hep-th/9702146, Modesto arXiv 1107.2403, Biswas et al. arXiv 1110.5249, Wikipedia "Paley-Wiener theorem" (Schwartz/Hormander statement). All values labelled; PRELIMINARY.
 
 ## Verdict: **NO**
