@@ -1,5 +1,8 @@
 # PHY-149 results: D0-localisation heating lower edge, Gaussian-smeared CQ gravity (2026-12-09, PRELIMINARY)
 
+> **Cross-reference (PHY-150):** [errata-claude-review2-phy147-2026-12-09.md](errata-claude-review2-phy147-2026-12-09.md) (Claude second review of PHY-147). Claude's DP-mapped estimate of the LPF heating/momentum-diffusion lower edge is ≈ 0.15 nm, about 5× above this note's 27–31 pm (direct lattice calculation); unresolved. Claude also quotes an X-ray emission bound (σ_DP > 4.94e5 fm → ≈ 9 nm; UNVERIFIED-by-us), not used here.
+
+
 Prereg: `d0-heating-edge-prereg-2026-12-09.md` (commit 3df5c59, pushed before compute). Code: `physics/phy149_d0_heating_edge.py`. Raw: /workspace/uft-work/runs/phy149/ (results.json, run.log, margin_primary.txt, H_mass.txt, H_atom.txt, sources.txt, arXiv 1606.03637 and 2203.01982 text). Follows Significant item 1 of the PHY-148 errata.
 
 ## Verdict: **PASS — a heating-based lower edge exists, and Claude's 18–27 pm estimate is CONFIRMED.**

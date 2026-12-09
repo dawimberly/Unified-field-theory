@@ -1,5 +1,8 @@
 # PHY-147 results: Gaussian-smeared CQ gravity, ℓ window from the LPF × (Panda, Pedalino) squeeze (2026-12-08, PRELIMINARY)
 
+> **SEE ERRATA (PHY-150):** [errata-claude-review2-phy147-2026-12-09.md](errata-claude-review2-phy147-2026-12-09.md) (Claude second review of PHY-147, 2026-12-09). SOUND WITH CORRECTIONS on "a window exists"; **UNSOUND on the quoted 0.2 pm lower edge** (D0 bounded only by contrast loss; D0 momentum-diffusion/heating not bounded). PHY-149 direct LPF heating run: 27–31 pm; Claude's DP-mapped LPF-alone estimate ≈ 0.15 nm, X-ray ≈ 9 nm (UNVERIFIED, unresolved). PASS is limited to the ultra-local single-ℓ family. Possible prior art: arXiv 2611.38148.
+
+
 > **SEE ERRATA:** [errata-claude-review-phy147-2026-12-08.md](errata-claude-review-phy147-2026-12-08.md) (Claude review of PHY-147 = PHY-148, 2026-12-09). SOUND WITH CORRECTIONS: the D0-localisation heating channel on the LPF test mass is missing; estimate ℓ_min ≈ 18–27 pm (~100× the 0.2 pm decoherence edge), ESTIMATE/UNVERIFIED. Window remains nonempty. Smearing m̂ in the rest frame is non-covariant.
 
 
