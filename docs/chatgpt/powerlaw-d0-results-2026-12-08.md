@@ -1,5 +1,8 @@
 # PHY-143 results: power-law D0 vs unsmeared Newton drift (2026-12-08, PRELIMINARY)
 
+> **SEE ERRATA:** [errata-claude-review-phy143-2026-12-08.md](errata-claude-review-phy143-2026-12-08.md) (Claude review of PHY-143 = PHY-144, 2026-12-08). SOUND WITH CORRECTIONS: restate as "the 35–50 µm edge is conditional on a faster-than-power-law D0"; PASS covers OSSW's non-covariant model, not OS26; n = 0 PASS not established; "25 orders" is a necessary-condition floor. Branch M headlines are conditional on A1; report Branch P (FAIL, edge general) alongside.
+
+
 Prereg: `powerlaw-d0-prereg-2026-12-08.md` (commit a6ad5b2, pushed before any compute). Code: `physics/phy143_powerlaw_d0.py`. Raw: /workspace/uft-work/runs/phy143/ (2605.05375, 2203.01982 PDFs + text, results.json, run.log). G = 6.67430e-11 m³ kg⁻¹ s⁻² (CITED, NIST CODATA page fetched this session).
 
 ## Verdict: **PASS** (primary branch). The PHY-137 Eöt-Wash upper edge is NOT general.
