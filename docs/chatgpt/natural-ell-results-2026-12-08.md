@@ -1,3 +1,5 @@
+> **SEE ERRATA:** [errata-claude-review-3-2026-12-08.md](errata-claude-review-3-2026-12-08.md) (Claude review 3, 2026-12-08). **PHY-136: UNSOUND.** The reduced-Planck conversion was inverted: reduced mass gives 105/116 µm, not 21/23 µm; no zero-parameter principle lands in the window, so PHY-136 FAILS its own rule.
+
 **PASS by the letter of the rule, but tensioned (PRELIMINARY).** Two principled, zero-parameter candidates land inside (10.6 nm, 1 mm]: the Cohen–Kaplan–Nelson holographic UV cutoff ℓ = √(ℓ_P c/H0) = 47 µm, and the dark-energy cutoff ℓ = (ħc/u_Λ)^{1/4} = 88 µm. These are one piece of physics (the CKN vacuum energy Λ⁴ ≈ dark-energy density), not two independent hits. Both primaries are excluded by the Eöt-Wash 1/r² test **if** the Newtonian coupling is smeared at ℓ, and CQ positivity says it must be (DERIVED below). Only the reduced-Planck-mass CKN variant (21–23 µm) survives that test. Separately, OP25's crude CQ energy budget, taken at face value, excludes the whole window (it needs ℓ ≳ 0.3 m). None of the CQ-native candidates lands in the window.
 
 # PHY-136 results: a natural home for the CQ smearing length ℓ? (2026-12-08, PRELIMINARY)

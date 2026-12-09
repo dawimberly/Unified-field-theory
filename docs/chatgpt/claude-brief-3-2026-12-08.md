@@ -218,7 +218,6 @@ It is decisive overall if at least one setup is decisive at both ℓ values.
 
 **Origin of N^{2/3}.** It is a wavepacket-volume heuristic in Grudka et al. p. 11 (volume N^{1/3}d × N^{1/3}d × r), not the master equation evaluated on a rigid body. It is not reproduced in any regime.
 
-**Verdict: UNDETERMINED BY THEORY was not needed.** The published coupling fixes p = 0 once ℓ is set.
 
 Results commit: 629b713.
 
@@ -267,7 +266,7 @@ Results commit: 71ca1c7.
 **Data (Lee et al., PRL 124, 101101, arXiv:2002.11761; CITED):**
 - Platinum test bodies: detector 54 µm thick, attractor 99 µm.
 - Separations 52 µm–3.0 mm; 95 torque measurements; Yukawa scanned at 66 values of λ.
-- "Any gravitational-strength Yukawa … λ < 38.6 µm."
+- Gravitational-strength Yukawa interactions are excluded for λ ≥ 38.6 µm (paper wording: "… must have λ < 38.6 µm").
 - The ±α limits and torque values are in the Supplemental Material, which could not be fetched (403). **No residual fit was done.**
 
 **Exclusion curve.** Digitised from the PDF's vector drawing commands (the edge of the "this work" polygon in Fig. 5). Gate: |α| = 1 at λ = 38.4 µm vs the quoted 38.6 µm.

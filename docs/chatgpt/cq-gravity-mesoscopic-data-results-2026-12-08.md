@@ -1,3 +1,5 @@
+> **SEE ERRATA:** [errata-claude-review-3-2026-12-08.md](errata-claude-review-3-2026-12-08.md) (Claude review 3, 2026-12-08). PHY-134: SOUND WITH CORRECTIONS (assumed readings; conditional on LVK).
+
 **FAIL (PRELIMINARY): classical (CQ) gravity stays ALLOWED for every kernel smearing ℓ in (10.6 nm, 1 mm] under the primary variant G. The mesoscopic data alone never conflict at any ℓ. The N^{2/3} packing factor (CITED, not derived) is the missing factor that decides it; any factor N^p with p ≥ ≈0.30 would close the whole range.**
 
 # PHY-134 results: does correctly scaled CQ gravity already conflict with mesoscopic measurements for ℓ > ℓ*? (2026-12-08, PRELIMINARY)

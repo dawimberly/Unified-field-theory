@@ -1,3 +1,5 @@
+> **SEE ERRATA:** [errata-claude-review-3-2026-12-08.md](errata-claude-review-3-2026-12-08.md) (Claude review 3, 2026-12-08). PHY-135: SOUND WITH CORRECTIONS (clarify the smearing convention).
+
 **OPEN (PRELIMINARY): CQ gravity's own master equation gives p = 0 for a rigid body of N point masses throughout 10.6 nm < ℓ < 1 mm, on both the decoherence and diffusion sides. The allowed window stays (10.6 nm, 1 mm]. The earlier N^{2/3} came from a different setup: a heuristic wavepacket-volume count in Grudka et al. 2024, not a lattice sum.**
 
 # PHY-135 results: extra N^p for rigid bodies in CQ gravity (2026-12-08, PRELIMINARY)

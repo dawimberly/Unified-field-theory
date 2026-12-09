@@ -1,3 +1,5 @@
+> **SEE ERRATA:** [errata-claude-review-3-2026-12-08.md](errata-claude-review-3-2026-12-08.md) (Claude review 3, 2026-12-08). PHY-130: v1 UNSOUND; v2 UNSOUND as a verdict; v3 SOUND WITH CORRECTIONS (ℓ* conditional on the LVK scalar ceiling and the 4π/8π factor).
+
 B1 verdict flips inside the theory-allowed smearing range: CLOSED for smearing length ℓ < ℓ* = 10.6 nm (margin −2.3 at ℓ → 0, −0.08 at 10 nm), OPEN for ℓ > ℓ* (+1.4 at 31.6 nm, +23 at 1 mm). The flip point is the result (PRELIMINARY): the theory leaves ℓ free, and Pedalino 2026 alone cannot close or open B1 without a bound on ℓ.
 
 ## v3: geometry settled (2026-12-08, PRELIMINARY)

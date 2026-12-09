@@ -1,3 +1,5 @@
+> **SEE ERRATA:** [errata-claude-review-3-2026-12-08.md](errata-claude-review-3-2026-12-08.md) (Claude review 3, 2026-12-08). PHY-133: SOUND WITH CORRECTIONS (kill test conditional on the LVK ceiling).
+
 **FAIL at the pre-registered operating points: no real setup is decisive at either ℓ = 1 nm or ℓ = 100 nm.** The classical-gravity side is never the bottleneck: for micron-size diamonds, Oppenheim-type CQ gravity (B1 ceiling) predicts a minimum decoherence rate of about 1e12 s⁻¹ (coherence time ≲ 1 ps) at both test lengths, 1e12–1e15 times above the setups' environmental rates. The quantum-gravity side fails in each case: the Bose 2017 numbers are washed out by their own collisional decoherence, the Schut–Mazumdar 2025 operating points sit 4–25% below the entanglement threshold, and Pedalino 2026 gives Φ ≈ 1.5e-13 rad. PRELIMINARY.
 
 # Quantum vs classical gravity predictor for real GME setups (PHY-133, 2026-12-08, PRELIMINARY)

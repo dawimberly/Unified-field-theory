@@ -1,3 +1,5 @@
+> **SEE ERRATA:** [errata-claude-review-3-2026-12-08.md](errata-claude-review-3-2026-12-08.md) (Claude review 3, 2026-12-08). PHY-137: SOUND WITH CORRECTIONS (quote ℓ_max ≈ 35–50 µm; −α limit unseen; the 21/23 µm candidates are invalid, see errata).
+
 **SURVIVES (PRELIMINARY): the reduced-Planck candidates ℓ = 21 µm and 23 µm are ALLOWED by Eöt-Wash 2020 under every kernel and both mapping methods. The CKN 47 µm, 52 µm and dark-energy 88 µm candidates are EXCLUDED. ℓ_max ≈ 43 µm (Gaussian, primary); 38 µm (Lorentzian); 45 µm (top-hat).**
 
 # PHY-137 results: smeared-Newton CQ gravity vs Eöt-Wash short-range data (2026-12-08, PRELIMINARY)
