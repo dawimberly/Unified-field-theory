@@ -1,3 +1,5 @@
+> **SEE ERRATA (review 4):** [errata-claude-review-4-2026-12-08.md](errata-claude-review-4-2026-12-08.md) (Claude review 4, PHY-142, 2026-12-08). Do not use c·τ_c = 0.04–0.27 nm as a derived length (τ_c 0.35–0.9 as is UNSOUND as a window), and do not use L₀ = 0.28 nm or the g = 1 lengths as derived (ASSUMED conditional inputs).
+
 # PHY-139 results: does the knot model produce a gravity-smearing length in (10.6 nm, 43 µm]? (2026-12-08, PRELIMINARY)
 
 Prereg: [knot-model-lengths-prereg-2026-12-08.md](knot-model-lengths-prereg-2026-12-08.md) (commit e753d36, pushed before any number was computed). Script: [physics/phy139_model_lengths.py](physics/phy139_model_lengths.py). Raw: `/workspace/uft-work/runs/phy139/` (inputs.txt, results.json, run.log). Under [METHODS.md](METHODS.md). The τ_c working paper was not touched.

@@ -1,3 +1,5 @@
+> **SEE ERRATA (review 4):** [errata-claude-review-4-2026-12-08.md](errata-claude-review-4-2026-12-08.md) (Claude review 4, PHY-142, 2026-12-08). **g = 1 and L₀: UNSOUND as derived quantities;** OK only as ASSUMED conditional inputs. g = 1 was set by hand; PHY-91's g = 1.363 differs from it by 36 %, and the two anchors disagree by 2.7×10³.
+
 # Does anchoring the release barrier to an ionization energy fix the SI scale? (PHY-90, 2026-12-06)
 
 Script [`physics/barrier_anchor.py`](physics/barrier_anchor.py), results [`physics/barrier_anchor_results.txt`](physics/barrier_anchor_results.txt),

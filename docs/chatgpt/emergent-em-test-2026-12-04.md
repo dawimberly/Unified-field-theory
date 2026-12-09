@@ -1,3 +1,5 @@
+> **SEE ERRATA (review 4):** [errata-claude-review-4-2026-12-08.md](errata-claude-review-4-2026-12-08.md) (Claude review 4, PHY-142, 2026-12-08). **Emergent EM: SOUND WITH CORRECTIONS.** Numerical validation of known results in assumed models; e² = 38.5 vs 39.48, the 2.014 ratio and the exact E×B drift are tautological given the setup; no constant is derived.
+
 # Does the superfluid's own motion produce electromagnetism? (2026-12-04, PHY-68)
 
 Script: [physics/emergent_em_test.py](physics/emergent_em_test.py); aggregator: [physics/emergent_em_report.py](physics/emergent_em_report.py). Checkpoints and `summary.json` are in `/tmp/em` and are not committed. The commands to regenerate them are at the end.

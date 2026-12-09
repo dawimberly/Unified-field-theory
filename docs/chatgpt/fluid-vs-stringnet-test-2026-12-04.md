@@ -1,3 +1,5 @@
+> **SEE ERRATA (review 4):** [errata-claude-review-4-2026-12-08.md](errata-claude-review-4-2026-12-08.md) (Claude review 4, PHY-142, 2026-12-08). **Emergent EM: SOUND WITH CORRECTIONS.** Validation of known results in assumed models; polarizations are model-set; no constant (α) is derived.
+
 # Stage 4: keep the fluid vs drop the fluid — head-to-head (PHY-71, 2026-12-04)
 
 - **Scripts:** [physics/fluid_vortex_photon_test.py](physics/fluid_vortex_photon_test.py) (route A), [physics/stringnet_gravity_test.py](physics/stringnet_gravity_test.py) (route B), [physics/fluid_vs_stringnet_report.py](physics/fluid_vs_stringnet_report.py) (report).

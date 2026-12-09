@@ -1,3 +1,5 @@
+> **SEE ERRATA (review 4):** [errata-claude-review-4-2026-12-08.md](errata-claude-review-4-2026-12-08.md) (Claude review 4, PHY-142, 2026-12-08). **Emergent EM: SOUND WITH CORRECTIONS.** Validation of known results in assumed models; polarizations are model-set; no constant (α) is derived.
+
 # Stage 3: one combined medium — condensate + compact U(1) flux strings (PHY-70, 2026-12-04)
 
 Script: [physics/combined_medium_test.py](physics/combined_medium_test.py) · report: [physics/combined_medium_report.py](physics/combined_medium_report.py) · raw tables: [physics/combined_medium_results.txt](physics/combined_medium_results.txt) · checkpoints `/tmp/em3/*.json` (not committed).

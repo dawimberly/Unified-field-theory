@@ -1,3 +1,5 @@
+> **SEE ERRATA (review 4):** [errata-claude-review-4-2026-12-08.md](errata-claude-review-4-2026-12-08.md) (Claude review 4, PHY-142, 2026-12-08). **SOUND WITH CORRECTIONS, conditional:** unit parameters and fixed K₆,₆ interiors; the bound 2/14175 + (79/400)p − √(p(1−p))/√12 > 0 holds only for p_F < 2.4×10⁻⁷ or p_F > 0.68. The finite-matrix positivity was rebuilt independently (λ_min = +0.0199); the analytic reductions are not machine-checked.
+
 # Isolation no-go with arbitrary scalars and fixed fragment interiors
 
 **DERIVED — Continuation, November 29, 2026.** This extends the earlier unit-parameter fixed-scalar certificate. It removes the assumption that the scalar state is the original fragment Gaussian vacuum. The new finite matrix has been verified by exact BigInt integer and reduced-rational row calculations.

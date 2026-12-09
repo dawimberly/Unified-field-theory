@@ -1,3 +1,5 @@
+> **SEE ERRATA (review 4):** [errata-claude-review-4-2026-12-08.md](errata-claude-review-4-2026-12-08.md) (Claude review 4, PHY-142, 2026-12-08). **Emergent EM: SOUND WITH CORRECTIONS.** The 2 polarizations are set by the lattice gauge model; the α_R(β) errors are statistical only (free-exponent fit p = 1.34–1.73, needs L = 16/24); "1/137 is a choice" means α does not emerge.
+
 # Stage 2: compact U(1) "condensed strings" — photon, Coulomb force, coupling and monopoles (2026-12-04, PHY-69)
 
 Script: [physics/string_net_photon_test.py](physics/string_net_photon_test.py); report: [physics/string_net_photon_report.py](physics/string_net_photon_report.py). Checkpoints and `summary.json` are in `/tmp/em2` and are not committed. The commands to regenerate them are at the end.

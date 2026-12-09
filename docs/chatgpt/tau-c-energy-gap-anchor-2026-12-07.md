@@ -1,3 +1,5 @@
+> **SEE ERRATA (review 4):** [errata-claude-review-4-2026-12-08.md](errata-claude-review-4-2026-12-08.md) (Claude review 4, PHY-142, 2026-12-08). **τ_c 0.35–0.9 as: UNSOUND as a window** (upper edge ħ/E_e at V = 0.50 by construction, soft with V; lower edge bounds the angle term, not τ_c; "independent" is wrong). The 21–113 zs coherent-kernel ceilings sit 3–40× below the range. E₀ ≈ 951 eV (PHY-91) in the 731–1881 eV band is post-hoc numerology: do not use.
+
 # PHY-122: is there a measured energy gap that sets τ_c via τ_c = ħ/ΔE? (2026-12-07, PRELIMINARY)
 
 Run under [METHODS.md](METHODS.md). Papers plus arithmetic, no simulation. Every external value was fetched this session (URLs given). Labels: CITED, DERIVED, ASSUMED, FITTED (none), UNVERIFIED.
