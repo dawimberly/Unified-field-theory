@@ -1,5 +1,8 @@
 # PHY-147 results: Gaussian-smeared CQ gravity, ℓ window from the LPF × (Panda, Pedalino) squeeze (2026-12-08, PRELIMINARY)
 
+> **SEE ERRATA:** [errata-claude-review-phy147-2026-12-08.md](errata-claude-review-phy147-2026-12-08.md) (Claude review of PHY-147 = PHY-148, 2026-12-09). SOUND WITH CORRECTIONS: the D0-localisation heating channel on the LPF test mass is missing; estimate ℓ_min ≈ 18–27 pm (~100× the 0.2 pm decoherence edge), ESTIMATE/UNVERIFIED. Window remains nonempty. Smearing m̂ in the rest frame is non-covariant.
+
+
 Prereg: `gaussian-ell-squeeze-prereg-2026-12-08.md` (commit 7971850, pushed before compute). Code: `physics/phy147_gaussian_ell_squeeze.py`. Raw: /workspace/uft-work/runs/phy147/ (results.json, run.log, margin_*.txt, arXiv 1606.03637 PDF + text).
 
 ## Verdict: **PASS — a nonempty window survives: ℓ ∈ [≈ 0.1–0.3 pm, 35–50 µm]** (conditional on A2 and the model assumptions below).

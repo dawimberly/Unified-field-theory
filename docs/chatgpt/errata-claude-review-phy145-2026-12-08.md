@@ -1,5 +1,8 @@
 # Errata from Claude's review of PHY-145: OS26 n = 0 squeeze (PHY-146, 2026-12-08)
 
+> **Correction (PHY-148):** Claude retracts r* ≈ 84–117 fm as an overstatement (nucleons counted incoherently). With a smeared m̂ the nucleus is coherent for ℓ ≳ 2 fm; decoherence-only edge ~0.2 pm. See [errata-claude-review-phy147-2026-12-08.md](errata-claude-review-phy147-2026-12-08.md).
+
+
 - **Review:** Claude's referee review of [PHY-145 results](os26-n0-squeeze-results-2026-12-08.md) (results 2eb769d, prereg 80b53da), as relayed by Dan on 2026-12-08. Previous errata: [PHY-144](errata-claude-review-phy143-2026-12-08.md).
 - **Scope:** this note records the review. The PHY-145 results note is not rewritten; it gets a one-line "SEE ERRATA" pointer at the top. No new physics was run. **The τ_c working paper was not edited.**
 - **Status:** PRELIMINARY.
