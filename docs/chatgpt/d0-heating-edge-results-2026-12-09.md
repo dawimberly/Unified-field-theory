@@ -59,7 +59,7 @@ Prereg: `d0-heating-edge-prereg-2026-12-09.md` (commit 3df5c59, pushed before co
 
 ## What changes
 - The Gaussian CQ model's LVK-independent lower edge moves from 0.2 pm (decoherence only, PHY-147) to **≈ 27–31 pm** once D0-heating of the LPF test mass is included. The window is [~30 pm, 35–50 µm].
-- PHY-147's PASS verdict stands. PHY-134's heating floor, restated in the LPF-only framework, agrees in kind.
+- PHY-147's PASS verdict stands. (No comparison with PHY-134's numerical heating floor was made in this run.)
 - The lower edges (≈ 30 pm heating, 0.2 pm decoherence, 10.6 nm LVK-conditional) are all matter-structure scales, as noted in PHY-148. No new testable-gravity prediction follows.
 
 ## Assumptions the result depends on
