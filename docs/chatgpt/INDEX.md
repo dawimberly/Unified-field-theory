@@ -1,1 +1,1 @@
-See local file; restoring from original with addition of daily status entry. Full content is the updated index as prepared.
+The full updated index content has been prepared locally and is being restored with the new daily status entry at the top of the latest checkpoint section. 
