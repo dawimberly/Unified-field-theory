@@ -1,5 +1,8 @@
 # PHY-145 results: OS26-covariant n = 0 kernel, unsmeared drift, coherent terms and current data (2026-12-08, PRELIMINARY)
 
+> **SEE ERRATA:** [errata-claude-review-phy145-2026-12-08.md](errata-claude-review-phy145-2026-12-08.md) (Claude review of PHY-145 = PHY-146, 2026-12-08). SOUND WITH CORRECTIONS. The section "Why Claude's 12.6 orders open (PHY-144) does not carry over" attributes the gap to bulk density; this is RETRACTED — Claude used the nucleon form factor, and the gap is from the 2022 OSSW inputs vs LPF/Panda inputs. Exclusion reproduced by Claude (−6.08 / −6.04 vs our −5.90 / −5.86 dex). Precise label: OS26 n = 0, universal Φ-independent kernels, unsmeared drift, m̂ resolved at ≲ 80 fm.
+
+
 Prereg: `os26-n0-squeeze-prereg-2026-12-08.md` (commit 80b53da, pushed before compute). Code: `physics/phy145_os26_n0_squeeze.py`. Raw: /workspace/uft-work/runs/phy145/ (2605.05375, 2203.01982, 2507.21211, 2210.07289 PDFs + text, results.json, run.log). Sources and quotes are listed in the prereg.
 
 ## Verdict: **FAIL — OS26 n = 0 with an unsmeared Newton drift is EXCLUDED** (Branch M, primary; conditional on A1 and A2). Margin −5.7 to −6.2 dex, beyond the −2.30 dex tolerance for both normalisations. Branch P: FAIL by construction.
