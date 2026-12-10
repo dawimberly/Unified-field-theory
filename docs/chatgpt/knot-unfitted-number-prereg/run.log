@@ -1,0 +1,24 @@
+CITED (NIST CODATA 2022, fetched this session): {'alpha': 0.0072973525643, 'mu_e': 206.7682827, 'p_e': 1836.152673426, 'tau_e': 3477.23, 'hbar_eVs': 6.582119568999999e-16, 'mec2_eV': 510998.95069}
+
+A. Mode B emergent alpha_q (REPO) / measured alpha: [117.2, 92.1, 74.2] -> not within 1 %: FAIL; Mode A inserts alpha (not an output)
+
+B. Sutcliffe Table 2 values not found in fetched text: []
+   E/Q^3/4 over Q<=16: 1.170..1.228; VK proved c=(3/16)^(3/8)=0.534; Ward conjecture 1
+   mu/e = 206.768: Q^3/4 law needs Q ~ 1,191..1,271 (extrapolated far beyond Q<=16; requirement, not output)
+   tau/e = 3477.230: Q^3/4 law needs Q ~ 51,317..54,757 (extrapolated far beyond Q<=16; requirement, not output)
+   p/e = 1836.153: Q^3/4 law needs Q ~ 21,903..23,371 (extrapolated far beyond Q<=16; requirement, not output)
+   E_Q/E_1 (Q=1..16): {1: 1.0, 2: 1.634, 3: 2.287, 4: 2.861, 5: 3.401, 6: 3.862, 7: 4.354, 8: 4.835, 9: 5.282, 10: 5.735, 11: 6.139, 12: 6.506, 13: 6.87, 14: 7.277, 15: 7.716, 16: 8.114}
+   Exploratory (assignment of particle to Q is hand-chosen, so NOT counted): closest mass-pair-vs-E_Q/E_1: [(9.4, 'p/mu=8.8802', 16, 8.114), (15.1, 'p/mu=8.8802', 15, 7.716), (15.9, 'tau/p=1.8938', 2, 1.634)]
+   chance of a <1 % hit per random ratio in [1,8.11]: 0.138
+
+C. Q2/Q1 = 1.6337 vs SU(2) lattice 0++*/0++ = 1.620(14) (CITED in knot-glueball-phase2-2026-12-07, Athenodorou-Teper 2106.00364): +0.85 %, 1.0 sigma. Lattice pure-gauge value is computed, not measured -> does not count; full spectrum test FAILED (phase 2).
+
+D. t_C = hbar/(m_e c^2) = 1.2881e-21 s
+   tau_c = 0.35 as: tau_c/t_C = 271.7; 2/alpha = 274.07 (-0.9 %), 1/alpha = 137.04
+   tau_c = 0.9 as: tau_c/t_C = 698.7; 2/alpha = 274.07 (+154.9 %), 1/alpha = 137.04
+   tau_c = 0.14572 as: tau_c/t_C = 113.1; 2/alpha = 274.07 (-58.7 %), 1/alpha = 137.04
+   tau_c is a window edge / FITTED, not a measured value; the 2/alpha near-match at 0.35 as needs a factor 1/2 chosen by hand (repo labels it numerology).
+
+E. 3^(1/3) = 1.4422 ; tilt/rotor = 0.354/0.181 = 1.956 ; barrier/knot 0.1286 (REPO); e^2 = 4 pi^2 K: 39.48 vs 38.5 measured in GP sim (-2.5 %, GP units, no nature counterpart)
+
+F. D_gamma: the knot model contains no G, no CQ kernel, no gravity coupling. Only gravity-flavoured number is E3 = alpha_G=(m_e/m_P)^2, built from measured constants (not an output). No model value to compare with 3.3e-67 / 1e-71.
