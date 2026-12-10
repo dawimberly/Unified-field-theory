@@ -1,0 +1,31 @@
+m/k          T1(spin-1)   T3(spin-2)   both?
+1.0000e-03  4.763994e-02  6.194892e-13  False
+1.5849e-03  5.418025e-02  3.900428e-12  False
+2.5119e-03  6.213510e-02  2.457949e-11  False
+3.9811e-03  7.192809e-02  1.549977e-10  False
+6.3096e-03  8.414734e-02  9.775140e-10  False
+1.0000e-02  9.962213e-02  6.165263e-09  False
+1.5849e-02  1.195359e-01  3.886998e-08  True
+2.5119e-02  1.455929e-01  2.448322e-07  True
+3.9811e-02  1.802405e-01  1.538855e-06  True
+6.3096e-02  2.269094e-01  9.626974e-06  True
+1.0000e-01  2.900738e-01  5.962171e-05  True
+1.5849e-01  3.745622e-01  3.615681e-04  True
+2.5119e-01  4.829855e-01  2.102126e-03  True
+3.9811e-01  6.105331e-01  1.126993e-02  False
+6.3096e-01  7.405139e-01  5.199831e-02  False
+1.0000e+00  8.496715e-01  1.841244e-01  False
+1.5849e+00  9.237235e-01  4.399093e-01  False
+2.5119e+00  9.651157e-01  7.038202e-01  False
+3.9811e+00  9.850948e-01  8.675783e-01  False
+6.3096e+00  9.938687e-01  9.449535e-01  False
+1.0000e+01  9.975244e-01  9.777287e-01  False
+
+VALIDATION: max rel err ODE vs exact Bessel: T1 1.64e-04, T3 5.57e-03; f-form vs psi-form: T1 1.40e-04, T3 4.27e-03; flux defect max 3.07e-10
+ROBUSTNESS: max rel change base->refined (2x grid, 2x X, 10x tol) 5.45e-03
+PASS points base 46/121, refined 92/241
+
+T3 power-law fit on m/k in [1e-3,1e-1]: slope 3.995, R^2 1.00000;  T1 log-log slope there 0.388
+window with both conditions: m/k in [1.080e-02, 3.415e-01], n=46; mid point m/k=6.310e-02: T1=0.2269, T3=9.627e-06
+max T1 on grid 0.9975; T1 at m/k=1e-3: 4.7640e-02; T3 at 1e-3: 6.195e-13
+GATES OK | VERDICT: PASS
