@@ -1,0 +1,137 @@
+{
+ "target": 1.7518093998641384e-45,
+ "lo": 1.7518093998641382e-46,
+ "hi": 1.7518093998641384e-44,
+ "G": 6.6743e-11,
+ "rows": [
+  [
+   "Visser 2pi",
+   "Lambda=v",
+   "relaxed",
+   396589.41061672114,
+   2.2638844765159875e+50
+  ],
+  [
+   "Visser 2pi",
+   "Lambda=v",
+   "FS-exact",
+   454257.6961328133,
+   2.5930771701992423e+50
+  ],
+  [
+   "Visser 2pi",
+   "Lambda=v",
+   "frozen",
+   626728.3144402563,
+   3.5776056144513338e+50
+  ],
+  [
+   "Visser 2pi",
+   "Lambda=4 pi v (NDA strong coupling)",
+   "relaxed",
+   2511.4317814814563,
+   1.433621592438213e+48
+  ],
+  [
+   "Visser 2pi",
+   "Lambda=4 pi v (NDA strong coupling)",
+   "FS-exact",
+   2876.620465676128,
+   1.6420853010031936e+48
+  ],
+  [
+   "Visser 2pi",
+   "Lambda=4 pi v (NDA strong coupling)",
+   "frozen",
+   3968.8034150783765,
+   2.2655452216355142e+48
+  ],
+  [
+   "Visser 2pi",
+   "Lambda=100 v",
+   "relaxed",
+   39.65894106167211,
+   2.2638844765159873e+46
+  ],
+  [
+   "Visser 2pi",
+   "Lambda=100 v",
+   "FS-exact",
+   45.42576961328133,
+   2.5930771701992423e+46
+  ],
+  [
+   "Visser 2pi",
+   "Lambda=100 v",
+   "frozen",
+   62.67283144402563,
+   3.577605614451334e+46
+  ],
+  [
+   "minimal-scalar N=4: 12pi/N",
+   "Lambda=v",
+   "relaxed",
+   594884.1159250818,
+   3.395826714773982e+50
+  ],
+  [
+   "minimal-scalar N=4: 12pi/N",
+   "Lambda=v",
+   "FS-exact",
+   681386.5441992199,
+   3.889615755298863e+50
+  ],
+  [
+   "minimal-scalar N=4: 12pi/N",
+   "Lambda=v",
+   "frozen",
+   940092.4716603846,
+   5.366408421677001e+50
+  ],
+  [
+   "minimal-scalar N=4: 12pi/N",
+   "Lambda=4 pi v (NDA strong coupling)",
+   "relaxed",
+   3767.1476722221846,
+   2.1504323886573197e+48
+  ],
+  [
+   "minimal-scalar N=4: 12pi/N",
+   "Lambda=4 pi v (NDA strong coupling)",
+   "FS-exact",
+   4314.930698514192,
+   2.463127951504791e+48
+  ],
+  [
+   "minimal-scalar N=4: 12pi/N",
+   "Lambda=4 pi v (NDA strong coupling)",
+   "frozen",
+   5953.2051226175645,
+   3.398317832453271e+48
+  ],
+  [
+   "minimal-scalar N=4: 12pi/N",
+   "Lambda=100 v",
+   "relaxed",
+   59.48841159250817,
+   3.3958267147739814e+46
+  ],
+  [
+   "minimal-scalar N=4: 12pi/N",
+   "Lambda=100 v",
+   "FS-exact",
+   68.138654419922,
+   3.889615755298864e+46
+  ],
+  [
+   "minimal-scalar N=4: 12pi/N",
+   "Lambda=100 v",
+   "frozen",
+   94.00924716603845,
+   5.366408421677001e+46
+  ]
+ ],
+ "kreq": 6.089817620248311e-49,
+ "kmin": 0.006332573977646112,
+ "amin_valid": 18.216411904504888
+}
