@@ -1,0 +1,42 @@
+PASS V1a: F_mn = n.(d_m n x d_n n) equals sin(Th)(d_m Th d_n Ph - d_n Th d_m Ph) for generic n(t,x,y,z)
+PASS V1b: Bianchi d_[a F_bc] = 0 for all 4 index triples, generic smooth n (so monopole current d_m *F^{mn} = 0 identically)
+PASS V1c: F^F = eps^{abce} F_ab F_ce = 0 identically (pullback of a 4-form on S2)
+PASS V2a: F_mn has NO O(eps^1) term about n = e3: no linear Maxwell field strength
+PASS V2b: leading F_mn = O(eps^2): F_12 -> d_1 p1 d_2 p2 - d_2 p1 d_1 p2 (bilinear in the Goldstones)
+PASS V2c: F_mn F^mn starts at order eps^4 (quartic in fluctuations), so it adds nothing to the quadratic action
+PASS V2d: quadratic Lagrangian = -1/2(ds)^2 - lam v^2 s^2 - (v^2/2)[(dtau)^2 + (dp1)^2 + (dp2)^2]; O(eps^0), O(eps^1) vanish (vacuum is a solution)
+      => 4 real scalars: 1 massive (m_sigma^2 = 2 lam v^2) + 3 massless (tau, pi1, pi2); decoupled Klein-Gordon at quadratic order; NO vector field, NO transverse spin-1 mode.
+PASS V3a: Hopf ansatz |n| = 1 at exact rational points
+PASS V3b: |grad n|^2 = 32R^2/(r^2+R^2)^2 and F_ij F_ij = 512R^4/(r^2+R^2)^4 (candidate-action sec.4) at exact points
+PASS V3c: E(R) = 16 pi^2 (v^2 R + kappa/R) reproduced from the quoted invariants
+PASS V3d: div B = 0 for the Hopfion (B_i = 1/2 eps_ijk F_jk), exact rational points
+PASS V3e: static n (d_t n = 0) => F_0i = n.(d_t n x d_i n) = 0 identically => E_i = 0, Q_em = 0 (algebraic)
+PASS V4a: SO(3) Noether density j_a^0 = dL/d(d_t n) . (e_a x n) is odd in d_t n and vanishes for static n (L is even in d_t n)
+      isorotation d_t n = Omega e3 x n gives j_3^0 = Omega*(kappa*n1**4*n1_3**2 + kappa*n1**4*n2_3**2 + kappa*n1**4*n3_3**2 - 2*kappa*n1**3*n1_1*n1_3*n3 - 2*kappa*n1**3*n2_1*n2_3*n3 - 2*kappa*n1**3*n3*n3_1*n3_3 + kappa*n1**2*n1_1**2*n3**2 - 2*kappa*n1**2*n1_2*n1_3*n2*n3 + 2*kappa*n1**2*n1_3**2*n2**2 + 2*kappa*n1**2*n2**2*n2_3**2 + 2*kappa*n1**2*n2**2*n3_3**2 - 2*kappa*n1**2*n2*n2_2*n2_3*n3 - 2*kappa*n1**2*n2*n3*n3_2*n3_3 + kappa*n1**2*n2_1**2*n3**2 + kappa*n1**2*n3**2*n3_1**2 + 2*kappa*n1*n1_1*n1_2*n2*n3**2 - 2*kappa*n1*n1_1*n1_3*n2**2*n3 - 2*kappa*n1*n2**2*n2_1*n2_3*n3 - 2*kappa*n1*n2**2*n3*n3_1*n3_3 + 2*kappa*n1*n2*n2_1*n2_2*n3**2 + 2*kappa*n1*n2*n3**2*n3_1*n3_2 + kappa*n1_2**2*n2**2*n3**2 - 2*kappa*n1_2*n1_3*n2**3*n3 + kappa*n1_3**2*n2**4 + kappa*n2**4*n2_3**2 + kappa*n2**4*n3_3**2 - 2*kappa*n2**3*n2_2*n2_3*n3 - 2*kappa*n2**3*n3*n3_2*n3_3 + kappa*n2**2*n2_2**2*n3**2 + kappa*n2**2*n3**2*n3_2**2 + n1**2*rho_**2 + n2**2*rho_**2)
+PASS V4b: j_3^0 is linear in Omega on isorotation (continuous family labelled by Omega; the charge is not quantised by S0)
+      U(1)_theta: j_theta^0 = -rho^2 d_t theta (candidate-action sec.3) vanishes for d_t theta = 0.
+      isorotating Hopfion (n_inf = -e3 invariant under e3-rotation), per unit Omega: radius, signed flux of E_i = n.(d_t n x d_i n), flux of |E_r|
+        r=   1.0  flux= 4.305e-17   abs-flux=1.976e-15
+        r=   2.0  flux=-2.574e+01   abs-flux=2.574e+01
+        r=   4.0  flux=-2.619e+01   abs-flux=2.619e+01
+        r=   8.0  flux=-1.574e+01   abs-flux=1.574e+01
+        r=  16.0  flux=-8.248e+00   abs-flux=8.248e+00
+        r=  32.0  flux=-4.172e+00   abs-flux=4.172e+00
+        r=  64.0  flux=-2.092e+00   abs-flux=2.092e+00
+        r= 128.0  flux=-1.047e+00   abs-flux=1.047e+00
+PASS V5: composite flux through large spheres falls monotonically for r >= 4 (|flux| at r=128 is 1.05e+00 vs max 2.62e+01); consistent with the finite-energy Cauchy-Schwarz bound (Q_em = 0)
+      large-r slope of log(abs-flux) vs log r: -0.99 (analytic expectation -1: E ~ r^-3)
+      int_{r<Rmax} (n1^2+n2^2) d^3x (R=1) [rigid-isorotation charge/kinetic weight, times rho^2 Omega]: ['10: 883', '100: 1.288e+04', '1000: 1.335e+05', '10000: 1.34e+06']
+PASS V4c: rigid isorotation of the Hopfion has Noether charge and kinetic energy growing ~linearly with the box radius (infinite): it is NOT a finite-energy configuration of S0
+      curl a / B  (a_i = Im(z^dagger d_i z)) at exact points: {-1/2}
+PASS V6a: dA = pullback of (1/2) omega: curl a = +-B/2 with a_i = Im(z^dagger d_i z); ratio set {-1/2}
+      H = (1/4pi^2) int a.(curl a) d^3x = 1.00000000  (quad err 8.9e-14); a is axisymmetric about z so phi integral = 2pi (checked via value at phi=0 only: see V6c)
+PASS V6b: Hopf invariant of the quoted ansatz = +1.000000 -> |H| = 1 (tool check: a = Im z^dag dz, dA = n*omega/2, H = (1/4pi^2) int A^dA)
+PASS V6c: a.(curl a) is phi-independent (axisymmetric) so the 2 pi factor is exact
+      Chern-Simons density a.b is gauge dependent: a->a+grad(chi) shifts it by div(chi b) (b = curl a, div b = 0); only its integral is meaningful. a itself solves curl a = F/2 (non-local in n).
+PASS V7a: U(1)_theta gauged: unitary-gauge vector term q**2*v**2*(A0**2 - A1**2 - A2**2 - A3**2)/2 => Proca mass m_A^2 = q^2 v^2 (cand. action sec.7 claim, DERIVED); no unbroken long-range U(1)
+PASS V7b: U(1) in SO(3) fixing n_inf gauged: O(eps^2) kinetic term has NO A_mu A^mu term (vacuum n=e3 invariant) => photon stays massless, but this is a NEW field A_mu and NEW coupling e, absent from S0
+PASS V7c: gauge magnetic energy under A_i(x) -> A_i(x/mu)/mu scales as mu^-1 (E_B ~ 5*sqrt(2)*pi**(3/2)/(8*mu_)), the same as the quartic term E4 ~ 1/R: Derrick structure E2 ~ R, E4 + E_B ~ 1/R is unchanged by gauging
+      Static gauged soliton: A_0 enters L as +1/2 (grad A0)^2 + 1/2 M^2(x) A0^2 with M^2 >= 0 (rho^2 e^2 |e3 x n|^2 plus the kappa term), so (-lap + M^2) A0 = 0 with A0 -> 0 has only A0 = 0: Q_e = 0 for static solitons (DERIVED, analytic).
+
+SUMMARY: 22/22 checks passed
