@@ -1,0 +1,127 @@
+PHY-169 Stage A scoring (PRELIMINARY). Prereg 5124f59.
+
+== Channel identity (rms about zero of CSV column vs drive.json dynamics rms_mz) ==
+  ring_axial     ring_mz  rms0=7.6312e-04  drive.json 'ring' rms=7.6312e-04  reported peak 1.999 GHz   s(first 20 ps |mean|)=2.3758e-03
+  ring_axial     axis_mz  rms0=5.7753e-04  drive.json 'string' rms=5.7753e-04  reported peak 1.999 GHz   s(first 20 ps |mean|)=5.5698e-03
+  string_axial   ring_mz  rms0=1.6329e-04  drive.json 'ring' rms=1.6329e-04  reported peak 1.624 GHz   s(first 20 ps |mean|)=3.9961e-04
+  string_axial   axis_mz  rms0=6.2273e-04  drive.json 'string' rms=6.2273e-04  reported peak 1.624 GHz   s(first 20 ps |mean|)=6.6856e-03
+  ring_gradient  ring_mz  rms0=2.1040e-05  drive.json 'ring' rms=2.1040e-05  reported peak 2.499 GHz   s(first 20 ps |mean|)=9.6656e-05
+  ring_gradient  axis_mz  rms0=4.4977e-05  drive.json 'string' rms=4.4977e-05  reported peak 3.123 GHz   s(first 20 ps |mean|)=6.9217e-05
+  -> ring_mz = 'ring' (ring/torus mask), axis_mz = 'string' (string mask). DERIVED by rms match.
+
+== Normalisation s (stated before spectra are scored) ==
+  No saved static-coupling value for the ringdown pulse type is labelled as such in drive.json
+  ('overlaps' axial exchange_free_20ps_projection ~0.013 rad = 13 mrad, not the prereg's 0.13-0.25 mrad).
+  Using the prereg fallback: s = |mean of the same channel over t < 20 ps| (5 samples). ASSUMED stand-in.
+
+== Peaks seen in both windows (Hann / rect), normalised amplitude and noise ratio ==
+
+  ring_axial / ring_mz: noise floor (normalised) hann=8.652e-04 rect=8.328e-03
+    f_hann=0.638  f_rect=0.600 GHz  At_hann=6.194e-03 (7.2x)  At_rect=6.183e-02 (7.4x)  PRESENT (>=5x both)
+    f_hann=0.871  f_rect=0.861 GHz  At_hann=6.198e-03 (7.2x)  At_rect=5.080e-02 (6.1x)  PRESENT (>=5x both)
+    f_hann=1.063  f_rect=1.001 GHz  At_hann=1.821e-03 (2.1x)  At_rect=4.587e-02 (5.5x)  not present
+    f_hann=1.269  f_rect=1.275 GHz  At_hann=7.923e-03 (9.2x)  At_rect=4.101e-02 (4.9x)  not present
+    f_hann=1.539  f_rect=1.521 GHz  At_hann=1.971e-03 (2.3x)  At_rect=2.843e-02 (3.4x)  not present
+    f_hann=1.975  f_rect=1.929 GHz  At_hann=2.784e-02 (32.2x)  At_rect=5.035e-02 (6.0x)  PRESENT (>=5x both)
+    f_hann=2.550  f_rect=2.578 GHz  At_hann=1.133e-02 (13.1x)  At_rect=2.792e-02 (3.4x)  not present
+    f_hann=2.861  f_rect=2.865 GHz  At_hann=5.188e-03 (6.0x)  At_rect=1.627e-02 (2.0x)  not present
+    f_hann=3.940  f_rect=4.004 GHz  At_hann=2.967e-03 (3.4x)  At_rect=1.418e-02 (1.7x)  not present
+    f_hann=5.486  f_rect=5.502 GHz  At_hann=2.603e-03 (3.0x)  At_rect=8.662e-03 (1.0x)  not present
+
+  ring_axial / axis_mz: noise floor (normalised) hann=1.048e-03 rect=7.214e-03
+    f_hann=0.575  f_rect=0.528 GHz  At_hann=7.524e-03 (7.2x)  At_rect=1.086e-02 (1.5x)  not present
+    f_hann=0.972  f_rect=1.028 GHz  At_hann=5.858e-03 (5.6x)  At_rect=6.755e-03 (0.9x)  not present
+    f_hann=1.711  f_rect=1.804 GHz  At_hann=4.951e-03 (4.7x)  At_rect=8.942e-03 (1.2x)  not present
+    f_hann=1.992  f_rect=1.964 GHz  At_hann=8.648e-03 (8.2x)  At_rect=1.465e-02 (2.0x)  not present
+    f_hann=3.934  f_rect=3.844 GHz  At_hann=6.770e-03 (6.5x)  At_rect=1.060e-02 (1.5x)  not present
+    f_hann=4.233  f_rect=4.186 GHz  At_hann=6.727e-03 (6.4x)  At_rect=9.359e-03 (1.3x)  not present
+    f_hann=4.630  f_rect=4.600 GHz  At_hann=3.309e-03 (3.2x)  At_rect=7.086e-03 (1.0x)  not present
+    f_hann=5.175  f_rect=5.253 GHz  At_hann=5.945e-03 (5.7x)  At_rect=8.546e-03 (1.2x)  not present
+    f_hann=5.486  f_rect=5.446 GHz  At_hann=4.472e-03 (4.3x)  At_rect=1.033e-02 (1.4x)  not present
+    f_hann=6.709  f_rect=6.708 GHz  At_hann=4.484e-03 (4.3x)  At_rect=1.104e-02 (1.5x)  not present
+    f_hann=9.183  f_rect=9.214 GHz  At_hann=4.093e-03 (3.9x)  At_rect=1.674e-02 (2.3x)  not present
+
+  string_axial / ring_mz: noise floor (normalised) hann=1.807e-03 rect=1.046e-02
+    f_hann=0.620  f_rect=0.564 GHz  At_hann=6.098e-02 (33.7x)  At_rect=5.139e-02 (4.9x)  not present
+    f_hann=1.001  f_rect=1.045 GHz  At_hann=4.151e-02 (23.0x)  At_rect=1.245e-01 (11.9x)  PRESENT (>=5x both)
+    f_hann=1.305  f_rect=1.302 GHz  At_hann=2.436e-01 (134.8x)  At_rect=3.414e-01 (32.6x)  PRESENT (>=5x both)
+    f_hann=1.610  f_rect=1.725 GHz  At_hann=4.186e-02 (23.2x)  At_rect=1.081e-01 (10.3x)  PRESENT (>=5x both)
+    f_hann=2.117  f_rect=2.124 GHz  At_hann=4.013e-03 (2.2x)  At_rect=5.240e-02 (5.0x)  not present
+    f_hann=2.479  f_rect=2.501 GHz  At_hann=2.965e-03 (1.6x)  At_rect=3.477e-02 (3.3x)  not present
+    f_hann=3.623  f_rect=3.656 GHz  At_hann=7.734e-03 (4.3x)  At_rect=2.975e-02 (2.8x)  not present
+    f_hann=4.243  f_rect=4.190 GHz  At_hann=6.995e-03 (3.9x)  At_rect=2.646e-02 (2.5x)  not present
+
+  string_axial / axis_mz: noise floor (normalised) hann=9.499e-04 rect=3.551e-03
+    f_hann=0.556  f_rect=0.546 GHz  At_hann=2.896e-02 (30.5x)  At_rect=3.299e-02 (9.3x)  PRESENT (>=5x both)
+    f_hann=1.048  f_rect=1.016 GHz  At_hann=3.017e-03 (3.2x)  At_rect=7.781e-03 (2.2x)  not present
+    f_hann=1.294  f_rect=1.298 GHz  At_hann=2.022e-02 (21.3x)  At_rect=3.123e-02 (8.8x)  PRESENT (>=5x both)
+    f_hann=1.572  f_rect=1.479 GHz  At_hann=7.153e-03 (7.5x)  At_rect=1.739e-02 (4.9x)  not present
+    f_hann=2.264  f_rect=2.228 GHz  At_hann=4.724e-03 (5.0x)  At_rect=1.220e-02 (3.4x)  not present
+    f_hann=4.264  f_rect=4.321 GHz  At_hann=3.129e-03 (3.3x)  At_rect=4.834e-03 (1.4x)  not present
+    f_hann=6.972  f_rect=6.935 GHz  At_hann=4.481e-03 (4.7x)  At_rect=1.000e-02 (2.8x)  not present
+    f_hann=8.424  f_rect=8.397 GHz  At_hann=2.912e-03 (3.1x)  At_rect=8.513e-03 (2.4x)  not present
+
+  ring_gradient / ring_mz: noise floor (normalised) hann=1.448e-03 rect=9.576e-03
+    f_hann=0.612  f_rect=0.583 GHz  At_hann=2.801e-02 (19.3x)  At_rect=4.315e-02 (4.5x)  not present
+    f_hann=1.448  f_rect=1.420 GHz  At_hann=1.298e-02 (9.0x)  At_rect=1.644e-02 (1.7x)  not present
+    f_hann=2.242  f_rect=2.190 GHz  At_hann=1.312e-02 (9.1x)  At_rect=2.209e-02 (2.3x)  not present
+    f_hann=2.516  f_rect=2.465 GHz  At_hann=1.696e-02 (11.7x)  At_rect=1.510e-02 (1.6x)  not present
+    f_hann=2.822  f_rect=2.746 GHz  At_hann=7.377e-03 (5.1x)  At_rect=1.124e-02 (1.2x)  not present
+    f_hann=3.113  f_rect=3.077 GHz  At_hann=8.987e-03 (6.2x)  At_rect=1.366e-02 (1.4x)  not present
+    f_hann=3.398  f_rect=3.355 GHz  At_hann=5.494e-03 (3.8x)  At_rect=1.714e-02 (1.8x)  not present
+    f_hann=3.684  f_rect=3.728 GHz  At_hann=5.160e-03 (3.6x)  At_rect=5.901e-03 (0.6x)  not present
+    f_hann=4.631  f_rect=4.645 GHz  At_hann=8.952e-03 (6.2x)  At_rect=1.614e-02 (1.7x)  not present
+    f_hann=4.964  f_rect=5.014 GHz  At_hann=5.644e-03 (3.9x)  At_rect=8.633e-03 (0.9x)  not present
+    f_hann=5.721  f_rect=5.668 GHz  At_hann=5.641e-03 (3.9x)  At_rect=1.724e-02 (1.8x)  not present
+    f_hann=7.398  f_rect=7.384 GHz  At_hann=5.322e-03 (3.7x)  At_rect=1.510e-02 (1.6x)  not present
+    f_hann=9.202  f_rect=9.114 GHz  At_hann=5.888e-03 (4.1x)  At_rect=1.780e-02 (1.9x)  not present
+
+  ring_gradient / axis_mz: noise floor (normalised) hann=1.069e-02 rect=3.453e-02
+    f_hann=0.635  f_rect=0.612 GHz  At_hann=8.010e-02 (7.5x)  At_rect=9.846e-02 (2.9x)  not present
+    f_hann=4.656  f_rect=4.586 GHz  At_hann=6.300e-02 (5.9x)  At_rect=1.072e-01 (3.1x)  not present
+    f_hann=5.268  f_rect=5.271 GHz  At_hann=5.203e-02 (4.9x)  At_rect=1.643e-01 (4.8x)  not present
+    f_hann=5.636  f_rect=5.577 GHz  At_hann=2.447e-02 (2.3x)  At_rect=1.274e-01 (3.7x)  not present
+    f_hann=5.951  f_rect=5.875 GHz  At_hann=3.328e-02 (3.1x)  At_rect=1.030e-01 (3.0x)  not present
+    f_hann=7.711  f_rect=7.679 GHz  At_hann=3.297e-02 (3.1x)  At_rect=7.880e-02 (2.3x)  not present
+    f_hann=9.221  f_rect=9.167 GHz  At_hann=3.890e-02 (3.6x)  At_rect=1.057e-01 (3.1x)  not present
+
+== Criteria (a)/(b): partners of each present ring-run (ring_axial, ring_mz) peak in the string-only run ==
+  ring peak 0.638 GHz (hann 7.2x, rect 7.4x); thr=250 MHz; nearest present string-only peak 0.556 GHz (axis_mz), |df|=81 MHz -> partner within thr
+     ring/string-only At ratio in +-250 MHz window: ring_mz/hann=0.10, axis_mz/hann=0.21, ring_mz/rect=1.10, axis_mz/rect=2.15
+  ring peak 0.871 GHz (hann 7.2x, rect 6.1x); thr=250 MHz; nearest present string-only peak 1.001 GHz (ring_mz), |df|=131 MHz -> partner within thr
+     ring/string-only At ratio in +-250 MHz window: ring_mz/hann=0.10, axis_mz/hann=0.24, ring_mz/rect=0.38, axis_mz/rect=2.06
+  ring peak 1.975 GHz (hann 32.2x, rect 6.0x); thr=250 MHz; nearest present string-only peak 1.610 GHz (ring_mz), |df|=364 MHz -> NO partner within thr
+     ring/string-only At ratio in +-250 MHz window: ring_mz/hann=1.00, axis_mz/hann=6.33, ring_mz/rect=0.47, axis_mz/rect=4.18
+
+== Ringdown fits (quadratic baseline + damped sinusoids seeded at present FFT peaks) ==
+  ring_axial / ring_mz (rel. residual rms 0.175):
+     f=0.438 GHz  A=4.434e-03  A/s=1.8665  gamma=+2.559/ns  Q=0.5
+     f=0.671 GHz  A=5.557e-03  A/s=2.3390  gamma=+4.242/ns  Q=0.5
+     f=1.938 GHz  A=1.639e-04  A/s=0.0690  gamma=+0.243/ns  Q=25.0
+  string_axial / ring_mz (rel. residual rms 0.239):
+     f=1.024 GHz  A=1.516e-04  A/s=0.3795  gamma=+0.696/ns  Q=4.6
+     f=1.308 GHz  A=2.327e-04  A/s=0.5823  gamma=+0.231/ns  Q=17.8
+     f=1.571 GHz  A=4.260e-04  A/s=1.0660  gamma=+2.244/ns  Q=2.2
+  string_axial / axis_mz (rel. residual rms 0.488):
+     f=0.545 GHz  A=9.372e-04  A/s=0.1402  gamma=+0.453/ns  Q=3.8
+     f=1.213 GHz  A=1.433e-03  A/s=0.2143  gamma=+1.133/ns  Q=3.4
+  ring_gradient / ring_mz (rel. residual rms 0.755):
+     f=2.529 GHz  A=6.900e-06  A/s=0.0714  gamma=+0.495/ns  Q=16.0
+     f=0.607 GHz  A=5.015e-06  A/s=0.0519  gamma=+0.194/ns  Q=9.8
+  ring_gradient / axis_mz (rel. residual rms 0.975):
+     f=0.633 GHz  A=2.786e-06  A/s=0.0403  gamma=-0.186/ns  Q=growing (gamma=-0.19/ns)
+  ring_axial / axis_mz (rel. residual rms 0.854):
+     f=2.192 GHz  A=2.024e-03  A/s=0.3635  gamma=+5.346/ns  Q=1.3
+
+== Envelope-decay Q cross-check (band-pass Hilbert envelope, bandwidth 0.25/0.35/0.50 GHz) ==
+  ring_axial / ring_mz f0=1.975: Q = 12.4, 14.9, 16.3
+  string_axial / ring_mz f0=1.305: Q = 10.4, 11.8, 13.3
+  string_axial / ring_mz f0=1.610: Q = 15.9, 17.7, 16.7
+  string_axial / axis_mz f0=1.294: Q = 12.3, 19.1, 20.8
+  ring_gradient / ring_mz f0=2.516: Q = 14.5, 19.0, 24.9
+
+== Run 3 (ring_gradient) drive-geometry check vs run 1 ==
+  ring_gradient / ring_mz: present peaks (>=5x both windows): none
+     >=5x in one window only: 0.612 (h 19.3x, r 4.5x), 1.448 (h 9.0x, r 1.7x), 2.242 (h 9.1x, r 2.3x), 2.516 (h 11.7x, r 1.6x), 2.822 (h 5.1x, r 1.2x), 3.113 (h 6.2x, r 1.4x), 4.631 (h 6.2x, r 1.7x)
+  ring_gradient / axis_mz: present peaks (>=5x both windows): none
+     >=5x in one window only: 0.635 (h 7.5x, r 2.9x), 4.656 (h 5.9x, r 3.1x)
