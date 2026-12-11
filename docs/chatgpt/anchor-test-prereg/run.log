@@ -1,0 +1,23 @@
+PHY-175 anchor test (PRELIMINARY)
+G1 lambda=kappa=1 relaxed E = 251.2340 (repo 251.2353) rel diff -4.92e-06 -> PASS
+G2 lambda=1e6: E/32pi^2 - 1 = -1.00e-06, R - 1 = -8.53e-07 -> PASS
+
+Part A: kappa_alpha = 1/(16 pi alpha) = 2.726245  (PHY-91 g = 1.3631)
+scaling: E(v=2)/E(v=1) = 2.000000 (expect 2), R(v=2)/R(v=1) = 0.500000 (expect 0.5)
+Jacobian rank = 2 of 3 unknowns; singular values [4.55425618e+02 2.62075810e-03]; null direction (dv, dlam, dkappa) = [ 0.06745633 -0.99772223  0.        ]
+equations 2, unknowns 3 -> Part A: STRUCTURAL OBSTRUCTION
+
+Part B: lambda | E_code | R_code | (R E)_code | v [MeV] | R_pred [m] | R_pred/a0 | f_min | m_sigma [MeV]
+    0.01 | 324.5126 | 2.36629 | 767.8906 | 1.574666e-03 | 2.9653e-10 | 5.6036 | 0.0038 | 2.2269e-04
+     0.1 | 378.1070 | 1.99539 | 754.4703 | 1.351467e-03 | 2.9135e-10 | 5.5056 | 0.0080 | 6.0439e-04
+     1.0 | 444.8909 | 1.70483 | 758.4627 | 1.148594e-03 | 2.9289e-10 | 5.5348 | 0.0328 | 1.6244e-03
+    10.0 | 503.5819 | 1.60711 | 809.3094 | 1.014729e-03 | 3.1252e-10 | 5.9058 | 0.4333 | 4.5380e-03
+   100.0 | 519.5680 | 1.64517 | 854.7792 | 9.835074e-04 | 3.3008e-10 | 6.2376 | 0.9405 | 1.3909e-02
+  1000.0 | 521.2822 | 1.65053 | 860.3916 | 9.802732e-04 | 3.3225e-10 | 6.2786 | 0.9941 | 4.3839e-02
+     inf | 521.4734 | 1.65113 | 861.0226 | 9.799138e-04 | 3.3249e-10 | 6.2832 | 1.0000 | inf
+frozen analytic (R E) = 32 pi^2 kappa = 861.0226 -> R = 2 pi a0 exactly: 6.283185 / (2 pi) = 1.000000
+G3 grid/box doubling change in (R E): [np.float64(1.9531424275687215e-06), np.float64(3.1206028403563124e-06)] -> PASS
+
+min R_pred = 2.9135e-10 m vs bound 2e-20 m: ratio 1.457e+10 (log10 10.16); vs UNVERIFIED g-2 1e-18 m: ratio 2.913e+08
+Part B: FAIL (gates all PASS)
+runtime 15.0 s
