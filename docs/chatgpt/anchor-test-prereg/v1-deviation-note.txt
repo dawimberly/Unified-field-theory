@@ -1,0 +1,1 @@
+v1 (L-BFGS-B inner solver): full run produced no output within the 13 min shell window; probe solve(1,1) gave E=264.153, R=1.10235, f_min=0.454 (G1 FAIL vs 251.235, f not relaxed). 232 s per solve.
