@@ -1,0 +1,14 @@
+# Errata: independent review of PHY-169 Stage A results (2026-12-10)
+
+Reviewer verdict (pasted by Dan): **UNSOUND as a preregistered PASS.** The reviewer reproduced the 364 MHz (Hann) and 204 MHz (rectangular) separations from the saved traces. The report disclosed both values and the missing mode map; the error is in the verdict. All four corrections are accepted. The original results text is left unchanged; a correction block is added at its top.
+
+**Restated verdict: Stage A FAIL: ring specificity not demonstrated (PRELIMINARY).** The peak near 1.95 GHz in the ring run's ring mask remains a preliminary observation. The data also cannot establish that a localized ring mode is absent. Stage B (nonlinear hysteresis) remains untested.
+
+## Corrections (accepted)
+1. **Withdraw PASS (b).** The ring-run peak is present in both FFT windows, but the claimed separation above 250 MHz holds only in Hann (364 MHz; rectangular 204 MHz), so it fails the prereg section 5 window check. Leakage in the rectangular window is plausible, but the prereg gave Hann no priority and no rule for rejecting a control peak as leakage. The report treated the same control feature as a matched mode for (b) and as unreliable when it fell inside the threshold. Nearest frequency alone does not show two peaks are the same mode.
+2. **Quadratic baseline and 125 MHz pairing rule are post-prereg analysis choices.** The baseline affects the time-domain fits and Q estimates (the FFTs were left undetrended). The pairing rule fills a protocol gap but changes which control peaks count: the decisive control peak shifts 114 MHz between windows; it survives pairing at 125 MHz and at the actual post-cut bin spacing of 128 MHz but drops out at 100 MHz. The archive does not establish when the tolerance was chosen relative to viewing spectra.
+3. **First-20-ps normalisation stands as the preregistered fallback.** The reviewer verified the saved trace starts after the pulse, so samples 0-16 ps implement it. It is an early-response normalisation, not a measured static susceptibility. In the torus mask the string-only denominator is 5.9x smaller, which materially affects cross-state amplitude ratios (not peak frequencies or peak-to-floor ratios). The log's print order does not independently establish when spectra were first viewed.
+4. **Substantive result: ring specificity not demonstrated.** Same-mask normalised amplitude ratios are 1.00x (Hann) and 0.47x (rectangular), below the 3x excess (not a PASS gate, but its absence removes supporting evidence). No per-cell mode map leaves (a) unestablished; unstable Q leaves (c) unestablished; (b) fails the window check. No PASS route is supported.
+
+## What would decide it
+A rerun that saves per-cell mz to build a mode map at ~1.95 GHz, with the pairing tolerance, window priority and leakage rule committed in a new prereg before any spectra are viewed.
