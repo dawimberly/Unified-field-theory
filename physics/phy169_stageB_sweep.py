@@ -105,8 +105,7 @@ class Sweep:
                     break
                 self.cache.append(rec)
             # rewrite the log to the validated prefix so appends stay aligned with seq
-            self.steps_path.write_text("".join(json.dumps(r)+"
-" for r in self.cache), encoding="utf-8")
+            self.steps_path.write_text("".join(json.dumps(r)+"\n" for r in self.cache), encoding="utf-8")
         self.seq = 0
         self.events = []
         self.info = dict(run=name, status="running", nx=nx, nz=nz, start_state=f"{state}.npy",
